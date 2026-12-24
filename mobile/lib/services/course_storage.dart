@@ -1,6 +1,7 @@
 import 'cloud_sync.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'account_scope.dart';
+import 'assistant_platform_m43c.dart';
 
 import '../models/campus_course.dart';
 
@@ -12,6 +13,7 @@ class CourseStorage {
   static Box<dynamic>? _box;
 
   static Future<void> initialize() async {
+    await AssistantPlatformM43C.protectLocalRecords();
     await Hive.initFlutter();
 
     _box = await Hive.openBox<dynamic>(_boxName);
@@ -27,6 +29,16 @@ class CourseStorage {
     }
 
     return box;
+  }
+
+  static Stream<BoxEvent> watchChanges()=>_database.watch().where((event)=>AccountScope.owns(event.key));
+
+  static CampusCourse? forRecovery(String id) {
+    final raw = _database.get(AccountScope.key(id));
+    if (raw == null) return null;
+    // Refuse to overwrite an unreadable local record.
+    if (raw is! Map) throw StateError('Unreadable local academic record');
+    return CampusCourse.fromMap(Map<String,dynamic>.from(raw));
   }
 
   static List<CampusCourse> allForSync() {
@@ -70,6 +82,9 @@ class CourseStorage {
   static Future<void> saveCourse(
     CampusCourse course,
   ) async {
+    if (!course.isDeleted && forRecovery(course.id)?.isDeleted == true) {
+      throw StateError('Deleted course cannot be restored under the same ID');
+    }
     await _database.put(
       AccountScope.key(course.id),
       course.toMap(),

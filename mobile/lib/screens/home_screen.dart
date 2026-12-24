@@ -1,26 +1,44 @@
+import '../widgets/retention_home_m03.dart';
+import '../services/academic_horizon_r103.dart';
+import 'academic_assistant_r90.dart';
+import '../widgets/sponsor_placement_r70.dart';
+import 'academic_allowances_m24.dart';
+import '../services/academic_m02_storage.dart';
+import 'growth_m03_screen.dart';
+import '../widgets/campus_feedback056.dart';
+import 'subscription055i_screen.dart';
+import '../services/academic_motivation046.dart';
 import 'package:flutter/material.dart';
 
 import '../main.dart';
 import '../services/course_storage.dart';
 import '../services/lecture_storage.dart';
 import '../services/study_mission_storage.dart';
+import '../services/lesson_notes_storage.dart';
 import '../services/check_in_storage.dart';
 import '../services/academic_task_storage.dart';
 import '../services/profile_storage.dart';
 import '../services/academic_notifications.dart';
 import '../services/auth_api.dart';
 import '../services/cloud_sync.dart';
-import '../services/community_pulse.dart';
+import '../services/progress_delta_r96.dart';
 import 'dart:async';
 import 'focus_study_screen.dart';
+import '../services/academic_quota_m24.dart';
 import 'courses_screen.dart';
 import 'lecture_timetable_screen.dart';
 import 'profile_screen.dart';
 import 'recall_history_screen.dart';
 import 'academic_planner_screen.dart';
 import 'academic_report_screen.dart';
+import 'academic_coach_m02.dart';
+import 'academic_intelligence_m02.dart';
 import 'cgpa_simulator_screen.dart';
 import 'smart_notes_screen.dart';
+import 'academic_directory_r84.dart';
+import 'institutional_questions_m02.dart';
+import 'shared_materials034e.dart';
+import 'restricted_campus_home.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({
@@ -28,8 +46,10 @@ class HomeScreen extends StatefulWidget {
     required this.appearance,
     required this.onAppearanceChanged,
     required this.onLogout,
+    this.active = true,
   });
 
+  final bool active;
   final CampusAppearance appearance;
   final ValueChanged<CampusAppearance> onAppearanceChanged;
   final Future<void> Function() onLogout;
@@ -39,50 +59,140 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
-  static const Color violet = Color(0xFF9463F5);
   static const Color mint = Color(0xFFA8F0D0);
 
   List<Map<String, dynamic>> missions = [];
   int studyStreak = 0;
+  bool _missionFirst=false;
+  static const _defaultQuickTools = [AcademicToolR84.timetable,AcademicToolR84.notes,AcademicToolR84.planner,
+    AcademicToolR84.courses,AcademicToolR84.quick,AcademicToolR84.cgpa];
+  List<AcademicToolR84> _pinnedTools = [..._defaultQuickTools];
+  bool _layoutBusyR86=false;
+  void _applyLayoutR86(Map prefs,int epoch) {
+    final pins=<AcademicToolR84>[];
+    final raw=prefs['pinned_tools'];
+    if(raw is List) for(final name in raw) {
+      for(final tool in AcademicToolR84.values) {
+        if(tool.name==name && tool!=AcademicToolR84.start && !pins.contains(tool) && pins.length<6) pins.add(tool);
+      }
+    }
+    if(mounted&&epoch==AuthApi.sessionGeneration&&AuthApi.hasUnlimitedAcademicUsage) {
+      setState((){
+      _missionFirst=prefs['missions_first']==true;
+      _pinnedTools=pins.isEmpty?[..._defaultQuickTools]:pins;
+    });
+    }
+  }
+  Future<void> _loadDashboardPreference()async{
+    if(_layoutBusyR86)return;
+    _layoutBusyR86=true;
+    final epoch=AuthApi.sessionGeneration;
+    try {
+      final prefs=await AcademicM02Storage.read('dashboard_layout_m24',epoch);
+      _applyLayoutR86(prefs,epoch);
+      if(!AuthApi.onlineSessionVerified||!AuthApi.hasUnlimitedAcademicUsage||epoch!=AuthApi.sessionGeneration)return;
+      var remote=await AuthApi.dashboardLayoutR86();
+      // First connected device may adopt an existing valid local layout, but
+      // never replace an already saved account layout without an explicit edit.
+      if(remote['revision']==0 && prefs['pinned_tools'] is List && (prefs['pinned_tools'] as List).isNotEmpty){
+        final candidate={'missions_first':prefs['missions_first']==true,'pinned_tools':prefs['pinned_tools']};
+        remote=await AuthApi.dashboardLayoutR86(layout:candidate,expectedRevision:0);
+      }
+      final layout=remote['layout'];
+      if(layout is! Map || epoch!=AuthApi.sessionGeneration||!mounted)return;
+      final updated=Map<String,dynamic>.from(layout);
+      await AcademicM02Storage.write('dashboard_layout_m24',updated,epoch);
+      _applyLayoutR86(updated,epoch);
+    }catch(_){/* Keep the account-scoped cached layout if offline or refresh fails. */}
+    finally{_layoutBusyR86=false;}
+  }
+  Future<void> _saveDashboardR84(bool missionFirst,List<AcademicToolR84> pins)async{
+    final epoch=AuthApi.sessionGeneration;if(!AuthApi.hasUnlimitedAcademicUsage||_layoutBusyR86)return;
+    if(pins.isEmpty){if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Choose at least one quick tool.')));return;}
+    _layoutBusyR86=true;
+    try {
+      final current=await AcademicM02Storage.read('dashboard_layout_m24',epoch);
+      final layout=<String,dynamic>{'missions_first':missionFirst,'pinned_tools':pins.map((t)=>t.name).toList()};
+      // Do not silently override a second device. Explicit connected edit only.
+      if(!AuthApi.onlineSessionVerified)throw StateError('Reconnect to synchronize your layout.');
+      final remote=await AuthApi.dashboardLayoutR86();
+      if(remote['revision'] is! int||epoch!=AuthApi.sessionGeneration)throw StateError('Layout unavailable.');
+      if(remote['revision']!=0 && remote['layout'] is Map){
+        final latest=Map<String,dynamic>.from(remote['layout'] as Map);
+        final previous=Map<String,dynamic>.from(current);
+        if(latest['missions_first']!=previous['missions_first'] || (latest['pinned_tools'] as List).join('|')!=(previous['pinned_tools'] as List? ?? []).join('|')){
+          await AcademicM02Storage.write('dashboard_layout_m24',latest,epoch);_applyLayoutR86(latest,epoch);
+          throw StateError('Layout changed on another device. Review and try again.');
+        }
+      }
+      final saved=await AuthApi.dashboardLayoutR86(layout:layout,expectedRevision:remote['revision'] as int);
+      if(saved['layout'] is! Map||epoch!=AuthApi.sessionGeneration)throw StateError('Layout response unavailable.');
+      final updated=Map<String,dynamic>.from(saved['layout'] as Map);
+      await AcademicM02Storage.write('dashboard_layout_m24',updated,epoch);_applyLayoutR86(updated,epoch);
+    }catch(e){if(mounted&&epoch==AuthApi.sessionGeneration)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e is StateError?e.message.toString():AuthApi.verificationMessage(e))));}
+    finally{_layoutBusyR86=false;}
+  }
+  Future<void> _setDashboardPreference(bool value)=>_saveDashboardR84(value,_pinnedTools);
+  Future<void> _choosePinnedToolsR84()async{
+    if(!AuthApi.hasUnlimitedAcademicUsage)return;
+    final epoch=AuthApi.sessionGeneration;
+    final chosen=await showModalBottomSheet<List<AcademicToolR84>>(context:context,isScrollControlled:true,showDragHandle:true,useSafeArea:true,
+      builder:(_)=>PinnedAcademicToolsR84(initial:_pinnedTools));
+    if(mounted && epoch==AuthApi.sessionGeneration && chosen!=null) await _saveDashboardR84(_missionFirst,chosen);
+  }
   Timer? _dayRefresh;
   Timer? _midnightRefresh;
-  CommunityPulse? _communityPulse;
-  bool _pulseLoading = false;
-  String? _pulseNotice;
-
-  Future<void> refreshCommunityPulse() async {
-    if (_pulseLoading || AuthApi.account == null) {
-      return;
-    }
-    setState(() { _pulseLoading = true; _pulseNotice = null; _communityPulse = null; });
+  Future<void> _reviewProgressR96() async {
+    final owner=AuthApi.account?['id']?.toString();
+    final epoch=AuthApi.sessionGeneration;
+    if(owner==null)return;
     try {
-      await CloudSync.synchronize();
-      final periods = ['today', 'week', 'month'];
-      final response = await AuthApi.communityPulse(periods[selectedPeriod]);
-      if (mounted) {
-        setState(() => _communityPulse = response);
-      }
+      final snapshot=await ProgressDeltaR96.review(owner,epoch);
+      if(!mounted||epoch!=AuthApi.sessionGeneration)return;
+      final local=ProgressDeltaR96.local();
+      final remote=(snapshot['remote'] as Map).map((key,value)=>MapEntry(key.toString(),Map<String,dynamic>.from(value as Map)));
+      final first=snapshot['first'] as String,last=snapshot['last'] as String;
+      final dates=<String>{...local.keys,...remote.keys}.where((date)=>date.compareTo(first)>=0&&date.compareTo(last)<=0).toList()..sort((a,b)=>b.compareTo(a));
+      String describe(Map<String,dynamic>? value) => value==null?'No counts':value['deleted']==true?'Removed from synced counts':'${value['completed']} of ${value['assigned']} goals';
+      final date=await showDialog<String>(context:context,builder:(dialogContext)=>SimpleDialog(
+        title:const Text('Review synced progress'),children:[
+          if(dates.isEmpty)const Padding(padding:EdgeInsets.all(16),child:Text('No saved synced progress in this window.')),
+          for(final day in dates)SimpleDialogOption(onPressed:()=>Navigator.pop(dialogContext,day),child:Padding(padding:const EdgeInsets.symmetric(vertical:7),child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[
+            Text(day,style:const TextStyle(fontWeight:FontWeight.w600)),Text('Device: ${describe(local[day])}'),Text('Server: ${describe(remote[day])}'),
+          ]))),
+        ]));
+      if(date==null||!mounted||epoch!=AuthApi.sessionGeneration)return;
+      final choice=await showDialog<String>(context:context,builder:(dialogContext)=>SimpleDialog(title:Text('Synced counts · $date'),children:[
+        const Padding(padding:EdgeInsets.all(16),child:Text('Only synced progress counts change. Your actual study records and completions remain on this device. Removed counts stay removed until you explicitly publish again.')),
+        if(local[date]!=null)SimpleDialogOption(onPressed:()=>Navigator.pop(dialogContext,'publish'),child:const Text('Publish this device’s counts')),
+        SimpleDialogOption(onPressed:()=>Navigator.pop(dialogContext,'keep_server'),child:const Text('Keep server counts')),
+        SimpleDialogOption(onPressed:()=>Navigator.pop(dialogContext,'delete'),child:const Text('Remove shared counts')),
+        SimpleDialogOption(onPressed:()=>Navigator.pop(dialogContext),child:const Text('Cancel')),
+      ]));
+      if(choice==null||!mounted||epoch!=AuthApi.sessionGeneration)return;
+      await CloudSync.resolveProgressR96(owner,epoch,date,remote[date],local[date],choice);
+      if(mounted&&epoch==AuthApi.sessionGeneration){refreshSummary();}
     } catch (_) {
-      if (mounted) {
-        setState(() => _pulseNotice =
-          'Community results are temporarily unavailable. Your saved progress is safe and will sync when connected.');
-      }
-    } finally {
-      if (mounted) {
-        setState(() => _pulseLoading = false);
-      }
+      if(mounted&&epoch==AuthApi.sessionGeneration)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Progress could not be confirmed. Review current counts and retry.')));
     }
   }
 
+
+
   Future<void> refreshMissions() async {
+    final generation = AuthApi.sessionGeneration;
     await CheckInStorage.recordCheckIn();
-    final records = await StudyMissionStorage.ensureToday();
-    if (!mounted) return;
+    if(!mounted || generation!=AuthApi.sessionGeneration)return;
+    final records = AuthApi.hasAcademicIntelligence
+        ? await StudyMissionStorage.ensureToday() : <Map<String, dynamic>>[];
+    if (!mounted || generation != AuthApi.sessionGeneration) return;
     setState(() {
-      missions = records;
+      missions = AuthApi.hasAcademicIntelligence ? records : [];
       studyStreak = CheckInStorage.streak();
       deadlinesThisWeek = _countDeadlines();
     });
+    try {await AcademicHorizonR103.request(generation);} catch (_) {/* Saved outlook remains available for review. */}
+    if(!mounted||generation!=AuthApi.sessionGeneration)return;
     CloudSync.queueSync();
     AcademicNotifications.reschedule();
   }
@@ -99,6 +209,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   void showTodayProgress() {
+    if (!AuthApi.hasAcademicIntelligence) return;
     final finished = missions.where((mission) => mission['done'] == true).length;
     final now = DateTime.now();
     final tomorrow = DateTime(now.year, now.month, now.day + 1);
@@ -110,6 +221,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         child: ListView(shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), children: [
             Text('Today’s progress', style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox.shrink(),
             const SizedBox(height: 8),
             Text('$finished of ${missions.length} missions completed'),
             const SizedBox(height: 12),
@@ -149,10 +261,11 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
           child: ListView(shrinkWrap: true,
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 24), children: [
               const Text('Your check-in streak', style: TextStyle(fontSize: 23, fontWeight: FontWeight.bold)),
+              const SizedBox.shrink(),
               const SizedBox(height: 8),
               Text('$studyStreak check-in ${studyStreak == 1 ? 'day' : 'days'} in your current run'),
               const SizedBox(height: 6),
-              Text(CheckInStorage.checkedInToday() ? 'You checked in today.' : 'Open CampusOS to check in. No study session required.'),
+              Text(CheckInStorage.checkedInToday() ? 'You checked in today.' : 'Open Campus Walk to check in. No study session required.'),
               const SizedBox(height: 14),
               const Text('Last 7 days · a tick means a check-in, not mastery'),
               const SizedBox(height: 8),
@@ -187,16 +300,27 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> toggleMission(int index, bool value) async {
+    if (!AuthApi.hasAcademicIntelligence || index < 0 || index >= missions.length) return;
     await StudyMissionStorage.setCompleted(missions[index]['id'] as String, value);
     await refreshMissions();
-    await refreshCommunityPulse();
   }
 
+  bool _openingQuickStudy=false;
+  Future<void> _quickStudy() async {
+    if(_openingQuickStudy||!AuthApi.hasAcademicIntelligence)return;
+    _openingQuickStudy=true; final epoch=AuthApi.sessionGeneration;
+    try{await AcademicQuotaM24.use('quick_study');
+      if(!mounted||epoch!=AuthApi.sessionGeneration)return;
+      await openScreen(FocusStudyScreen(missionId:'quick::${DateTime.now().microsecondsSinceEpoch}',title:'Quick Study',quickStart:true));
+    }catch(e){if(mounted)showAcademicAllowanceNotice(context,e);}
+    finally{_openingQuickStudy=false;}
+  }
   Future<void> openStudy() async {
+    if(!AuthApi.hasUsableAccess)return;
     await refreshMissions();
-    if (!mounted) return;
+    if (!mounted || !AuthApi.hasUsableAccess) return;
     final courses = CourseStorage.getCourses();
-    final studyTasks = missions.where((m) => m['kind'] == 'study' && m['done'] != true).toList();
+    final studyTasks = AuthApi.hasAcademicIntelligence ? missions.where((m) => m['kind'] == 'study' && m['done'] != true).toList() : <Map<String, dynamic>>[];
     final courseId = studyTasks.isNotEmpty ? (studyTasks.first['course_id'] ?? '').toString()
         : (courses.isNotEmpty ? courses.first.id : '');
     final chosen = courses.where((course) => course.id == courseId);
@@ -213,14 +337,35 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> openMission(Map<String, dynamic> mission) async {
+    if(!AuthApi.hasAcademicIntelligence)return;
+    final courseId=mission['course_id']?.toString()??'';
+    if(courseId.isNotEmpty&&!CourseStorage.getCourses().any((c)=>c.id==courseId)){await refreshMissions();return;}
+    final target=courseId.isEmpty?null:courseId;
     final kind = (mission['kind'] ?? 'study').toString();
-    if (kind == 'recall' || kind == 'due') {
-      await openScreen(const RecallHistoryScreen());
+    final feature=switch(kind){'note'=>'smart_notes','recall'||'due'=>'recall','task'=>'planner','m02_review'=>'academic_coach','m02_rescue'||'m02_comeback'=>'exam_rescue',_=>'study'};
+    final epoch=AuthApi.sessionGeneration;
+    if(!AuthApi.remoteFeatureEnabled(feature))return;
+    try{await AuthApi.requireProtectedStudyAccess();}catch(_){return;}
+    if(!mounted||epoch!=AuthApi.sessionGeneration||!AuthApi.remoteFeatureEnabled(feature)||AuthApi.protectedStudyBlocked)return;
+    if(courseId.isNotEmpty&&!CourseStorage.getCourses().any((c)=>c.id==courseId))return;
+    if(kind=='m02_review'){await openScreen(AcademicCoachM02(initialTab:1,initialCourseId:target));}
+    else if(kind=='m02_comeback'){await openScreen(const AcademicIntelligenceM02(initialSection:2));}
+    else if(kind=='m02_rescue'){await openScreen(const AcademicIntelligenceM02());}
+    else if (kind == 'recall' || kind == 'due') {
+      await openScreen(RecallHistoryScreen(initialCourseId:target));
     } else if (kind == 'task') {
-      await openScreen(const AcademicPlannerScreen());
+      await openScreen(AcademicPlannerScreen(initialCourseId:target));
     } else {
+      Map<String,dynamic>? note;
+      if (kind == 'note') {
+        final matches = LessonNotesStorage.all().where((n) => n['id'] == mission['ref_id']&&(n['course_id']??'')==courseId);
+        if (matches.isEmpty) { await refreshMissions(); return; }
+        note = matches.first;
+      }
       await Navigator.of(context).push<void>(MaterialPageRoute<void>(
         builder: (_) => FocusStudyScreen(
+          initialNotes: (note?['text'] ?? '').toString(),
+          initialTopic: (note?['title'] ?? '').toString(),
           missionId: (mission['id'] ?? '').toString(),
           title: (mission['course_name'] ?? '').toString(),
           courseId: (mission['course_id'] ?? '').toString(),
@@ -245,6 +390,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
       refreshMissions();
+      if(widget.active)_loadDashboardPreference();
       _scheduleMidnight();
     }
   }
@@ -261,7 +407,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   int totalUnits = 0;
   int lectureCount = 0;
   int deadlinesThisWeek = 0;
-  int selectedPeriod = 0;
 
   bool get isDark => Theme.of(context).brightness == Brightness.dark;
 
@@ -281,13 +426,21 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     refreshSummary();
+    _loadDashboardPreference();
     refreshMissions();
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) refreshCommunityPulse();
-    });
     _scheduleMidnight();
     // Missions are refreshed on actual changes, resume and at midnight.
     // Re-reading all Hive stores every minute wastes battery on offline phones.
+  }
+
+  @override
+  void didUpdateWidget(covariant HomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if(widget.active && !oldWidget.active) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if(mounted && widget.active) { refreshSummary(); refreshMissions(); _loadDashboardPreference(); }
+      });
+    }
   }
 
   void refreshSummary() {
@@ -302,6 +455,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Future<void> openScreen(Widget screen) async {
+    if(!AuthApi.hasUsableAccess && screen is! ProfileScreen)return;
+    if ((screen is CgpaSimulatorScreen || screen is AcademicReportScreen) && !AuthApi.hasAcademicIntelligence) {
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Academic access is currently unavailable. Check account access.')));
+      return;
+    }
+    // The destination itself performs bounded verification and displays retry.
+    // Never treat stale online state as an automatic access denial.
     await Navigator.of(context)
         .push<void>(MaterialPageRoute<void>(builder: (_) => screen));
 
@@ -310,17 +470,12 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     await refreshMissions();
   }
 
-  void comingSoon(String feature) {
-    ScaffoldMessenger.of(context)
-        .showSnackBar(SnackBar(content: Text('$feature is coming soon')));
-  }
-
   Future<void> _showNotifications() async {
-    if (!AcademicNotifications.enabled || !await AcademicNotifications.permissionGranted()) {
+    if (!AcademicNotifications.enabled) {
       if (!mounted) return;
       final enable = await showDialog<bool>(context: context, builder: (dialogContext) => AlertDialog(
         title: const Text('Stay on track 💜'),
-        content: const Text('Would you like gentle reminders for lectures, deadlines and your study plan? You can turn them off anytime in Profile.'),
+        content: const Text('Would you like lecture and deadline reminders, plus educational Daily Insights? You can turn them off anytime in Profile.'),
         actions: [
           TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: const Text('Not now')),
           FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: const Text('Enable reminders')),
@@ -330,33 +485,94 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       await AcademicNotifications.setEnabled(true);
       if (!mounted) return;
       if (!await AcademicNotifications.permissionGranted()) {
-        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('Please allow CampusOS notifications in your phone settings.')));
-        return;
+        if (mounted) ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content: Text('System notifications are off. Reminders may still appear in local history.')));
       }
     }
     final recent = await AcademicNotifications.recentDelivered();
     if (!mounted) return;
     await showModalBottomSheet<void>(context: context, showDragHandle: true,
-      isScrollControlled: true, builder: (sheetContext) => SafeArea(child: ConstrainedBox(
-        constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetContext).height * .8),
-        child: Padding(padding: const EdgeInsets.fromLTRB(20, 10, 20, 24), child: Column(
-          mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('Recent notifications', style: Theme.of(sheetContext).textTheme.titleLarge),
-          const SizedBox(height: 6),
-          const Text('Your last 3 delivered reminders on this device.'),
-          const SizedBox(height: 14),
-          if (recent.isEmpty) const ListTile(leading: Icon(Icons.notifications_none_rounded),
-            title: Text('No notifications yet'), subtitle: Text('New reminders will appear here once delivered.')),
-          for (final item in recent.take(3)) ListTile(
-            leading: const Icon(Icons.notifications_active_outlined),
-            title: Text((item['title'] ?? 'CampusOS reminder').toString()),
-            subtitle: Text((item['body'] ?? '').toString()),
-          ),
-          const SizedBox(height: 8),
-          Align(alignment: Alignment.centerRight,
-            child: TextButton(onPressed: () => Navigator.pop(sheetContext), child: const Text('Done'))),
-        ])),
-      )));
+      isScrollControlled: true,
+      builder: (sheetContext) => StatefulBuilder(builder: (sheetContext, refresh) =>
+        SafeArea(child: ConstrainedBox(
+          constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(sheetContext).height * .84),
+          child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(18, 12, 18, 26), children: [
+            Container(padding: const EdgeInsets.all(20),
+              decoration: BoxDecoration(
+                gradient: const LinearGradient(colors: [Color(0xFF342255), Color(0xFF65449B)]),
+                borderRadius: BorderRadius.circular(22)),
+              child: const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                Row(children: [Icon(Icons.auto_awesome_rounded, color: Color(0xFFFFE4B4)),
+                  SizedBox(width: 8), Text('Daily Insights', style: TextStyle(
+                    fontSize: 22, fontWeight: FontWeight.w800, color: Colors.white))]),
+                SizedBox(height: 10),
+                Text('Discover logic, philosophy, science and world knowledge throughout the day.',
+                  style: TextStyle(color: Color(0xFFF6EFFF), height: 1.5)),
+                SizedBox(height: 6),
+                Text('CAMPUS WALK · YOUR WALKWAY TO SUCCESS', style: TextStyle(
+                  fontSize: 10, letterSpacing: 1.1, color: Color(0xFFDAC7F6))),
+              ])),
+            const SizedBox(height: 14),
+            Card(child: SwitchListTile.adaptive(
+              secondary: const Icon(Icons.spa_outlined),
+              title: const Text('Daily Insights'),
+              subtitle: const Text('Every three hours during waking hours. Respects quiet hours.'),
+              value: AcademicNotifications.gentleEnabled,
+              onChanged: (value) async {
+                await AcademicNotifications.setGentleEnabled(value);
+                refresh(() {});
+              },
+            )),
+            const SizedBox(height: 10),
+            Text('Recent notifications', style: Theme.of(sheetContext).textTheme.titleLarge),
+            const SizedBox.shrink(),
+            const SizedBox(height: 4),
+            const Text('Your last three local reminder records. Open Campus notifications for more history.'),
+            const SizedBox(height: 10),
+            if (recent.isEmpty) Card(child: Padding(
+              padding: const EdgeInsets.all(18),
+              child: Column(children: [
+                Icon(Icons.nights_stay_rounded, size: 36,
+                  color: Theme.of(sheetContext).colorScheme.primary),
+                const SizedBox(height: 10),
+                const Text('Your notification space is quiet for now.'),
+                const Text('Your next scheduled reminder or insight will appear here.'),
+              ]))),
+            for (final item in recent.take(3)) Card(
+              margin: const EdgeInsets.only(bottom: 10),
+              child: Padding(padding: const EdgeInsets.all(12), child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start, children: [
+                  Container(padding: const EdgeInsets.all(9),
+                    decoration: BoxDecoration(
+                      color: Theme.of(sheetContext).colorScheme.primaryContainer,
+                      borderRadius: BorderRadius.circular(12)),
+                    child: Icon(Icons.favorite_border_rounded,
+                      color: Theme.of(sheetContext).colorScheme.onPrimaryContainer)),
+                  const SizedBox(width: 12),
+                  Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [Text((item['title'] ?? 'Campus Walk reminder').toString(),
+                      style: Theme.of(sheetContext).textTheme.titleMedium),
+                      const SizedBox(height: 4),
+                      Text((item['body'] ?? '').toString()),
+                      if(item['delivered']!=true)const Text('System delivery not confirmed; saved in local history.'),
+                      if ((item['source'] ?? '').toString().isNotEmpty)
+                        TextButton(onPressed: () => showDialog<void>(context: sheetContext, builder: (ctx) => AlertDialog(
+                          title: const Text('Original source'),
+                          content: SingleChildScrollView(child: SelectableText(item['source'].toString())),
+                          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))],
+                        )), child: const Text('View source reference')),
+                      if (motivationSource046((item['title'] ?? '').toString()) != null)
+                        TextButton(onPressed: () => showDialog<void>(context: sheetContext, builder: (ctx) => AlertDialog(
+                          title: Text((item['title'] ?? '').toString()),
+                          content: SingleChildScrollView(child: SelectableText(motivationSource046((item['title'] ?? '').toString())!)),
+                          actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Close'))],
+                        )), child: const Text('Read quotation and source')),
+                    ])),
+                ]))),
+            Align(alignment: Alignment.centerRight, child: TextButton(
+              onPressed: () => Navigator.pop(sheetContext), child: const Text('Done'))),
+          ]),
+        ))),
+    );
   }
 
   void showAppearance() {
@@ -389,6 +605,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   'Appearance',
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
+                const SizedBox.shrink(),
                 const SizedBox(height: 12),
                 ...options.map(
                   (option) => ListTile(
@@ -423,48 +640,6 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         : 18.0;
 
     return Scaffold(
-      bottomNavigationBar: wide
-          ? null
-          : NavigationBar(
-              selectedIndex: 0,
-              destinations: const [
-                NavigationDestination(
-                  icon: Icon(Icons.home_rounded),
-                  label: 'Home',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.menu_book_outlined),
-                  label: 'Courses',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.calendar_month_outlined),
-                  label: 'Timetable',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.auto_stories_outlined),
-                  label: 'Recall',
-                ),
-                NavigationDestination(
-                  icon: Icon(Icons.person_outline_rounded),
-                  label: 'Profile',
-                ),
-              ],
-              onDestinationSelected: (index) {
-                if (index == 1) {
-                  openScreen(const CoursesScreen());
-                } else if (index == 2) {
-                  openScreen(const LectureTimetableScreen());
-                } else if (index == 3) {
-                  openScreen(const RecallHistoryScreen());
-                } else if (index == 4) {
-                  openScreen(ProfileScreen(
-                    appearance: widget.appearance,
-                    onAppearanceChanged: widget.onAppearanceChanged,
-                    onLogout: widget.onLogout,
-                  ));
-                }
-              },
-            ),
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -475,61 +650,28 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                 await refreshMissions();
               },
               child: ListView(
-                padding: EdgeInsets.fromLTRB(pagePadding, 22, pagePadding, 32),
+                padding: EdgeInsets.fromLTRB(pagePadding, 18, pagePadding, 32),
                 children: [
                   buildHeader(),
-                  const SizedBox(height: 18),
+                  if (!AuthApi.onlineSessionVerified) Card(child: ListTile(
+                    leading: const Icon(Icons.cloud_off_outlined),
+                    title: Text(AuthApi.onlineAvailabilityMessage),
+                    subtitle: const Text('Your saved academic work is available. Online services require successful verification.'),
+                    trailing: const Icon(Icons.chevron_right),
+                    onTap: () => openScreen(const Subscription055iScreen()),
+                  )),
+                  const SizedBox(height: 12),
                   buildAcademicAssistant(),
-                  const SizedBox(height: 27),
-                  Text(
-                    'Your academic space',
-                    style: Theme.of(context).textTheme.headlineLarge?.copyWith(
-                      fontSize: width < 360 ? 26 : 30,
-                      letterSpacing: -0.7,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    'Don\'t just read. Remember what you study.',
-                    style: TextStyle(color: muted, fontSize: 14),
-                  ),
-                  const SizedBox(height: 23),
-                  if (wide)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(flex: 6, child: buildHero()),
-                        const SizedBox(width: 18),
-                        Expanded(flex: 5, child: buildStats()),
-                      ],
-                    )
-                  else ...[
-                    buildHero(),
-                    const SizedBox(height: 17),
-                    buildStats(),
-                  ],
-                  const SizedBox(height: 28),
-                  sectionHeading(
-                    'Your academic toolkit',
-                    'Everything in one place',
-                  ),
-                  const SizedBox(height: 14),
-                  buildToolkit(wide),
-                  const SizedBox(height: 28),
-                  if (wide)
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Expanded(child: buildMissions()),
-                        const SizedBox(width: 18),
-                        Expanded(child: buildPulse()),
-                      ],
-                    )
-                  else ...[
-                    buildMissions(),
-                    const SizedBox(height: 18),
-                    buildPulse(),
-                  ],
+                  if(widget.active)const SponsorPlacementR70(placement:'home'),
+                  const SizedBox(height: 12),
+                  Column(children:[buildMissions(),RetentionHomeM03(active:widget.active)]),
+                  const SizedBox(height: 18),
+                  buildHero(),
+                  const SizedBox(height: 18),
+                  buildStats(),
+                  const SizedBox(height: 18),
+                  buildQuickToolsR84(wide),
+                  ValueListenableBuilder<bool>(valueListenable:ProgressDeltaR96.conflictChanges,builder:(context,value,child)=>TextButton.icon(onPressed:_reviewProgressR96,icon:const Icon(Icons.sync_outlined),label:Text(CloudSync.progressConflict?'Review progress sync conflict':'Review synced progress'))),
                   const SizedBox(height: 18),
                 ],
               ),
@@ -541,69 +683,31 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   }
 
   Widget buildHeader() {
-    return Row(
-      children: [
-        Container(
-          height: 45,
-          width: 45,
-          decoration: BoxDecoration(
-            gradient: const LinearGradient(colors: [violet, Color(0xFF6C55E8)]),
-            borderRadius: BorderRadius.circular(15),
-          ),
-          child: Padding(padding: const EdgeInsets.all(4), child: Image.asset('assets/branding/campusos_icon_transparent.png',fit:BoxFit.contain)),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                'CampusOS',
-                style: TextStyle(
-                  color: foreground,
-                  fontSize: 19,
-                  fontWeight: FontWeight.w900,
-                ),
-              ),
-              Text(
-                'Your study companion',
-                style: TextStyle(color: muted, fontSize: 12),
-              ),
-            ],
-          ),
-        ),
-        Tooltip(
-          message: 'Your check-in streak — tap for the last 7 days',
-          child: InkWell(
-            onTap: showStreakDetails,
-            borderRadius: BorderRadius.circular(18),
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-              child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.local_fire_department_rounded,
-                    color: Color(0xFFFFB74D), size: 23),
-                const SizedBox(width: 2),
-                Text('$studyStreak', style: TextStyle(
-                  color: foreground, fontSize: 17, fontWeight: FontWeight.w900,
-                )),
-              ]),
-            ),
-          ),
-        ),
-        const SizedBox(width: 4),
-        IconButton.filledTonal(
-          tooltip: 'Appearance',
-          onPressed: showAppearance,
-          icon: const Icon(Icons.palette_outlined),
-        ),
-        const SizedBox(width: 5),
-        IconButton(
-          tooltip: 'Notifications',
-          onPressed: _showNotifications,
-          icon: const Icon(Icons.notifications_none_rounded),
-        ),
-      ],
-    );
+    final brand = Row(children: [
+      SizedBox(height: 53, width: 53, child: Image.asset(
+        'assets/branding/campus_walk_mark.png', cacheWidth: 192, fit: BoxFit.contain)),
+      const SizedBox(width: 12),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Campus Walk', style: TextStyle(color: foreground, fontSize: 22, fontWeight: FontWeight.w900)),
+        Text('Your Walkway to Success', style: TextStyle(color: muted, fontSize: 12)),
+      ])),
+    ]);
+    final actions = Wrap(spacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      Tooltip(message: 'Your check-in streak — tap for the last 7 days', child: TextButton.icon(
+        onPressed: showStreakDetails,
+        icon: const Icon(Icons.local_fire_department_rounded, color: Color(0xFFFFB74D), size: 23),
+        label: Text('$studyStreak', style: TextStyle(color: foreground, fontWeight: FontWeight.w900)))),
+      IconButton.filledTonal(tooltip: 'Appearance', onPressed: showAppearance, icon: const Icon(Icons.palette_outlined)),
+      IconButton(tooltip: 'Notifications', onPressed: _showNotifications, icon: const Icon(Icons.notifications_none_rounded)),
+    ]);
+    return LayoutBuilder(builder: (context, constraints) {
+      final compact = constraints.maxWidth < 420 || MediaQuery.textScalerOf(context).scale(16) > 20;
+      if (compact) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.start,
+          children: [brand, const SizedBox(height: 4), Align(alignment: Alignment.centerRight, child: actions)]);
+      }
+      return Row(children: [Expanded(child: brand), actions]);
+    });
   }
 
   Widget buildAcademicAssistant() {
@@ -615,21 +719,18 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     final todaysLectures = LectureStorage.getLectures().where((lecture) => lecture.day == now.weekday).length;
     final today = DateTime(now.year, now.month, now.day);
     final pending = AcademicTaskStorage.all(includeDone: false);
-    final upcoming = pending.where((task) {
-      final date = DateTime.tryParse((task['due_at'] ?? '').toString())?.toLocal();
-      return date != null && !date.isBefore(today);
-    }).toList();
-    final nextDue = upcoming.isEmpty ? null : DateTime.tryParse((upcoming.first['due_at'] ?? '').toString())?.toLocal();
-    final daysAway = nextDue == null ? null : DateTime(nextDue.year, nextDue.month, nextDue.day).difference(today).inDays;
+    final tomorrow = DateTime(today.year,today.month,today.day+1);
+    final dueToday=pending.where((task){final due=DateTime.tryParse((task['due_at']??'').toString())?.toLocal();return due!=null&&!due.isBefore(today)&&due.isBefore(tomorrow);}).length;
     final unfinished = missions.where((mission) => mission['done'] != true).length;
     // The app never claims to have rescheduled a missed mission unless that
     // rescheduling has actually been persisted by the mission engine.
     return Container(
-      padding: const EdgeInsets.all(19),
+      padding: const EdgeInsets.all(21),
       decoration: BoxDecoration(
-        color: panel,
-        borderRadius: BorderRadius.circular(22),
-        border: Border.all(color: accent.withValues(alpha: 0.30)),
+        gradient: LinearGradient(begin: Alignment.topLeft, end: Alignment.bottomRight,
+          colors: Theme.of(context).brightness==Brightness.dark ? const [Color(0xFF402A57), Color(0xFF30223F)] : const [Color(0xFFFFFCF7), Color(0xFFF0E4F3)]),
+        borderRadius: BorderRadius.circular(25),
+        border: Border.all(color: accent.withValues(alpha: 0.40)),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [Icon(Icons.auto_awesome_rounded, color: accent), const SizedBox(width: 8),
@@ -639,13 +740,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         Text('Here is your academic day at a glance.', style: TextStyle(color: muted)),
         const SizedBox(height: 14),
         _assistantLine(Icons.school_outlined, '$todaysLectures ${todaysLectures == 1 ? 'lecture' : 'lectures'} scheduled today'),
-        _assistantLine(Icons.event_note_outlined, daysAway == null
-          ? 'No upcoming academic deadlines recorded'
-          : '${upcoming.length} upcoming deadline${upcoming.length == 1 ? '' : 's'} · next ${daysAway == 0 ? 'due today' : 'in $daysAway day${daysAway == 1 ? '' : 's'}'}'),
-        _assistantLine(Icons.track_changes_outlined, '$unfinished study mission${unfinished == 1 ? '' : 's'} remaining today'),
-        const SizedBox(height: 6),
-        Text('Missed a study session? Your next Daily Mission helps you pick up gently. No streak punishment.',
-          style: TextStyle(color: muted, fontSize: 12)),
+        _assistantLine(Icons.event_note_outlined, '$dueToday academic deadlines recorded for today'),
+        if (AuthApi.hasAcademicIntelligence) ...[
+          _assistantLine(Icons.track_changes_outlined, '$unfinished study mission${unfinished == 1 ? '' : 's'} remaining today'),
+          const SizedBox(height: 6),
+          Text('Missed a study session? Your next Daily Mission helps you pick up gently. No streak punishment.',
+            style: TextStyle(color: muted, fontSize: 12)),
+          if(AuthApi.remoteFeatureEnabled('academic_coach')) OutlinedButton.icon(onPressed:()=>_openToolR84(AcademicToolR84.assistant),icon:const Icon(Icons.psychology_outlined),label:const Text('Ask your academic coach')),
+          if(AuthApi.remoteFeatureEnabled('academic_coach')) TextButton.icon(onPressed:()=>_openToolR84(AcademicToolR84.catchup),icon:const Icon(Icons.history),label:const Text('Review missed study activities')),
+        ],
       ]),
     );
   }
@@ -659,6 +762,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   );
 
   Widget buildHero() {
+    if (!AuthApi.hasAcademicIntelligence) {
+      return panelBox(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Study at your own pace', style: Theme.of(context).textTheme.titleLarge),
+        const SizedBox(height: 12),
+        FilledButton.icon(onPressed: openStudy, icon: const Icon(Icons.play_arrow_rounded), label: const Text('Start studying')),
+      ]));
+    }
     final progress = missions.isEmpty ? 0.0 : missions.where((m) => m['done'] == true).length / missions.length;
     final completed = missions.isNotEmpty && progress >= 1.0;
     final inProgress = progress > 0 && !completed;
@@ -670,7 +780,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
         gradient: const LinearGradient(
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
-          colors: [Color(0xFFAE79F4), Color(0xFF8049DE), Color(0xFF5930B3)],
+          colors: [Color(0xFF75469A), Color(0xFF482568), Color(0xFF251044)],
         ),
       ),
       child: Stack(
@@ -734,7 +844,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                             completed ? 'Today’s goals\nachieved!' : inProgress ? 'Keep the\nmomentum.' : 'Ready for\ntoday?',
                             style: TextStyle(
                               color: Colors.white,
-                              fontSize: 27,
+                              fontSize: MediaQuery.sizeOf(context).width < 360 ? 25 : 31,
                               height: 1.13,
                               fontWeight: FontWeight.w900,
                             ),
@@ -752,36 +862,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                     ),
                     const SizedBox(width: 10),
                     SizedBox(
-                      width: 86,
-                      height: 86,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        children: [
-                          SizedBox.expand(
-                            child: CircularProgressIndicator(
-                              value: progress,
-                              strokeWidth: 9,
-                              strokeCap: StrokeCap.round,
-                              backgroundColor: Colors.white.withValues(
-                                alpha: 0.25,
-                              ),
-                              color: mint,
-                            ),
-                          ),
-                          Text(
-                            '${(progress * 100).round()}%',
-                            style: const TextStyle(
-                              color: Colors.white,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 22,
-                            ),
-                          ),
-                        ],
-                      ),
+                      width: MediaQuery.sizeOf(context).width < 360 ? 76 : 98,
+                      height: MediaQuery.sizeOf(context).width < 360 ? 76 : 98,
+                      child: CampusProgress056(value: progress, color: Colors.white),
                     ),
                   ],
                 ),
-                const SizedBox(height: 21),
+                const SizedBox(height: 24),
                 SizedBox(
                   width: double.infinity,
                   child: FilledButton.icon(
@@ -819,7 +906,8 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       builder: (context, constraints) {
         const gap = 12.0;
 
-        final tileWidth = (constraints.maxWidth - gap) / 2;
+        final columns = constraints.maxWidth < 300 || MediaQuery.textScalerOf(context).scale(16) > 20 ? 1 : 2;
+        final tileWidth = (constraints.maxWidth - gap * (columns - 1)) / columns;
 
         return Wrap(
           spacing: gap,
@@ -879,7 +967,15 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     Color highlight,
   ) {
     return InkWell(
-      onTap: label == 'Deadlines' ? () => openScreen(const AcademicPlannerScreen()) : null,
+      onTap: () {
+        if (label == 'Courses' || label == 'Credit units') {
+          openScreen(const CoursesScreen());
+        } else if (label == 'Lectures') {
+          openScreen(const LectureTimetableScreen());
+        } else if (label == 'Deadlines') {
+          openScreen(const AcademicPlannerScreen());
+        }
+      },
       borderRadius: BorderRadius.circular(21),
       child: Container(
       constraints: const BoxConstraints(minHeight: 146),
@@ -919,137 +1015,88 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
               fontSize: 13,
               fontWeight: FontWeight.w800,
             ),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
           const SizedBox(height: 3),
           Text(
             caption,
             style: TextStyle(color: muted, fontSize: 11),
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
           ),
         ],
       ),
     ));
   }
 
-  Widget sectionHeading(String title, String subtitle) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(title, style: Theme.of(context).textTheme.titleLarge),
-        const SizedBox(height: 4),
-        Text(subtitle, style: TextStyle(color: muted, fontSize: 13)),
-      ],
-    );
+  Future<void> _openToolR84(AcademicToolR84 tool) async {
+    if(!AuthApi.hasUsableAccess || !widget.active) return;
+    if(tool == AcademicToolR84.start) { await openStudy(); return; }
+    if(tool == AcademicToolR84.quick) {
+      if(!AuthApi.hasAcademicIntelligence) { await openScreen(const Subscription055iScreen()); return; }
+      await _quickStudy(); return;
+    }
+    if(tool == AcademicToolR84.gpa) {
+      await showModalBottomSheet<void>(context: context, isScrollControlled: true, showDragHandle: true,
+        builder: (_) => const BasicCgpaCalculator()); return;
+    }
+    final Widget screen = switch(tool) {
+      AcademicToolR84.courses => const CoursesScreen(),
+      AcademicToolR84.timetable => const LectureTimetableScreen(),
+      AcademicToolR84.planner => const AcademicPlannerScreen(),
+      AcademicToolR84.notes => const SmartNotesScreen(),
+      AcademicToolR84.recall => const RecallHistoryScreen(),
+      AcademicToolR84.cgpa => const CgpaSimulatorScreen(),
+      AcademicToolR84.report => const AcademicReportScreen(),
+      AcademicToolR84.assistant => const AcademicAssistantScreenR90(),
+      AcademicToolR84.autopilot => const AcademicCoachM02(),
+      AcademicToolR84.tomorrow => const AcademicCoachM02(initialTomorrow:true),
+      AcademicToolR84.catchup => const AcademicIntelligenceM02(initialSection:0,openRecovery:true),
+      AcademicToolR84.mastery => const AcademicCoachM02(initialTab:1),
+      AcademicToolR84.practice => const AcademicCoachM02(initialTab:2),
+      AcademicToolR84.rescue => const AcademicIntelligenceM02(initialSection:0),
+      AcademicToolR84.mistakes => const AcademicIntelligenceM02(initialSection:1),
+      AcademicToolR84.comeback => const AcademicIntelligenceM02(initialSection:2),
+      AcademicToolR84.materials => const SharedMaterials034e(),
+      AcademicToolR84.questions => const InstitutionalQuestionsM02(),
+      AcademicToolR84.growth => const GrowthM03Screen(),
+      AcademicToolR84.allowances => const AcademicAllowancesM24(),
+      _ => throw StateError('Unexpected academic route'),
+    };
+    await openScreen(screen);
   }
-
-  Widget buildToolkit(bool wide) {
-    final tools = <(IconData, String, String, int)>[
-      (
-        Icons.library_books_rounded,
-        'My Courses',
-        'Manage registered courses',
-        1,
-      ),
-      (
-        Icons.calendar_month_rounded,
-        'Lecture Timetable',
-        'Your weekly schedule',
-        2,
-      ),
-      (Icons.auto_stories_rounded, 'Smart Recall', 'Recall & revision', 3),
-      (Icons.note_alt_rounded, 'Smart Notes', 'Text & photo study', 4),
-      (Icons.event_note_rounded, 'Study Planner', 'Tasks & deadlines', 5),
-      (Icons.school_rounded, 'CGPA Simulator', 'Grade scenarios', 6),
-      (Icons.insights_rounded, 'Weekly Report', 'Learning insights', 7),
-    ];
-
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final columns = wide ? 3 : 2;
-        const gap = 11.0;
-
-        final tileWidth =
-            (constraints.maxWidth - gap * (columns - 1)) / columns;
-
-        return Wrap(
-          spacing: gap,
-          runSpacing: gap,
-          children: tools.map((tool) {
-            return SizedBox(
-              width: tileWidth,
-              child: Material(
-                color: panel,
-                borderRadius: BorderRadius.circular(19),
-                child: InkWell(
-                  borderRadius: BorderRadius.circular(19),
-                  onTap: () {
-                    if (tool.$4 == 1) {
-                      openScreen(const CoursesScreen());
-                    } else if (tool.$4 == 2) {
-                      openScreen(const LectureTimetableScreen());
-                    } else if (tool.$4 == 3) {
-                      openScreen(const RecallHistoryScreen());
-                    } else if (tool.$4 == 4) {
-                      openScreen(const SmartNotesScreen());
-                    } else if (tool.$4 == 5) {
-                      openScreen(const AcademicPlannerScreen());
-                    } else if (tool.$4 == 6) {
-                      openScreen(const CgpaSimulatorScreen());
-                    } else if (tool.$4 == 7) {
-                      openScreen(const AcademicReportScreen());
-                    } else {
-                      comingSoon(tool.$2);
-                    }
-                  },
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 123),
-                    padding: const EdgeInsets.all(14),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Container(
-                          width: 37,
-                          height: 37,
-                          decoration: BoxDecoration(
-                            color: subtle,
-                            borderRadius: BorderRadius.circular(11),
-                          ),
-                          child: Icon(tool.$1, size: 21, color: accent),
-                        ),
-                        const SizedBox(height: 12),
-                        Text(
-                          tool.$2,
-                          style: TextStyle(
-                            color: foreground,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 13,
-                          ),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        const SizedBox(height: 4),
-                        Text(
-                          tool.$3,
-                          style: TextStyle(color: muted, fontSize: 11),
-                          maxLines: 2,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            );
-          }).toList(),
-        );
-      },
-    );
+  Future<void> _allToolsR84() async {
+    final epoch = AuthApi.sessionGeneration;
+    final selected = await Navigator.of(context).push<AcademicToolR84>(MaterialPageRoute<AcademicToolR84>(
+      builder: (_) => const AcademicDirectoryR84()));
+    if (mounted && widget.active && epoch == AuthApi.sessionGeneration && selected != null) {
+      await _openToolR84(selected);
+    }
   }
+  Widget buildQuickToolsR84(bool wide) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    Row(children:[Expanded(child:Text('Academic tools',style:Theme.of(context).textTheme.titleLarge)),TextButton(onPressed:_allToolsR84,child:const Text('More tools'))]),
+    const SizedBox(height:8),
+    LayoutBuilder(builder: (context, constraints) {
+      final columns = constraints.maxWidth < 300 || MediaQuery.textScalerOf(context).scale(16)>20 ? 1 : wide ? 3 : 2;
+      final width = (constraints.maxWidth - (columns-1)*8)/columns;
+      return Wrap(spacing:8, runSpacing:8, children: [
+        for(final tool in (AuthApi.hasUnlimitedAcademicUsage?_pinnedTools:_defaultQuickTools))
+          SizedBox(width:width, child: Card(margin:EdgeInsets.zero, clipBehavior:Clip.antiAlias,
+            child: InkWell(onTap:()=>_openToolR84(tool),child:Padding(padding:const EdgeInsets.all(14),
+              child:Column(crossAxisAlignment:CrossAxisAlignment.start,children:[Icon(tool.icon,color:Theme.of(context).colorScheme.primary),
+                const SizedBox(height:8),Text(tool.label,style:Theme.of(context).textTheme.titleSmall)]))))),
+      ]);
+    }),
+    if(AuthApi.hasUnlimitedAcademicUsage) Align(alignment:Alignment.centerRight,child:TextButton.icon(onPressed:_choosePinnedToolsR84,icon:const Icon(Icons.push_pin_outlined),label:const Text('Customize quick tools'))),
+    const SizedBox(height:8),
+  ]);
 
   Widget buildMissions() {
+    if (!AuthApi.hasAcademicIntelligence) {
+      return panelBox(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Daily missions', style: Theme.of(context).textTheme.titleLarge),
+        const Text('Daily planning is currently unavailable. Your basic study tools and saved records remain available.'),
+        OutlinedButton(onPressed: () => openScreen(const Subscription055iScreen()), child: const Text('View Plus access')),
+        OutlinedButton(onPressed:()=>openScreen(const GrowthM03Screen()),child:const Text('Personal study challenges')),
+      ]));
+    }
     final progress = missions.isEmpty ? 0.0 : missions.where((m) => m['done'] == true).length / missions.length;
 
     return panelBox(
@@ -1064,25 +1111,17 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
               ),
-              Text(
-                '${(progress * 100).round()}%',
-                style: TextStyle(color: accent, fontWeight: FontWeight.w900),
-              ),
+              Semantics(label:'Daily mission completion ${(progress * 100).round()} percent',child:SizedBox(width:60,height:60,child:Stack(alignment:Alignment.center,children:[SizedBox.expand(child:CircularProgressIndicator(value:progress,strokeWidth:5,color:accent,backgroundColor:subtle)),Text('${(progress*100).round()}%',style:TextStyle(color:foreground,fontWeight:FontWeight.w800,fontSize:13))]))),
             ],
           ),
           const SizedBox(height: 5),
           Text(
-            'Small actions based on your courses, deadlines and revision.',
+            'Small actions based on your courses, deadlines, weak topics and unfinished work.',
             style: TextStyle(color: muted, fontSize: 12),
           ),
-          const SizedBox(height: 14),
-          LinearProgressIndicator(
-            value: progress,
-            minHeight: 7,
-            borderRadius: BorderRadius.circular(8),
-            color: accent,
-            backgroundColor: subtle,
-          ),
+          const SizedBox(height:12),
+          FilledButton.icon(onPressed:()=>openScreen(const AcademicCoachM02()),icon:const Icon(Icons.auto_awesome),label:const Text('Plan my day')),
+          TextButton.icon(onPressed:()=>openScreen(const GrowthM03Screen()),icon:const Icon(Icons.flag_outlined),label:const Text('Personal study challenges')),
           const SizedBox(height: 13),
           ...List.generate(
             missions.length,
@@ -1113,125 +1152,7 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
     );
   }
 
-  Widget buildPulse() {
-    const periods = ['Today', 'This week', 'This month'];
-    final snapshot = _communityPulse;
 
-    return panelBox(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(Icons.auto_graph_rounded, color: accent),
-              const SizedBox(width: 9),
-              Expanded(
-                child: Text(
-                  'Campus Pulse',
-                  style: Theme.of(context).textTheme.titleLarge,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'See how CampusOS students are progressing together. Results are anonymous; no names or student counts.',
-            style: TextStyle(color: muted, fontSize: 12),
-          ),
-          const SizedBox(height: 15),
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: List.generate(
-                periods.length,
-                (index) => Padding(
-                  padding: const EdgeInsets.only(right: 7),
-                  child: ChoiceChip(
-                    label: Text(periods[index]),
-                    selected: selectedPeriod == index,
-                    onSelected: (_) {
-                      setState(() {
-                        selectedPeriod = index;
-                        _communityPulse = null;
-                      });
-                      refreshCommunityPulse();
-                    },
-                  ),
-                ),
-              ),
-            ),
-          ),
-          const SizedBox(height: 16),
-          Container(
-            padding: const EdgeInsets.all(15),
-            decoration: BoxDecoration(
-              color: subtle,
-              borderRadius: BorderRadius.circular(15),
-            ),
-            child: Row(
-              children: [
-                Icon(Icons.groups_outlined, color: accent, size: 27),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        snapshot != null ? 'Community achievement' : 'Awaiting verified community statistics',
-                        style: TextStyle(
-                          color: foreground,
-                          fontWeight: FontWeight.w800,
-                          fontSize: 14,
-                        ),
-                      ),
-                      const SizedBox(height: 5),
-                      Text(
-                        snapshot != null
-                          ? 'Updated ${snapshot.asOf.toLocal().toString().split('.').first}'
-                          : (_pulseNotice ?? 'Connect to the internet to see community progress for ${periods[selectedPeriod].toLowerCase()}.'),
-                        style: TextStyle(color: muted, fontSize: 12),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 15),
-          pulseRow('Completed all planned goals', snapshot == null ? '—' : '${snapshot.percent100}%'),
-          pulseRow('Reached 90% or more', snapshot == null ? '—' : '${snapshot.percent90}%'),
-          pulseRow('Reached 50% or more', snapshot == null ? '—' : '${snapshot.percent50}%'),
-          TextButton.icon(onPressed: _pulseLoading ? null : refreshCommunityPulse,
-            icon: const Icon(Icons.refresh), label: Text(_pulseLoading ? 'Updating…' : 'Refresh Campus Pulse')),
-          Text(
-            'Includes students with active access. Your offline progress will count after it syncs.',
-            style: TextStyle(color: muted, fontSize: 11),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget pulseRow(String label, String value) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 13),
-      child: Row(
-        children: [
-          Expanded(
-            child: Text(
-              label,
-              style: TextStyle(color: foreground, fontSize: 12),
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            value,
-            style: TextStyle(color: muted, fontWeight: FontWeight.bold),
-          ),
-        ],
-      ),
-    );
-  }
 
   Widget panelBox({required Widget child}) {
     return Container(

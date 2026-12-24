@@ -1,11 +1,20 @@
+import 'academic_feature_r162.dart';
+import '../services/academic_change056.dart';
+import '../widgets/study_visual_m08.dart';
+import '../widgets/remote_feature_gate_r36.dart';
+import '../widgets/feature_help_m01.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import '../services/local_question_generator.dart';
+import '../services/academic_quota_m24.dart';
+import '../services/auth_api.dart';
+import 'academic_allowances_m24.dart';
 import '../services/recall_answer_assessment.dart';
 import '../services/recall_session_storage.dart';
 import '../services/cloud_sync.dart';
 import '../services/recall_storage.dart';
 import '../services/course_storage.dart';
+import '../services/lesson_notes_storage.dart';
 
 /// One-question-at-a-time recall. Theory answers are self-assessed; no exact
 /// wording score is applied. Progress is saved locally so students can leave
@@ -28,7 +37,9 @@ class RecallPracticeScreen extends StatefulWidget {
     this.courseId = '',
     this.courseName = '',
     this.courseCode = '',
-  });
+    this.localSourceCurrent,
+    this.localSourceRead,
+  }) : assert((localSourceCurrent==null)==(localSourceRead==null));
 
   final String missionId;
   final String topic;
@@ -44,12 +55,21 @@ class RecallPracticeScreen extends StatefulWidget {
   final String courseId;
   final String courseName;
   final String courseCode;
+  /// Explicit temporary document practice. No copied source, question or
+  /// answer enters the existing persistent recall/session or sync stores.
+  final bool Function()? localSourceCurrent;
+  final String Function()? localSourceRead;
 
   @override
   State<RecallPracticeScreen> createState() => _RecallPracticeScreenState();
 }
 
 class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
+  final sessionEpoch=AuthApi.sessionGeneration;
+  bool get localDocument=>widget.localSourceCurrent!=null;
+  bool _documentInvalidated=false;
+  bool get current=>!_documentInvalidated&&sessionEpoch==AuthApi.sessionGeneration&&AuthApi.account!=null&&AuthApi.hasAcademicIntelligence&&!AuthApi.protectedStudyBlocked&&AuthApi.remoteFeatureEnabled('recall')&&(widget.localSourceCurrent?.call()??true);
+  void _documentChanged(){if(!mounted||!localDocument||current)return;_documentInvalidated=true;saveDebounce?.cancel();setState((){questions.clear();answers.clear();warnings.clear();completedIndices.clear();skippedIndices.clear();answerController.clear();questionController.clear();loading=false;});}
   final questionController = TextEditingController();
   final answerController = TextEditingController();
   final Map<int, String> answers = <int, String>{};
@@ -95,14 +115,18 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
         '${widget.missionId}_${DateTime.now().microsecondsSinceEpoch}';
     answerController.addListener(_answerChanged);
     questionController.addListener(_questionChanged);
+    if(localDocument){LessonNotesStorage.changes.addListener(_documentChanged);AuthApi.remotePolicyChanges.addListener(_documentChanged);AuthApi.sessionEnded.addListener(_documentChanged);}
     _loadSession();
   }
 
   Future<void> _loadSession() async {
+    final epoch = sessionEpoch;
+    if(!current)return;
     try {
-      await RecallStorage.initialize();
-      await RecallSessionStorage.initialize();
-      final saved = RecallSessionStorage.read(sessionId);
+      if(!localDocument){await RecallStorage.initialize();await RecallSessionStorage.initialize();}
+      if(!current)return;
+      final saved = localDocument?null:RecallSessionStorage.read(sessionId);
+      final notes = localDocument?widget.localSourceRead!():widget.notes;
       if (saved != null) {
         final rawQuestions = saved['questions'];
         if (rawQuestions is List) {
@@ -141,9 +165,13 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
           ));
         } else {
           final result = LocalQuestionGenerator.generateDetailed(
-            widget.notes,
+            notes,
             topic: widget.topic,
           );
+          if (result.questions.isNotEmpty) {
+            await AcademicQuotaM24.use('study_advanced');
+            if (!mounted || epoch != AuthApi.sessionGeneration || !current) return;
+          }
           questions.addAll(result.questions);
           warnings.addAll(result.warnings);
         }
@@ -161,8 +189,9 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
         }
       }
       if (mounted) setState(() => loading = false);
-    } catch (_) {
+    } catch (error) {
       if (mounted) {
+        showAcademicAllowanceNotice(context,error);
         setState(() {
           loading = false;
           loadError = 'Could not open your saved recall session. Your study notes remain safe.';
@@ -236,9 +265,10 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _persistProgress() async {
-    if (questions.isEmpty) return;
+    if (localDocument||questions.isEmpty||!current) return;
     try {
       await RecallSessionStorage.initialize();
+      if(!current)return;
       await RecallSessionStorage.save(
         sessionId: sessionId,
         missionId: widget.missionId,
@@ -265,6 +295,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _checkFillBlank() async {
+    if(!current)return;
     final item = currentQuestion;
     if (item == null) return;
     if (answerController.text.trim().isEmpty) {
@@ -284,7 +315,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
 
   Future<void> _rate(String rating) async {
     final item = currentQuestion;
-    if (item == null || busy) return;
+    if (item == null || busy||!current) return;
     final response = answerController.text.trim();
     if (response.isEmpty && rating != 'Again') {
       ScaffoldMessenger.of(context).showSnackBar(
@@ -295,8 +326,10 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
 
     saveDebounce?.cancel();
     setState(() => busy = true);
+    final epoch=sessionEpoch;
     try {
-      await RecallStorage.initialize();
+      if(!localDocument){await RecallStorage.initialize();
+      if(!current)return;
       await RecallStorage.save(
         missionId: widget.missionId,
         topic: widget.topic,
@@ -312,7 +345,8 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
         courseId: widget.courseId,
         courseName: widget.courseName,
         courseCode: widget.courseCode,
-      );
+      );}
+      if(!current)return;
       answers[currentIndex] = response;
       completedIndices.add(currentIndex);
       skippedIndices.remove(currentIndex);
@@ -324,6 +358,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
         showSummary = true;
       }
       await _persistProgress();
+      if(!localDocument)unawaited(AcademicChange056.refresh(generation:epoch,syncCloud:false).catchError((Object _){}));
       if (mounted) setState(() {});
     } catch (_) {
       if (mounted) {
@@ -337,7 +372,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _skipQuestion() async {
-    if (currentQuestion == null || busy) return;
+    if (currentQuestion == null || busy || !current) return;
     saveDebounce?.cancel();
     answers[currentIndex] = answerController.text;
     skippedIndices.add(currentIndex);
@@ -353,7 +388,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _reviewSkipped() async {
-    if (skippedIndices.isEmpty) return;
+    if (skippedIndices.isEmpty || !current) return;
     final next = skippedIndices.toList()..sort();
     final index = next.first;
     skippedIndices.remove(index);
@@ -365,9 +400,12 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _finishRecall() async {
+    if(localDocument){if(mounted)Navigator.of(context).pop();return;}
+    if(!current)return;
     saveDebounce?.cancel();
     if (skippedIndices.isEmpty) {
       await RecallSessionStorage.initialize();
+      if(!current)return;
       await RecallSessionStorage.delete(sessionId);
       CloudSync.queueSync();
     } else {
@@ -378,6 +416,8 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _leaveForLater() async {
+    if(localDocument){if(mounted)Navigator.of(context).pop();return;}
+    if(!current)return;
     saveDebounce?.cancel();
     await _persistProgress();
     if (!mounted) return;
@@ -385,6 +425,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   Future<void> _rephraseCurrent() async {
+    if(!current)return;
     final item = currentQuestion;
     if (item == null) return;
     final updated = LocalQuestionGenerator.rephrase(item);
@@ -492,7 +533,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
         const SizedBox(height: 10),
         Text('$completed of ${questions.length} questions reviewed${skipped > 0 ? ' · $skipped skipped for later' : ''}.', textAlign: TextAlign.center),
         const SizedBox(height: 20),
-        const Text('Your progress is saved. There are no grades or penalties for questions you chose to skip.', textAlign: TextAlign.center),
+        Text(localDocument?'This temporary practice is not saved. There are no grades or penalties for questions you chose to skip.':'Your progress is saved. There are no grades or penalties for questions you chose to skip.', textAlign: TextAlign.center),
         const SizedBox(height: 24),
         if (skipped > 0) ...[
           FilledButton.icon(
@@ -519,7 +560,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
         const Card(
           child: Padding(
             padding: EdgeInsets.all(16),
-            child: Text('CampusOS could not find enough clear facts to create reliable questions. Your study notes are still saved. Add a definition, explanation or clear bullet points and try again.'),
+            child: Text('Campus Walk could not find enough clear facts to create reliable questions. Your study notes are still saved. Add a definition, explanation or clear bullet points and try again.'),
           ),
         ),
         const SizedBox(height: 12),
@@ -530,6 +571,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
 
   @override
   void dispose() {
+    if(localDocument){LessonNotesStorage.changes.removeListener(_documentChanged);AuthApi.remotePolicyChanges.removeListener(_documentChanged);AuthApi.sessionEnded.removeListener(_documentChanged);}
     saveDebounce?.cancel();
     questionController.removeListener(_questionChanged);
     answerController.removeListener(_answerChanged);
@@ -539,7 +581,9 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RemoteFeatureGateR36(feature:'recall',builder:_buildContent);
+  Widget _buildContent(BuildContext context) {
+    if(!current)return Scaffold(appBar:AppBar(title:const Text('Study access changed')),body:const Center(child:Text('Academic or document access changed. Reopen this feature.')));
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -553,6 +597,8 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
             onPressed: busy || loading ? null : _leaveForLater,
           ),
           actions: [
+            if(!localDocument&&(questions.isEmpty||showSummary)) IconButton(onPressed:busy?null:()=>Navigator.of(context).push(MaterialPageRoute(builder:(_)=>const AcademicFeatureR162(origin:'recall'))),icon:const Icon(Icons.auto_awesome),tooltip:'AI practice helper'),
+            const FeatureHelpM01(feature: "Active Recall", steps: ["Read each question and attempt an answer without checking your notes.", "Submit your response and review the feedback.", "Finish the session to review your results; revisit weak topics."]),
             if (!loading && questions.isNotEmpty && !showSummary)
               TextButton(onPressed: busy ? null : _skipQuestion, child: const Text('Skip')),
           ],
@@ -569,11 +615,13 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
                           : ListView(
                               padding: const EdgeInsets.all(20),
                               children: [
+const StudyHeroM08(title:'Recall before you reveal',subtitle:'Practise remembering, then compare your answer with your notes.',icon:Icons.psychology_outlined,eyebrow:'ACTIVE RECALL'),const SizedBox(height:12),
                                 if (displayedCourseName.trim().isNotEmpty)
                                   Text('$displayedCourseName · $displayedCourseCode', style: Theme.of(context).textTheme.titleMedium),
                                 Text(widget.topic.isEmpty ? 'Recall what you learned' : widget.topic, style: Theme.of(context).textTheme.titleLarge),
                                 const SizedBox(height: 8),
                                 const Text('No grades or pressure. Try remembering first, then compare with your notes.'),
+                                if(localDocument)const Text('Temporary document practice. Questions and answers are not saved; closing the session discards them.'),
                                 const SizedBox(height: 16),
                                 _warningCards(),
                                 Row(
@@ -672,7 +720,7 @@ class _RecallPracticeScreenState extends State<RecallPracticeScreen> {
                                 const SizedBox(height: 8),
                                 const Text('Again: I could not recall it yet. Hard: I remembered some of it. Good: I remembered most of it. Easy: I can explain it confidently.'),
                                 const SizedBox(height: 12),
-                                TextButton(onPressed: busy ? null : _leaveForLater, child: const Text('Maybe later')),
+                                TextButton(onPressed: busy ? null : _leaveForLater, child: Text(localDocument?'Close temporary practice':'Maybe later')),
                               ],
                             ),
         ),

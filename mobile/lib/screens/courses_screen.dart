@@ -1,4 +1,10 @@
+import '../services/academic_change056.dart';
+import '../services/auth_api.dart';
+import '../widgets/study_visual_m08.dart';
+import '../widgets/remote_feature_gate_r36.dart';
+import '../widgets/feature_help_m01.dart';
 import '../services/cloud_sync.dart';
+import '../widgets/campus_section_list056.dart';
 import 'package:flutter/material.dart';
 
 import '../models/campus_course.dart';
@@ -100,7 +106,9 @@ class _CoursesScreenState extends State<CoursesScreen> {
                 );
 
                 try {
+                  final epoch=AuthApi.sessionGeneration;
                   await CourseStorage.saveCourse(course);
+                  try{await AcademicChange056.refresh(generation:epoch,syncCloud:false);}catch(_){/* Authoritative edit succeeded; outlook can retry. */}
                   CloudSync.queueSync();
 
                   if (!mounted) return;
@@ -124,6 +132,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
                     ? 'Add a course'
                     : 'Edit course',
                 subtitle: 'Organize your semester in one place.',
+                helpSteps: const ['Enter the course code and title.', 'Choose the credit units.', 'Tap Save to keep the course.'],
                 primaryLabel: existing == null
                     ? 'Save course'
                     : 'Save changes',
@@ -245,6 +254,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
           'Existing lecture records will not be automatically deleted.',
       confirmLabel: 'Delete',
       destructive: true,
+      helpSteps: const ['Check the course code in the message.', 'Choose Delete to remove the active course, or Cancel to keep it.', 'Existing lecture records are not automatically deleted.'],
     );
 
     if (!confirmed || !mounted) return;
@@ -252,7 +262,9 @@ class _CoursesScreenState extends State<CoursesScreen> {
     setState(() => _busy = true);
 
     try {
-      await CourseStorage.deleteCourse(course);
+      final epoch=AuthApi.sessionGeneration;
+                  await CourseStorage.deleteCourse(course);
+                  try{await AcademicChange056.refresh(generation:epoch,syncCloud:false);}catch(_){/* Authoritative edit succeeded; outlook can retry. */}
       CloudSync.queueSync();
 
       if (!mounted) return;
@@ -269,12 +281,14 @@ class _CoursesScreenState extends State<CoursesScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RemoteFeatureGateR36(feature:'courses',builder:_buildContent);
+  Widget _buildContent(BuildContext context) {
+    final visible = _visibleCourses;
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     return Scaffold(
       appBar: AppBar(
+        bottom: PreferredSize(preferredSize: Size.fromHeight(FeatureHelpM01.barHeight(context)), child: const Align(alignment: Alignment.centerRight, child: FeatureHelpM01(feature: 'Courses', steps: ['Tap Add course.', 'Enter the course code, title and credit units.', 'Save and update your courses when needed.']))),
         title: const Text(
           'My Courses',
           style: TextStyle(
@@ -290,48 +304,15 @@ class _CoursesScreenState extends State<CoursesScreen> {
       body: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 850),
-          child: ListView(
+          child: CampusSectionList056(
             padding: EdgeInsets.fromLTRB(
               CampusResponsive.pagePadding(context),
               18,
               CampusResponsive.pagePadding(context),
               110,
             ),
-            children: [
-              Container(
-                padding: const EdgeInsets.all(22),
-                decoration: BoxDecoration(
-                  color: colors.primary.withValues(alpha: 0.11),
-                  borderRadius: BorderRadius.circular(24),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.school_rounded,
-                      color: colors.primary,
-                      size: 38,
-                    ),
-                    const SizedBox(width: 17),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            '${_courses.length} registered courses',
-                            style: theme.textTheme.titleMedium,
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            '$_totalUnits total credit units',
-                            style: theme.textTheme.bodyMedium,
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            header: [
+              StudyHeroM08(title:'${_courses.length} registered courses',subtitle:'$_totalUnits total credit units · Your semester at a glance',icon:Icons.school_outlined,eyebrow:'MY COURSES'),
               const SizedBox(height: 24),
               TextField(
                 onChanged: (value) {
@@ -345,7 +326,7 @@ class _CoursesScreenState extends State<CoursesScreen> {
               const SizedBox(height: 22),
               if (_courses.isEmpty)
                 _emptyState(context)
-              else if (_visibleCourses.isEmpty)
+              else if (visible.isEmpty)
                 Padding(
                   padding: const EdgeInsets.all(30),
                   child: Text(
@@ -354,11 +335,9 @@ class _CoursesScreenState extends State<CoursesScreen> {
                     style: theme.textTheme.bodyLarge,
                   ),
                 )
-              else
-                ..._visibleCourses.map(
-                  (course) => _courseCard(course),
-                ),
             ],
+            itemCount: visible.length,
+            itemBuilder: (context, index) => _courseCard(visible[index]),
           ),
         ),
       ),

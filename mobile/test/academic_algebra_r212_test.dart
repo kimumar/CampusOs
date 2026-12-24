@@ -1,0 +1,7 @@
+import 'dart:convert';
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:campusos_mobile/services/academic_numeric_r211.dart';
+import 'package:campusos_mobile/services/academic_assistant_r90.dart';
+void compare(dynamic actual,dynamic expected){if(expected is List){expect(actual,isA<List>());expect((actual as List).length,expected.length);for(var i=0;i<expected.length;i++){compare(actual[i],expected[i]);}}else{final n=(expected as num).toDouble();final tolerance=n.abs()*1e-12;expect(actual,closeTo(n,tolerance>1e-13?tolerance:1e-13));}}
+void main(){final rows=jsonDecode(File('../scripts/fixtures/academic_algebra_r212.json').readAsStringSync()) as List;for(final row in rows){test('algebra/statistics/matrix ${row['q']}',(){final r=AcademicNumericR211.answer(row['q'] as String);expect(r?['status'],row['status']);if(row['status']=='ok'){final result=r!;expect(result['kind'],row['kind']);final k=(row as Map).containsKey('values')?'values':'value';compare(result[k],row[k]);expect(AcademicNumericR211.message(result),contains('Approximate result'));}});}test('local assistant routes without course data or inference',(){final r=AcademicAssistantR90.answer('solve x^2-5*x+6=0',{});expect(r['message'],contains('x ='));expect(r['route'],'');expect(AcademicAssistantR90.answer('matrix determinant [[1,2],[3,4]]',{})['message'],contains('-2'));expect(AcademicAssistantR90.answer('calculate my CGPA',{})['route'],'cgpa');});}

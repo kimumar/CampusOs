@@ -90,8 +90,10 @@ class CampusCourseCard extends StatelessWidget {
                     ),
                     if (onEdit != null || onDelete != null) ...[
                       const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
+                      Wrap(
+                        alignment: WrapAlignment.end,
+                        spacing: 4,
+                        runSpacing: 4,
                         children: [
                           if (onEdit != null && !busy)
                             TextButton.icon(

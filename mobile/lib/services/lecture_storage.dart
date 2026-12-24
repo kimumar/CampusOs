@@ -1,6 +1,8 @@
 import 'cloud_sync.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'account_scope.dart';
+import 'academic_actions_m36b.dart';
+import 'course_storage.dart';
 
 import '../models/lecture_session.dart';
 
@@ -27,6 +29,14 @@ class LectureStorage {
     }
 
     return box;
+  }
+
+  static LectureSession? forRecovery(String id) {
+    final raw = _database.get(AccountScope.key(id));
+    if (raw == null) return null;
+    // Refuse to overwrite an unreadable local record.
+    if (raw is! Map || DateTime.tryParse((raw['updated_at'] ?? raw['updatedAt'] ?? '').toString()) == null) throw StateError('Unreadable local academic record');
+    return LectureSession.fromMap(Map<String,dynamic>.from(raw));
   }
 
   static List<LectureSession> allForSync() {
@@ -78,6 +88,14 @@ class LectureStorage {
       throw ArgumentError('Lecture ID is required.');
     }
 
+    if (lecture.isDeleted) {
+      await _database.put(AccountScope.key(lecture.id), lecture.toMap());
+      CloudSync.queueSync();
+      return;
+    }
+    if (forRecovery(lecture.id)?.isDeleted == true) {
+      throw StateError('Deleted lecture cannot be restored under the same ID');
+    }
     if (lecture.day < 1 || lecture.day > 7) {
       throw ArgumentError('Invalid lecture day.');
     }
@@ -97,6 +115,36 @@ class LectureStorage {
 
     await _database.put(AccountScope.key(lecture.id), lecture.toMap());
     CloudSync.queueSync();
+  }
+
+  static Future<void> applyConfirmedMove(LectureSession shown,Map<String,dynamic> action,{required bool confirmed,required void Function() guard})async{
+    if(!confirmed)throw StateError('Explicit confirmation required.');
+    final a=AcademicActionsM36B.validate(action),owner=AccountScope.id,generation=AccountScope.generation;
+    guard();
+    final current=AcademicActionsM36B.lecture(a,CourseStorage.getCourses(),getLectures());
+    if(current==null||!AcademicActionsM36B.same(shown.toMap(),current.toMap()))throw StateError('Lecture changed; review again.');
+    final at=AcademicActionsM36B.nextRevision(shown.updatedAt.toIso8601String(),DateTime.now().toUtc());
+    final candidate=current.copyWith(day:a['day'] as int,startMinute:a['start_minute'] as int,endMinute:a['end_minute'] as int,updatedAt:at);
+    if(candidate.day==shown.day&&candidate.startMinute==shown.startMinute&&candidate.endMinute==shown.endMinute)throw StateError('Lecture already has that time.');
+    if(findConflict(candidate)!=null)throw StateError('Lecture times overlap.');
+    guard();
+    if(AccountScope.id!=owner||AccountScope.generation!=generation)throw StateError('Account changed; review again.');
+    // No asynchronous gap between the final guard and the account-scoped put.
+    await saveLecture(candidate);
+  }
+
+  /// Preserve manually edited and archived records. Imported timetable entries
+  /// are recurring weekly and require an explicit student confirmation.
+  static Future<bool> importNotice(String account, LectureSession lecture) async {
+    if (AccountScope.id != account || !lecture.id.startsWith('connect_lecture_')) {
+      throw StateError('Account or announcement changed');
+    }
+    if (_database.containsKey(AccountScope.key(lecture.id))) return false;
+    if (findConflict(lecture) != null) {
+      throw StateError('Conflicting lecture; review your timetable first');
+    }
+    await saveLecture(lecture);
+    return true;
   }
 
   static Future<void> deleteLecture(

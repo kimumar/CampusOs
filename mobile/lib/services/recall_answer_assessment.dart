@@ -4,6 +4,11 @@ class RecallAnswerAssessment {
   RecallAnswerAssessment._();
 
   static String normalize(String value) {
+    // Preserve expression punctuation, decimal separators, signs and case.
+    // Numeric/technical answers remain exact, not guessed equivalent.
+    if (RegExp(r'[0-9=+*/^<>×÷−√±%]|[-–—]\s*[A-Za-z0-9]').hasMatch(value)) {
+      return value.trim().replaceAll('−', '-').replaceAll(RegExp(r'\s+'), ' ');
+    }
     var normalized = value.toLowerCase();
     const punctuation = <String>[
       '.', ',', ';', ':', '!', '?', '(', ')', '[', ']', '{', '}',

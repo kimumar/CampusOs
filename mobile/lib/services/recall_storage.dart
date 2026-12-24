@@ -1,5 +1,7 @@
 import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'account_scope.dart';
+import 'private_recovery_r123.dart';
+import 'academic_revision_cache_r98.dart';
 
 /// Account-isolated, offline recall and revision records.
 /// Existing keys and fields remain compatible; new metadata is additive.
@@ -10,7 +12,9 @@ class RecallStorage {
   static Box<dynamic>? _box;
 
   static Future<void> initialize() async {
-    _box ??= await Hive.openBox<dynamic>(boxName);
+    if(_box?.isOpen!=true)_box=await Hive.openBox<dynamic>(boxName);
+    await Hive.openBox<dynamic>('campus_metadata_sync_r98');
+    if(AccountScope.active){final owner=AccountScope.id,generation=AccountScope.generation;await PrivateRecoveryR123.serial(()=>PrivateRecoveryR123.purgeRecallWitnessesLocked(owner,generation));}
   }
 
   static Box<dynamic> get _db {
@@ -23,14 +27,15 @@ class RecallStorage {
 
   static String _key(String id) => AccountScope.key('recall::$id');
 
+  static bool hidden(String owner,String id){if(!Hive.isBoxOpen('campus_metadata_sync_r98'))return true;return PrivateRecoveryR123.recordDeleted(Hive.box<dynamic>('campus_metadata_sync_r98'),owner,'recall',id);}
   static List<Map<String, dynamic>> all() {
     final results = <Map<String, dynamic>>[];
     for (final key in _db.keys) {
-      if (!AccountScope.owns(key) || !key.toString().contains('::recall::')) {
+      if (!AccountScope.owns(key) || !key.toString().startsWith('${AccountScope.id}::recall::')) {
         continue;
       }
       final value = _db.get(key);
-      if (value is Map) results.add(Map<String, dynamic>.from(value));
+      if (value is Map && !PrivateRecoveryR123.deleted(value) && !hidden(AccountScope.id,key.toString().substring('${AccountScope.id}::recall::'.length))) results.add(Map<String, dynamic>.from(value));
     }
     results.sort((a, b) =>
         (b['created_at'] as String? ?? '').compareTo(a['created_at'] as String? ?? ''));
@@ -75,7 +80,10 @@ class RecallStorage {
     String courseId = '',
     String courseName = '',
     String courseCode = '',
-  }) async {
+  }) {
+    final owner=AccountScope.id,generation=AccountScope.generation;
+    return PrivateRecoveryR123.serial(() async {
+    PrivateRecoveryR123.check(owner,generation);
     if (question.trim().isEmpty) {
       throw ArgumentError('A question is required');
     }
@@ -87,7 +95,9 @@ class RecallStorage {
     final id = recordId?.trim().isNotEmpty == true
         ? recordId!.trim()
         : '${now.microsecondsSinceEpoch}';
-    await _db.put(_key(id), <String, dynamic>{
+    final witness=await PrivateRecoveryR123.witness(owner,generation);PrivateRecoveryR123.check(owner,generation);
+    if(PrivateRecoveryR123.recordDeleted(witness,owner,'recall',id))throw StateError('Known deleted recall card');
+    await _db.put('$owner::recall::$id', <String, dynamic>{
       'id': id,
       'mission_id': missionId,
       'topic': topic.trim(),
@@ -104,20 +114,39 @@ class RecallStorage {
       'accepted_answers': acceptedAnswers,
       'created_at': now.toIso8601String(),
       'next_review_at': now.add(Duration(days: interval)).toIso8601String(),
+    });await _db.flush();PrivateRecoveryR123.check(owner,generation);AcademicRevisionCacheR98.clear();
     });
   }
 
-  static Future<void> reschedule(String id, String rating) async {
+  static Future<void> reschedule(String id, String rating) {
+    final owner=AccountScope.id,generation=AccountScope.generation;
+    return PrivateRecoveryR123.serial(() async {
+    final witness=await PrivateRecoveryR123.witness(owner,generation);PrivateRecoveryR123.check(owner,generation);
+    if(PrivateRecoveryR123.recordDeleted(witness,owner,'recall',id))throw StateError('Known deleted recall card');
     final interval = intervalDays(rating);
-    final key = _key(id);
+    final key = '$owner::recall::$id';
     final raw = _db.get(key);
     if (raw is! Map) throw StateError('Recall record not found');
     final record = Map<String, dynamic>.from(raw);
+    final now=DateTime.now().toUtc();
     record['rating'] = rating;
-    record['next_review_at'] = DateTime.now()
-        .toUtc()
+    record['reviewed_at']=now.toIso8601String();
+    record['next_review_at'] = now
         .add(Duration(days: interval))
         .toIso8601String();
-    await _db.put(key, record);
+    await _db.put(key, record);await _db.flush();PrivateRecoveryR123.check(owner,generation);AcademicRevisionCacheR98.clear();
+    });
+  }
+  static Future<void> delete(String id){
+    final owner=AccountScope.id,generation=AccountScope.generation,key='$owner::recall::$id';
+    return PrivateRecoveryR123.serial(()async{
+      final witness=await PrivateRecoveryR123.witness(owner,generation);PrivateRecoveryR123.check(owner,generation);
+      if(!_db.containsKey(key)&&!PrivateRecoveryR123.recordDeleted(witness,owner,'recall',id))return;
+      await witness.put(PrivateRecoveryR123.witnessKey(owner,'recall',id),true);await witness.flush();AcademicRevisionCacheR98.clear();PrivateRecoveryR123.check(owner,generation);
+      await _db.delete(key);await _db.flush();PrivateRecoveryR123.check(owner,generation);
+      final revision=await Hive.openBox<dynamic>('campus_academic_m02_v1');PrivateRecoveryR123.check(owner,generation);
+      final bank=revision.get('$owner::m02::bank');if(bank is Map&&bank.containsKey(id)){final next=Map<String,dynamic>.from(bank)..remove(id);await revision.put('$owner::m02::bank',next);await revision.flush();}
+      PrivateRecoveryR123.check(owner,generation);
+    });
   }
 }

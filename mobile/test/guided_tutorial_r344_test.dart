@@ -1,0 +1,4 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:campusos_mobile/services/academic_knowledge_r299.dart';
+import 'package:campusos_mobile/services/chat_vault_r161.dart';
+void main(){test('guided open responses, adaptive prior, and ambiguity',(){final q='guided lesson: subtext in theatre arts',t=AcademicKnowledgeR299.tutorial(q)!;expect(t['level'],'initial');final p=AcademicKnowledgeR299.practice(t['prompt'] as String)!;final next=AcademicKnowledgeR299.tutorial(q,List.filled((p['items'] as List).length,'first'))!;expect(next['level'],'extension');final g=GuidedPracticeR228(next['items'],plus:true);g.submit(g.row['answer'] as String);expect(g.done,false);expect(g.revealed,true);g.next('developing');expect(AcademicKnowledgeR299.tutorial('guided lesson: validity')!['status'],'ambiguous');expect(()=>GuidedPracticeR228(t['items'],plus:false),throwsFormatException);});}

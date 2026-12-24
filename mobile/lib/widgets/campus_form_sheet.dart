@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'campus_route056y.dart';
 
 class CampusFormSheet extends StatelessWidget {
   const CampusFormSheet({
@@ -10,6 +11,7 @@ class CampusFormSheet extends StatelessWidget {
     required this.primaryLabel,
     required this.onPrimaryPressed,
     this.subtitle,
+    this.helpSteps = const [],
     this.isSaving = false,
     this.secondaryLabel = 'Cancel',
     this.onSecondaryPressed,
@@ -17,6 +19,7 @@ class CampusFormSheet extends StatelessWidget {
 
   final String title;
   final String? subtitle;
+  final List<String> helpSteps;
   final Widget child;
   final String primaryLabel;
   final VoidCallback? onPrimaryPressed;
@@ -28,7 +31,7 @@ class CampusFormSheet extends StatelessWidget {
     required BuildContext context,
     required WidgetBuilder builder,
   }) {
-    return showModalBottomSheet<T>(
+    return retainedCampusSheet<T>(
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
@@ -50,6 +53,7 @@ class CampusFormSheet extends StatelessWidget {
     );
 
     final sheetHeight = usableHeight * 0.90;
+    final compact = sheetHeight < 440 || MediaQuery.textScalerOf(context).scale(16) > 22;
 
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -73,10 +77,8 @@ class CampusFormSheet extends StatelessWidget {
                     const BorderRadius.vertical(
                   top: Radius.circular(26),
                 ),
-                child: Column(
-                  children: [
-                    // Fixed header.
-                    Padding(
+                child: Builder(builder: (context) {
+                  final header = Padding(
                       padding: const EdgeInsets.fromLTRB(
                         20, 12, 12, 8,
                       ),
@@ -122,6 +124,7 @@ class CampusFormSheet extends StatelessWidget {
                               ),
                             ],
                           ),
+                          if (helpSteps.isNotEmpty) Text(helpSteps.join('\n'),style:theme.textTheme.bodySmall),
                           if (subtitle != null)
                             Text(
                               subtitle!,
@@ -129,26 +132,8 @@ class CampusFormSheet extends StatelessWidget {
                             ),
                         ],
                       ),
-                    ),
-
-                    // Scrollable form content.
-                    Expanded(
-                      child: SingleChildScrollView(
-                        primary: false,
-                        physics:
-                            const ClampingScrollPhysics(),
-                        keyboardDismissBehavior:
-                            ScrollViewKeyboardDismissBehavior
-                                .onDrag,
-                        padding: const EdgeInsets.fromLTRB(
-                          20, 12, 20, 24,
-                        ),
-                        child: child,
-                      ),
-                    ),
-
-                    // Fixed footer.
-                    Container(
+                    );
+                  final footer = Container(
                       width: double.infinity,
                       padding: const EdgeInsets.fromLTRB(
                         20, 12, 20, 12,
@@ -202,9 +187,21 @@ class CampusFormSheet extends StatelessWidget {
                           ],
                         ),
                       ),
-                    ),
-                  ],
-                ),
+                    );
+                  final form = Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 20, 24), child: child);
+                  // With a keyboard, landscape or large text, every control including Save
+                  // remains reachable by scrolling instead of overflowing a fixed footer.
+                  if (compact) {
+                    return SingleChildScrollView(
+                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                      child: Column(children: [header, form, footer]));
+                  }
+                  return Column(children: [header,
+                    Expanded(child: SingleChildScrollView(primary: false,
+                      keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag, child: form)),
+                    footer]);
+                }),
               ),
             ),
           ),

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Standardized empty state for CampusOS screens.
+/// Standardized empty state for Campus Walk screens.
 ///
 /// Displays an icon, title, optional message, and an optional primary action.
 /// Used consistently when no data is available to display.
@@ -25,9 +25,9 @@ class CampusEmptyState extends StatelessWidget {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
 
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(32),
+    return Semantics(liveRegion: true, child: Center(
+      child: SingleChildScrollView(child: Padding(
+        padding: const EdgeInsets.all(20),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -65,13 +65,13 @@ class CampusEmptyState extends StatelessWidget {
               const SizedBox(height: 20),
               FilledButton.icon(
                 onPressed: action,
-                icon: const Icon(Icons.add_rounded),
+                icon: const Icon(Icons.arrow_forward_rounded),
                 label: Text(actionLabel!),
               ),
             ],
           ],
         ),
-      ),
-    );
+      )),
+    ));
   }
 }

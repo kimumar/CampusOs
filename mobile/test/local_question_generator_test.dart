@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 // ignore: avoid_relative_lib_imports
-import '../lib/services/local_question_generator.dart';
+import 'package:campusos_mobile/services/local_question_generator.dart';
 
 void main() {
   test('generates adaptive questions from detailed paragraph notes', () {

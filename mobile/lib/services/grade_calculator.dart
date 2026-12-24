@@ -15,6 +15,14 @@ class GradeCalculator {
     return units == 0 ? null : points / units;
   }
 
+  /// Minimum weighted semester average implied by a user-entered target.
+  /// This is arithmetic, not a forecast or an official grade.
+  static Map<String,dynamic>? goalRequirement({required int scale,required double previous,required int previousUnits,required int currentUnits,required double target}) {
+    if(!{4,5}.contains(scale)||!previous.isFinite||!target.isFinite||previous<0||previous>scale||target<0||target>scale||previousUnits<0||previousUnits>10000||(previousUnits==0&&previous!=0)||currentUnits<=0||currentUnits>10000)return null;
+    final required=(target*(previousUnits+currentUnits)-previous*previousUnits)/currentUnits;
+    final maximum=projectedCgpa(previousCgpa:previous,previousUnits:previousUnits,currentUnits:currentUnits,currentGradePoints:(scale*currentUnits).toDouble())!;
+    return {'required_average':required<0?0.0:required,'maximum_cgpa':maximum,'feasible':required<=scale+1e-9,'current_units':currentUnits};
+  }
   static double? projectedCgpa({
     required double previousCgpa,
     required int previousUnits,

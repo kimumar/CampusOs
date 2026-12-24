@@ -1,11 +1,11 @@
 {
-  "name": "CampusOS",
-  "short_name": "CampusOS",
+  "name": "Campus Walk",
+  "short_name": "Campus Walk",
   "start_url": ".",
   "display": "standalone",
   "background_color": "#0F0A26",
   "theme_color": "#6C55E8",
-  "description": "Your smart study companion",
+  "description": "Your Walkway to Success \u2014 academic productivity and progress",
   "orientation": "portrait-primary",
   "prefer_related_applications": false,
   "icons": [

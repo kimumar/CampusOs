@@ -14,6 +14,15 @@ void main() {
         8000);
   });
 
+  test('debug plaintext is restricted to loopback or RFC1918 addresses', () {
+    for (final host in ['127.0.0.1', '10.0.2.2', '172.31.1.1', '192.168.0.2']) {
+      expect(ApiEndpointPolicy.validate('http://$host:8000', releaseMode: false).host, host);
+    }
+    for (final host in ['example.org', '8.8.8.8', '172.32.0.1', '192.169.1.1', '169.254.1.1']) {
+      expect(() => ApiEndpointPolicy.validate('http://$host', releaseMode: false), throwsFormatException);
+    }
+  });
+
   test('rejects credentials, query parameters, routes and unsafe schemes', () {
     for (final url in [
       'https://user:pass@api.example.com',

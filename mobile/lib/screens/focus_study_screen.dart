@@ -1,5 +1,21 @@
+import '../services/account_scope.dart';
+import '../widgets/document_import_help_m36c.dart';
+import 'academic_feature_r162.dart';
+import 'academic_allowances_m24.dart';
+import '../widgets/study_visual_m08.dart';
+import '../widgets/remote_feature_gate_r36.dart';
+import '../widgets/feature_help_m01.dart';
+import '../services/auth_api.dart';
+import '../services/academic_quota_m24.dart';
+import '../services/academic_change056.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'shared_materials034e.dart';
+import 'package:file_picker/file_picker.dart';
+import '../services/academic_image_m39a.dart';
+import '../services/document_image_bounds_r214.dart';
+import '../services/document_text_extractor.dart';
+import '../services/photo_text_recognizer.dart';
 import '../services/study_draft_storage.dart';
 import '../services/study_mission_storage.dart';
 import 'recall_practice_screen.dart';
@@ -13,20 +29,33 @@ import '../services/study_session_storage.dart';
 class FocusStudyScreen extends StatefulWidget {
   const FocusStudyScreen({
     super.key, required this.missionId, required this.title,
-    this.courseId = '', this.initialNotes = '', this.initialTopic = '',
+    this.courseId = '', this.initialNotes = '', this.initialTopic = '', this.quickStart=false,
   });
   final String missionId;
   final String title;
   final String courseId;
   final String initialNotes;
   final String initialTopic;
+  final bool quickStart;
 
   @override
   State<FocusStudyScreen> createState() => _FocusStudyScreenState();
 }
 
 class _FocusStudyScreenState extends State<FocusStudyScreen> {
+  final _generation = AuthApi.sessionGeneration;
+  bool get _sameSession => _generation == AuthApi.sessionGeneration;
   static const List<int> durationOptions = [15, 25, 45, 60];
+  static const studyTemplates = <(String,String)>[
+    ('Recall and explain','Recall the main ideas without notes, then explain them in my own words.'),
+    ('Lecture review','Summarize the lecture, clarify key definitions and identify one question.'),
+    ('Practice problems','Solve representative problems and note errors to review.'),
+    ('Spaced revision','Revisit difficult topics, test recall and plan the next review.'),
+    ('Exam preparation','Practice under examination conditions and review weak areas.'),
+    ('Concept connections','Connect this topic to earlier concepts and construct a worked example.'),
+  ];
+  int get templateCount => AuthApi.hasUnlimitedAcademicUsage?studyTemplates.length:AcademicQuotaM24.allowance('study_templates',3).clamp(0,studyTemplates.length).toInt();
+
   bool useTimer = false;
   String selectedCourseId = '';
   String get selectedCourseName {
@@ -48,6 +77,8 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
   int elapsedSeconds = 0;
   bool loading = true;
   bool saving = false;
+  bool importingMaterials = false;
+  String? materialFeedback;
   bool dirty = false;
   String? error;
 
@@ -63,6 +94,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
   Future<void> _load() async {
     try {
       await StudyDraftStorage.initialize();
+      if (!mounted || !_sameSession) return;
       final draft = StudyDraftStorage.read(widget.missionId);
       selectedCourseId = (draft?['course_id'] ?? widget.courseId).toString();
       if (!CourseStorage.allForSync().any((course) => course.id == selectedCourseId)) {
@@ -78,6 +110,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
         elapsedSeconds = ((draft['elapsed_seconds'] as num?)?.toInt() ?? 0).clamp(0, targetSeconds);
       } else {
         topicController.text = widget.initialTopic;
+        if(widget.quickStart){useTimer=true;targetMinutes=25;}
         notesController.text = widget.initialNotes;
       }
       setState(() { loading = false; dirty = false; });
@@ -94,7 +127,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
   }
 
   Future<void> _saveDraft() async {
-    if (loading || saving || error != null) return;
+    if (loading || saving || error != null || !_sameSession) return;
     try {
       await StudyDraftStorage.save(
         missionId: widget.missionId,
@@ -110,6 +143,49 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
     } catch (_) {
       if (mounted) setState(() => error = 'Autosave failed. Keep this screen open and retry.');
     }
+  }
+
+  void _appendMaterialText(String extracted, String source) {
+    if (!mounted || !_sameSession) return;
+    notesController.text = DocumentTextExtractor.appendReviewedText(notesController.text, extracted);
+    if (mounted) setState(() => materialFeedback = '$source extracted locally. Review the text before saving your draft.');
+  }
+
+  Future<void> _importPdfForStudy() async {
+    if (importingMaterials || !_sameSession) return;
+    setState(() => importingMaterials = true);
+    try {
+      final picked = await FilePicker.platform.pickFiles(
+        type: FileType.custom, allowedExtensions: ['pdf'], withData: false, withReadStream: true);
+      if (picked == null || !mounted || !_sameSession) return;
+      final file = picked.files.single;
+      if (file.size > DocumentTextExtractor.maximumPdfBytes) {
+        throw const FormatException('Choose a PDF smaller than 8 MB.');
+      }
+      final bytes = await DocumentTextExtractor.readPdfStream(file.readStream,file.size);
+      if (!mounted || !_sameSession) return;
+      final extracted = await DocumentTextExtractor.extractPdf(bytes);
+      _appendMaterialText(extracted, 'PDF');
+    } catch (error) {
+      if (mounted) setState(() => materialFeedback = 'PDF import: $error');
+    } finally { if (mounted) setState(() => importingMaterials = false); }
+  }
+
+  Future<void> _importImageForStudy() async {
+    if (importingMaterials || !_sameSession) return;
+    setState(() => importingMaterials = true);
+    try {
+      final picked=await FilePicker.platform.pickFiles(type:FileType.custom,allowedExtensions:['png','jpg','jpeg'],withData:false,withReadStream:true);
+      if(picked==null||!mounted||!_sameSession)return;
+      void guard(){if(!mounted||!_sameSession)throw StateError('Study access changed.');}
+      final file=picked.files.single,bytes=await AcademicImageM39A.read(file.readStream,file.size,guard:guard);
+      final extracted=await PhotoTextRecognizer.extractFromBytes(bytes,DocumentImageBoundsR214.validateForDecode(bytes),guard:guard);guard();
+      await AcademicQuotaM24.use('ocr');
+      if (!mounted || !_sameSession) return;
+      _appendMaterialText(extracted, 'Image OCR');
+    } catch (error) {
+      if (mounted) setState(() => materialFeedback = 'Image OCR: $error');
+    } finally { if (mounted) setState(() => importingMaterials = false); }
   }
 
   void _toggleTimer() {
@@ -144,7 +220,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
   }
 
   Future<void> _finish() async {
-    if (saving) return;
+    if (saving || !_sameSession) return;
     _stopTimer();
     autosave?.cancel();
     setState(() => saving = true);
@@ -160,10 +236,12 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
         targetMinutes: targetMinutes,
         courseId: selectedCourseId,
       );
-      if (useTimer && elapsedSeconds >= 60) {
+      if (!_sameSession) return;
+      if (AuthApi.hasAcademicIntelligence && useTimer && elapsedSeconds >= 60) {
         await StudyMissionStorage.recordFocus(widget.missionId, elapsedSeconds ~/ 60);
       }
       await StudySessionStorage.initialize();
+      if (!_sameSession) return;
       await StudySessionStorage.record(
         id: '${widget.missionId}_${DateTime.now().microsecondsSinceEpoch}',
         missionId: widget.missionId,
@@ -176,7 +254,9 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
             objectiveController.text.trim().length >= 20 || elapsedSeconds >= 60,
       );
       // Completing a study activity never depends on using the optional timer.
-      await StudyMissionStorage.setCompleted(widget.missionId, true);
+      if (!_sameSession) return;
+      if (AuthApi.hasAcademicIntelligence) await StudyMissionStorage.setCompleted(widget.missionId, true);
+      if (!_sameSession) return;
       // Reset the active timer after recording so a second tap cannot double-count it.
       elapsedSeconds = 0;
       await StudyDraftStorage.save(
@@ -189,14 +269,15 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
         targetMinutes: targetMinutes,
         courseId: selectedCourseId,
       );
-      if (!mounted) return;
+      await AcademicChange056.refresh(generation: _generation);
+      if (!mounted || !_sameSession) return;
 
       final startRecall = await showDialog<bool>(
         context: context,
         builder: (dialogContext) => AlertDialog(
-          title: const Text('Study session saved'),
+          title: const Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Study session saved'), SizedBox.shrink()]),
           content: const Text(
-            'Your notes are saved. Would you like CampusOS to create recall questions from what you studied?',
+            'Your notes are saved. Would you like Campus Walk to create recall questions from what you studied?',
           ),
           actions: [
             TextButton(
@@ -228,7 +309,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
           final addMoreNotes = await showDialog<bool>(
             context: context,
             builder: (dialogContext) => AlertDialog(
-              title: const Text('A little more detail is needed'),
+              title: const Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [Text('A little more detail is needed'), SizedBox.shrink()]),
               content: Text('Your notes are saved.\n\n$warningText'),
               actions: [
                 TextButton(
@@ -245,6 +326,11 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
           if (!mounted) return;
           if (addMoreNotes == true) return;
         } else {
+          try { await AcademicQuotaM24.use('study_advanced'); } catch (error) {
+            if(mounted) showAcademicAllowanceNotice(context,error);
+            return;
+          }
+          if (!mounted || !_sameSession) return;
           final recallTopic = topicController.text.trim().isEmpty
               ? widget.title
               : topicController.text.trim();
@@ -302,7 +388,8 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RemoteFeatureGateR36(feature:'study',builder:_buildContent);
+  Widget _buildContent(BuildContext context) {
     final remaining = (targetSeconds - elapsedSeconds).clamp(0, targetSeconds);
     final timerLabel = '${(remaining ~/ 60).toString().padLeft(2, '0')}:${(remaining % 60).toString().padLeft(2, '0')}';
     return PopScope(
@@ -311,6 +398,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
       child: Scaffold(
         appBar: AppBar(
           title: const Text('Study Workspace'),
+          bottom: PreferredSize(preferredSize: Size.fromHeight(FeatureHelpM01.barHeight(context)), child: Align(alignment: Alignment.centerRight, child: FeatureHelpM01(feature: widget.quickStart ? "Quick Study" : "Study Workspace", steps: widget.quickStart ? const ["Choose a course or study topic.", "Use the preset 25-minute focus timer, or adjust the time.", "Save your completed session or continue to recall."] : const ["Choose your study topic and available study time.", "Add or select study material and start the timer.", "Study the material, then save your session or proceed to recall."]))),
           leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: saving ? null : _leave),
         ),
         body: SafeArea(child: loading
@@ -324,6 +412,8 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
             : Center(child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 680),
                 child: ListView(padding: const EdgeInsets.fromLTRB(20, 16, 20, 40), children: [
+const StudyHeroM08(title:'Make this study session count',subtitle:'Choose a goal, focus and capture what you learn.',icon:Icons.timer_outlined,eyebrow:'STUDY WORKSPACE'),const SizedBox(height:12),
+                  OutlinedButton.icon(onPressed: saving||useTimer?null:() async {final selection=notesController.selection;final selected=selection.isValid&&!selection.isCollapsed?selection.textInside(notesController.text):'';await Navigator.of(context).push(MaterialPageRoute(builder:(_)=>AcademicFeatureR162(origin:'study_material',selectedExcerpt:selected)));},icon:const Icon(Icons.auto_awesome),label:const Text('AI study material helper')),
                   Text(selectedCourseName.isNotEmpty ? selectedCourseName : 'Independent study',
                     style: Theme.of(context).textTheme.titleLarge),
                   if (selectedCourseCode.isNotEmpty)
@@ -351,14 +441,50 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
                   TextField(controller: topicController, maxLength: 120,
                     decoration: const InputDecoration(labelText: 'Topic', hintText: 'e.g. Database normalization', border: OutlineInputBorder())),
                   const SizedBox(height: 12),
+                  if(AuthApi.hasAcademicIntelligence) ...[
+                    Text('Study templates',style:Theme.of(context).textTheme.titleMedium),
+                    Wrap(spacing:8,runSpacing:6,children:[for(final template in studyTemplates.take(templateCount)) ActionChip(label:Text(template.$1),onPressed:saving||objectiveController.text.trim().isNotEmpty?null:(){if(_sameSession&&AuthApi.hasAcademicIntelligence)objectiveController.text=template.$2;})]),
+                    if(!AuthApi.hasUnlimitedAcademicUsage&&templateCount<studyTemplates.length)const Text('Plus includes the complete template library. You can always write your own learning objective.'),
+                  ],
                   TextField(controller: objectiveController, maxLength: 300, maxLines: 2,
                     decoration: const InputDecoration(labelText: 'Learning objective', hintText: 'What should you understand today?', border: OutlineInputBorder())),
                   const SizedBox(height: 12),
+          OutlinedButton.icon(icon: const Icon(Icons.folder_open), label: const Text('Shared study materials'), onPressed: () async {
+            final course=selectedCourseId, owner=AccountScope.id, scope=AccountScope.generation;
+            final text = await Navigator.of(context).push<String>(MaterialPageRoute(builder: (_) => SharedMaterials034e(pickText:true,courseId:course)));
+            if (!context.mounted || !mounted || !_sameSession || owner!=AccountScope.id || scope!=AccountScope.generation || selectedCourseId!=course || !AuthApi.remoteFeatureEnabled('study') || !AuthApi.remoteFeatureEnabled('smart_notes') || AuthApi.protectedStudyBlocked || text == null || text.isEmpty) return;
+            if(course.isNotEmpty&&(!AuthApi.remoteFeatureEnabled('courses')||!CourseStorage.getCourses().any((c)=>c.id==course)))return;
+            try{notesController.text=DocumentTextExtractor.appendReviewedText(notesController.text,text);}
+            on FormatException catch(e){if(mounted)setState(()=>materialFeedback=e.message.toString());}
+          }),
                   TextField(controller: notesController, maxLines: 9, minLines: 5,
                     decoration: const InputDecoration(labelText: 'My study notes', hintText: 'Write definitions, examples and key ideas...', alignLabelWithHint: true, border: OutlineInputBorder())),
+                  const SizedBox(height: 12),
+                  Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      const SizedBox.shrink(),
+                      Text('Study materials', style: Theme.of(context).textTheme.titleMedium),
+                      const SizedBox(height: 6),
+                      const Text('Import text from PDF or a photographed page without sending the source file to our servers.'),
+                      const SizedBox(height: 12),
+                      Wrap(spacing: 8, runSpacing: 8, children: [
+                        OutlinedButton.icon(onPressed: importingMaterials ? null : _importPdfForStudy,
+                          icon: const Icon(Icons.picture_as_pdf_outlined), label: const Text('Import PDF')),
+                        OutlinedButton.icon(onPressed: importingMaterials ? null : _importImageForStudy,
+                          icon: const Icon(Icons.image_outlined), label: const Text('Image OCR')),
+                      ]),
+                      if (importingMaterials) const LinearProgressIndicator(),
+                      const DocumentImportHelpM36C(),
+                      if (materialFeedback != null) Padding(
+                        padding: const EdgeInsets.only(top: 8), child: Text(materialFeedback!)),
+                      const Text('Direct imports retain extracted text only. Shared study materials can retain originals locally.',
+                        style: TextStyle(fontSize: 12)),
+                    ],
+                  ))),
                   const SizedBox(height: 18),
                   Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+                    const SizedBox.shrink(),
                     Text('Study at your own pace', style: Theme.of(context).textTheme.titleMedium),
                     const SizedBox(height: 8),
                     SegmentedButton<bool>(
@@ -402,6 +528,7 @@ class _FocusStudyScreenState extends State<FocusStudyScreen> {
                     ],
                   ]))),
                   const SizedBox(height: 14),
+                  const SizedBox.shrink(),
                   TextButton.icon(
                     onPressed: saving ? null : () => Navigator.of(context).push(
                       MaterialPageRoute<void>(builder: (_) => const RecallHistoryScreen())),

@@ -55,6 +55,11 @@ class CampusCourse {
   }
 
   factory CampusCourse.fromMap(Map<String, dynamic> map) {
+    if ((map['is_deleted'] == true || map['is_deleted'] == 1) && !map.containsKey('created_at')) {
+      final at = DateTime.parse(map['updated_at'] as String).toUtc();
+      return CampusCourse(id: map['id'] as String, code: '', title: '', units: 0,
+        createdAt: at, updatedAt: at, isDeleted: true);
+    }
     return CampusCourse(
       id: map['id'] as String,
       code: map['code'] as String,

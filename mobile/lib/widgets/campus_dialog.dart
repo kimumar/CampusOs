@@ -10,6 +10,7 @@ abstract final class CampusDialog {
     String confirmLabel = 'Confirm',
     String cancelLabel = 'Cancel',
     bool destructive = false,
+    List<String> helpSteps = const [],
   }) async {
     final result = await showDialog<bool>(
       context: context,
@@ -41,7 +42,10 @@ abstract final class CampusDialog {
                   const SizedBox(height: 14),
                   Flexible(
                     child: SingleChildScrollView(
-                      child: Text(message),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                        if (helpSteps.isNotEmpty) Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(helpSteps.join('\n'))),
+                        Text(message),
+                      ]),
                     ),
                   ),
                   const SizedBox(height: 22),

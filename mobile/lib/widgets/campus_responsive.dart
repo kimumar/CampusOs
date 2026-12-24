@@ -2,7 +2,7 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-/// Shared responsive dimensions for CampusOS.
+/// Shared responsive dimensions for Campus Walk.
 ///
 /// Keep layout decisions centralized so every new
 /// screen follows the same mobile-first rules.

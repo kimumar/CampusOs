@@ -3,20 +3,39 @@ import 'package:flutter/material.dart';
 class CampusTheme {
   CampusTheme._();
 
-  static const Color violet = Color(0xFF6C55E8);
-  static const Color ink = Color(0xFF202037);
-  static const Color ivory = Color(0xFFF8F7FC);
+  static const Color violet = Color(0xFF673AB7);
+  static const Color ink = Color(0xFF251044);
+  static const Color ivory = Color(0xFFFBF7ED);
 
   static const double bodySize = 16;
   static const double secondarySize = 14;
   static const double sectionTitleSize = 22;
   static const double headingSize = 32;
   static const double minimumTouchSize = 48;
+  static const Duration motionFast = Duration(milliseconds: 160);
+  static const Duration motionStandard = Duration(milliseconds: 220);
+  static const double cardRadius = 22;
+  static Duration motion(BuildContext context, [Duration duration = motionStandard]) =>
+      MediaQuery.disableAnimationsOf(context) || MediaQuery.accessibleNavigationOf(context)
+          ? Duration.zero : duration;
+
+  static const Color gold = Color(0xFFD4AF37);
+  static const Color champagne = Color(0xFFF5DF9A);
+  static const Color royal = Color(0xFF251044);
+
+  // Shared authentication-derived backdrop; keep theme surfaces opaque.
+  static LinearGradient authGradient(BuildContext context) {
+    final colors=Theme.of(context).colorScheme;
+    return LinearGradient(begin:Alignment.topLeft,end:Alignment.bottomRight,
+      colors:[colors.primaryContainer,colors.surface,colors.tertiaryContainer],stops:const [0,.53,1]);
+  }
+  static Widget backdrop(BuildContext context, Widget child) => DecoratedBox(
+    decoration:BoxDecoration(gradient:authGradient(context)),child:child);
 
   static ThemeData get light => _build(
         brightness: Brightness.light,
         background: ivory,
-        surface: Colors.white,
+        surface: const Color(0xFFFFFCF7),
         text: ink,
         secondaryText: const Color(0xFF666477),
         accent: violet,
@@ -24,20 +43,20 @@ class CampusTheme {
 
   static ThemeData get dark => _build(
         brightness: Brightness.dark,
-        background: const Color(0xFF141321),
-        surface: const Color(0xFF242239),
+        background: const Color(0xFF20152E),
+        surface: const Color(0xFF30223F),
         text: const Color(0xFFF7F4FF),
         secondaryText: const Color(0xFFBBB5D0),
-        accent: const Color(0xFFC4A2FF),
+        accent: const Color(0xFFF5DF9A),
       );
 
   static ThemeData get nightComfort => _build(
         brightness: Brightness.dark,
-        background: const Color(0xFF1C1928),
-        surface: const Color(0xFF2A2638),
+        background: const Color(0xFF251D2D),
+        surface: const Color(0xFF362A3A),
         text: const Color(0xFFF0E8E2),
         secondaryText: const Color(0xFFD1C6CF),
-        accent: const Color(0xFFC3B3F2),
+        accent: const Color(0xFFE2C68B),
       );
 
   static ThemeData _build({
@@ -66,7 +85,7 @@ class CampusTheme {
     final textTheme = TextTheme(
       headlineLarge: TextStyle(
         fontSize: headingSize,
-        fontWeight: FontWeight.w900,
+        fontWeight: FontWeight.w800,
         letterSpacing: -0.8,
         color: text,
       ),
@@ -116,23 +135,29 @@ class CampusTheme {
       useMaterial3: true,
       brightness: brightness,
       colorScheme: colorScheme,
-      scaffoldBackgroundColor: background,
+      scaffoldBackgroundColor: Colors.transparent,
       canvasColor: background,
       textTheme: textTheme,
       visualDensity: VisualDensity.standard,
       materialTapTargetSize: MaterialTapTargetSize.padded,
 
       appBarTheme: AppBarTheme(
-        backgroundColor: background,
+        backgroundColor: Colors.transparent,
+        surfaceTintColor: Colors.transparent,
         foregroundColor: text,
         elevation: 0,
+        scrolledUnderElevation: 0,
+        centerTitle: false,
+        titleTextStyle: textTheme.titleLarge,
       ),
 
       cardTheme: CardThemeData(
         color: surface,
+        surfaceTintColor: Colors.transparent,
         elevation: 0,
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(22),
+          borderRadius: BorderRadius.circular(cardRadius),
+          side: BorderSide(color: const Color(0xFFD4AF37).withValues(alpha: dark ? .22 : .32)),
         ),
       ),
 
@@ -190,12 +215,34 @@ class CampusTheme {
           borderRadius: BorderRadius.circular(15),
           borderSide: BorderSide.none,
         ),
+        enabledBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: BorderSide(color: secondaryText.withValues(alpha: .22)),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderRadius: BorderRadius.circular(15),
+          borderSide: BorderSide(color: accent, width: 2),
+        ),
         hintStyle: TextStyle(
           color: secondaryText,
           fontSize: 15,
         ),
       ),
 
+      dialogTheme: DialogThemeData(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      ),
+      bottomSheetTheme: BottomSheetThemeData(
+        backgroundColor: surface, modalBackgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
+      ),
+      listTileTheme: ListTileThemeData(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        iconColor: accent,
+      ),
       checkboxTheme: CheckboxThemeData(
         side: BorderSide(
           color: secondaryText,
@@ -206,11 +253,15 @@ class CampusTheme {
         ),
       ),
 
+      progressIndicatorTheme: ProgressIndicatorThemeData(
+        color: accent,
+        linearTrackColor: accent.withValues(alpha: .13),
+      ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: surface,
         indicatorColor:
             accent.withValues(alpha: 0.18),
-        height: 76,
+        height: 68,
         labelBehavior:
             NavigationDestinationLabelBehavior.alwaysShow,
         labelTextStyle: WidgetStatePropertyAll(

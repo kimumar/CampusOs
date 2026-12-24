@@ -84,6 +84,11 @@ class LectureSession {
   }
 
   factory LectureSession.fromMap(Map<String, dynamic> map) {
+    if ((map['is_deleted'] == true || map['is_deleted'] == 1) && !map.containsKey('created_at')) {
+      final at = DateTime.parse(map['updated_at'] as String).toUtc();
+      return LectureSession(id: map['id'] as String, courseId: '', day: 1, startMinute: 0,
+        endMinute: 1, venue: '', lecturer: '', createdAt: at, updatedAt: at, isDeleted: true);
+    }
     dynamic read(String snake, String camel) {
       return map[snake] ?? map[camel];
     }

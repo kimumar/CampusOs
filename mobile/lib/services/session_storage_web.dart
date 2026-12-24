@@ -7,7 +7,11 @@ class SessionStorage {
   static Future<String?> readRefresh() async => _refresh;
   static Future<void> clearRefresh() async { _refresh = null; }
   // Insecure HTTP browser preview never persists account claims or credentials.
-  static Future<void> writeVerifiedAccount(Map<String, dynamic> _) async {}
-  static Future<Map<String, dynamic>?> readVerifiedAccount() async => null;
+  static Future<void> writeVerifiedAccount(Map<String, dynamic> _, {required String refresh, required String? certificate, required DateTime verifiedAt}) async {}
+  static Future<Map<String, dynamic>?> readVerifiedAccount({String? refresh}) async => null;
+  static Future<String> rotationOperation(String refresh) async => throw UnsupportedError("Native device proof required");
+  static Future<void> beginRotation(String refresh,String operation) async {}
+  static Future<void> prepareRotation(String old,String next,String operation) async {}
+  static Future<void> clearRotation() async {}
   static Future<void> clearVerifiedAccount() async {}
 }

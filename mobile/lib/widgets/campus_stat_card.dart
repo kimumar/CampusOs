@@ -26,12 +26,13 @@ class CampusStatCard extends StatelessWidget {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.all(20),
+        padding: const EdgeInsets.all(16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 if (icon != null) ...[
                   Container(
@@ -55,7 +56,7 @@ class CampusStatCard extends StatelessWidget {
                       fontWeight: FontWeight.w800,
                       color: accent,
                     ),
-                    overflow: TextOverflow.ellipsis,
+                    softWrap: true,
                   ),
                 ),
               ],
@@ -67,7 +68,7 @@ class CampusStatCard extends StatelessWidget {
                 color: colors.onSurfaceVariant,
                 fontWeight: FontWeight.w600,
               ),
-              overflow: TextOverflow.ellipsis,
+              softWrap: true,
             ),
           ],
         ),

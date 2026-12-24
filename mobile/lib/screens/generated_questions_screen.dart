@@ -1,5 +1,5 @@
+import '../widgets/remote_feature_gate_r36.dart';
 import 'package:flutter/material.dart';
-import '../services/local_question_generator.dart';
 import 'recall_practice_screen.dart';
 
 /// Compatibility route. Questions are practised directly in Active Recall;
@@ -17,14 +17,12 @@ class GeneratedQuestionsScreen extends StatelessWidget {
   final String notes;
 
   @override
-  Widget build(BuildContext context) {
-    final result = LocalQuestionGenerator.generateDetailed(notes, topic: topic);
+  Widget build(BuildContext context) => RemoteFeatureGateR36(feature:'questions',builder:_buildContent);
+  Widget _buildContent(BuildContext context) {
     return RecallPracticeScreen(
       missionId: missionId,
       topic: topic,
       notes: notes,
-      questions: result.questions,
-      generationWarnings: result.warnings,
     );
   }
 }

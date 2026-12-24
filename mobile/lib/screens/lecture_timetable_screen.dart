@@ -1,3 +1,9 @@
+import '../services/academic_change056.dart';
+import '../services/auth_api.dart';
+import '../widgets/study_visual_m08.dart';
+import '../widgets/remote_feature_gate_r36.dart';
+import '../widgets/feature_help_m01.dart';
+import '../widgets/campus_section_list056.dart';
 import '../services/cloud_sync.dart';
 import 'package:flutter/material.dart';
 
@@ -253,9 +259,11 @@ class _LectureTimetableScreenState
                 updateSheet(() => saving = true);
 
                 try {
+                  final epoch=AuthApi.sessionGeneration;
                   await LectureStorage.saveLecture(
                     candidate,
                   );
+                  try{await AcademicChange056.refresh(generation:epoch,syncCloud:false);}catch(_){/* Authoritative edit succeeded; outlook can retry. */}
                   CloudSync.queueSync();
 
                   if (!mounted) return;
@@ -285,6 +293,7 @@ class _LectureTimetableScreenState
                     : 'Edit lecture',
                 subtitle:
                     'Set up a repeating weekly lecture.',
+                helpSteps: const ['Select a registered course or enter one manually.', 'Choose the lecture day and start and end times.', 'Add optional venue and lecturer details, then save.'],
                 primaryLabel: existing == null
                     ? 'Save lecture'
                     : 'Save changes',
@@ -563,10 +572,10 @@ class _LectureTimetableScreenState
       context: context,
       builder: (dialogContext) => AlertDialog(
         title: const Text('Remove lecture?'),
-        content: Text(
-          'Remove ${_courseCode(lecture)} '
-          'from your weekly timetable?',
-        ),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          const SizedBox.shrink(),
+          Text('Remove ${_courseCode(lecture)} from your weekly timetable?'),
+        ]),
         actions: [
           TextButton(
             onPressed: () =>
@@ -587,7 +596,9 @@ class _LectureTimetableScreenState
     setState(() => _busy = true);
 
     try {
-      await LectureStorage.deleteLecture(lecture);
+      final epoch=AuthApi.sessionGeneration;
+                  await LectureStorage.deleteLecture(lecture);
+                  try{await AcademicChange056.refresh(generation:epoch,syncCloud:false);}catch(_){/* Authoritative edit succeeded; outlook can retry. */}
       CloudSync.queueSync();
 
       if (!mounted) return;
@@ -639,9 +650,9 @@ class _LectureTimetableScreenState
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => RemoteFeatureGateR36(feature:'timetable',builder:_buildContent);
+  Widget _buildContent(BuildContext context) {
     final theme = Theme.of(context);
-    final colors = theme.colorScheme;
 
     final visible = _showAll
         ? _lectures
@@ -654,6 +665,7 @@ class _LectureTimetableScreenState
 
     return Scaffold(
       appBar: AppBar(
+        bottom: PreferredSize(preferredSize: Size.fromHeight(FeatureHelpM01.barHeight(context)), child: const Align(alignment: Alignment.centerRight, child: FeatureHelpM01(feature: 'Lecture Timetable', steps: ['Add or choose a course.', 'Enter the lecture day, start time, end time and venue.', 'Save the entry and review your timetable.']))),
         title: const Text(
           'Lecture Timetable',
           style: TextStyle(
@@ -682,51 +694,15 @@ class _LectureTimetableScreenState
         child: ConstrainedBox(
           constraints:
               const BoxConstraints(maxWidth: 850),
-          child: ListView(
+          child: CampusSectionList056(
             padding: const EdgeInsets.fromLTRB(
               18,
               18,
               18,
               110,
             ),
-            children: [
-              Container(
-                padding: const EdgeInsets.all(20),
-                decoration: BoxDecoration(
-                  color: colors.primary
-                      .withValues(alpha: 0.11),
-                  borderRadius:
-                      BorderRadius.circular(22),
-                ),
-                child: Row(
-                  children: [
-                    Icon(
-                      Icons.calendar_month_rounded,
-                      color: colors.primary,
-                      size: 36,
-                    ),
-                    const SizedBox(width: 15),
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment:
-                            CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'Your weekly schedule',
-                            style:
-                                theme.textTheme.titleLarge,
-                          ),
-                          const SizedBox(height: 5),
-                          Text(
-                            '${_lectures.length} recurring '
-                            'lectures • Available offline',
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
+            header: [
+              StudyHeroM08(title:'Your weekly schedule',subtitle:'${_lectures.length} recurring lectures · Available offline',icon:Icons.calendar_month_outlined,eyebrow:'LECTURE TIMETABLE'),
               const SizedBox(height: 20),
               SegmentedButton<bool>(
                 segments: const [
@@ -810,8 +786,10 @@ class _LectureTimetableScreenState
                       : () => _editLecture(),
                   actionLabel: 'Add lecture',
                 )
-              else
-                ...visible.map(_lectureCard),
+            ],
+            itemCount: visible.length,
+            itemBuilder: (context, index) => _lectureCard(visible[index]),
+            footer: [
               const SizedBox(height: 16),
               Text(
                 'Weekly recurring timetable. '

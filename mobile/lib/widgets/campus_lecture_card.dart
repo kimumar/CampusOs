@@ -58,14 +58,12 @@ class CampusLectureCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
+                    Wrap(
+                      spacing: 10, runSpacing: 4,
                       children: [
-                        Expanded(
-                          child: Text(
-                            courseCode ?? lecture.manualCourseCode,
-                            style: theme.textTheme.titleMedium,
-                            overflow: TextOverflow.ellipsis,
-                          ),
+                        Text(
+                          courseCode ?? lecture.manualCourseCode,
+                          style: theme.textTheme.titleMedium,
                         ),
                         Text(
                           '${_formatTime(lecture.startMinute)} – '

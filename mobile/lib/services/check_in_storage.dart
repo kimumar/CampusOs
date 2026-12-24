@@ -2,7 +2,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'account_scope.dart';
 
 /// An account-scoped consistency measure, deliberately separate from learning.
-/// Opening CampusOS counts as checking in; no daily study requirement.
+/// Opening Campus Walk counts as checking in; no daily study requirement.
 class CheckInStorage {
   CheckInStorage._();
   static const boxName = 'campus_check_ins_v1';

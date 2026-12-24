@@ -1,19 +1,60 @@
+import '../widgets/feature_help_m01.dart';
+import '../widgets/study_visual_m08.dart';
+import 'privacy054.dart';
+import 'local_inbox053_screen.dart';
+import 'campus_network050.dart';
+import 'worklife_tools_screen056.dart';
+import 'trust_settings052.dart';
+import 'subscription055i_screen.dart';
+import '../services/subscription055i.dart';
+import '../services/policy_refresh_m09.dart';
 import 'package:flutter/material.dart';
 
 import '../services/auth_api.dart';
+import '../services/trust052.dart';
 import '../services/profile_storage.dart';
 
-/// Public account shell during expired trial, expired subscription or offline
-/// verification timeout. Never mounts private academic tool screens.
+/// Restricted account shell for unavailable or denied account authority.
+/// Free or expired Plus local ownership alone never triggers this shell.
 class RestrictedCampusHome extends StatefulWidget {
-  const RestrictedCampusHome({super.key, required this.onRetry, required this.onLogout});
+  const RestrictedCampusHome({super.key, required this.onRetry, required this.onLogout, this.verificationError = ''});
   final Future<void> Function() onRetry;
   final Future<void> Function() onLogout;
+  final String verificationError;
   @override State<RestrictedCampusHome> createState() => _RestrictedCampusHomeState();
 }
 
 class _RestrictedCampusHomeState extends State<RestrictedCampusHome> {
+  late final PolicyRefreshM09 _policyRefresh;
+  bool _policyCurrent=false;
+  @override void initState(){super.initState();
+    _policyRefresh=PolicyRefreshM09(visible:()=>mounted&&ModalRoute.of(context)?.isCurrent==true,
+      reload:()async{await AuthApi.loadMe();return mounted&&AuthApi.onlineSessionVerified;},
+      invalidate:(){if(mounted)setState(()=>_policyCurrent=false);},
+      onVerified:(){if(mounted)setState(()=>_policyCurrent=true);});
+    _policyRefresh.start();
+  }
+  @override void dispose(){_policyRefresh.dispose();super.dispose();}
   bool profile = false;
+  bool appealing=false;
+  Future<void> appealTrial() async {
+    if(appealing)return;
+    setState(()=>appealing=true);
+    final controller=TextEditingController();
+    try {
+      final status=await AuthApi.trialAppealStatus();
+      if(!mounted)return;
+      final results=status['results'];
+      final String? detail=await showDialog<String>(context:context,builder:(ctx)=>AlertDialog(title:const Text('Trial identity review'),content:Column(mainAxisSize:MainAxisSize.min,children:[
+
+        if(results is List && results.isNotEmpty)Text('Most recent case: ${results.first['status']} · ${results.first['resolution']}'),
+        if(status['eligible']==true)TextField(controller:controller,maxLength:1000,decoration:const InputDecoration(labelText:'Explain why the trial decision may be incorrect')),
+        if(status['eligible']!=true)const Text('No trial identity exception is currently available. Contact support if this is incorrect.')
+      ]),actions:[TextButton(onPressed:()=>Navigator.pop(ctx),child:const Text('Close')),if(status['eligible']==true)FilledButton(onPressed:()=>Navigator.pop(ctx,controller.text.trim()),child:const Text('Submit for review'))]));
+      if(detail!=null && detail.isNotEmpty){await AuthApi.submitTrialAppeal(detail);if(mounted)ScaffoldMessenger.of(context).showSnackBar(const SnackBar(content:Text('Your appeal was recorded for owner review.')));}
+    }catch(e){if(mounted)ScaffoldMessenger.of(context).showSnackBar(SnackBar(content:Text(e.toString())));}
+    finally{controller.dispose();if(mounted)setState(()=>appealing=false);}
+  }
   String get firstName {
     final name = ProfileStorage.load().name.trim();
     return name.isEmpty ? 'scholar' : name.split(' ').first;
@@ -21,19 +62,13 @@ class _RestrictedCampusHomeState extends State<RestrictedCampusHome> {
 
   @override Widget build(BuildContext context) {
     final account = AuthApi.account;
-    final now = DateTime.now();
-    final expires = [account?['trial_ends_at'], account?['paid_until'], account?['complimentary_until']]
-      .map((value) => DateTime.tryParse((value ?? '').toString())?.toLocal())
-      .whereType<DateTime>().toList();
-    final genuinelyExpired = account?['complimentary_lifetime'] != true &&
-      !expires.any((date) => date.isAfter(now));
-    final monthlyPrice = account?['monthly_price_ngn'] ?? 700;
-    final quarterlyPrice = account?['quarterly_price_ngn'] ?? 2000;
-    final explanation = genuinelyExpired
-      ? 'Your 3-day trial or subscription has expired. Your records are safe. Renew your subscription to resume.'
-      : 'Your 24-hour offline access has ended. Connect to the internet to verify your active subscription. No extra payment is needed.';
+    final state = Subscription055i.snapshot(account)?['state'];
+    final genuinelyExpired = state == 'expired' || state == 'no_trial';
+    final explanation = widget.verificationError.isNotEmpty ? widget.verificationError : AuthApi.onlineSessionVerified && genuinelyExpired
+      ? 'No current academic entitlement. Your records are safe. View subscription options or request a review if this is incorrect.'
+      : 'Access needs verification. Connect to the internet to check your current subscription before making any payment.';
     return Scaffold(
-      appBar: AppBar(title: const Text('CampusOS')),
+      appBar: AppBar(title: const Text('Campus Walk')),
       bottomNavigationBar: NavigationBar(selectedIndex: profile ? 1 : 0,
         onDestinationSelected: (index) => setState(() => profile = index == 1),
         destinations: const [NavigationDestination(icon:Icon(Icons.home_outlined), label:'Home'),
@@ -41,25 +76,24 @@ class _RestrictedCampusHomeState extends State<RestrictedCampusHome> {
       body: SafeArea(child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 560),
         child: ListView(padding: const EdgeInsets.all(24), children: [
           if (!profile) ...[
-            const Icon(Icons.school_rounded, size: 74, color: Color(0xFFAE85FF)),
-            const SizedBox(height: 24),
-            Text('Welcome back, $firstName! 💜', style: Theme.of(context).textTheme.headlineMedium),
-            const SizedBox(height: 12),
-            const Text('You have made progress already. Your next small step still counts.'),
-            const SizedBox(height: 12),
-            Text(explanation),
+            StudyHeroM08(title:'Welcome back, $firstName',subtitle:explanation,icon:Icons.school_outlined,eyebrow:'YOUR CAMPUS WALK'),
             const SizedBox(height: 20),
             Card(child: Padding(padding: const EdgeInsets.all(16), child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-                const Text('CampusOS Premium', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                const Text('Campus Walk Plus', style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
-                Text('₦$monthlyPrice monthly  •  ₦$quarterlyPrice quarterly'),
+                Text(AuthApi.onlineSessionVerified && _policyCurrent ? Subscription055i.prices(account) : 'Connect to retrieve current prices'),
                 const SizedBox(height: 8),
-                const Text('Payment activation is not configured in this test build.'),
+                OutlinedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const Subscription055iScreen())), child: const Text('Subscription details')),
               ]))),
+            if (AuthApi.onlineSessionVerified && AuthApi.account?['cwic_available'] == true) ...[
+              OutlinedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CampusModuleScreen(module: CampusModule055nf.connect))), child: const Text('Campus Connect')),
+              OutlinedButton(onPressed: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const WorkLifeToolsScreen056())), child: const Text('WorkLife Tools')),
+            ],
             const SizedBox(height: 20),
             FilledButton.icon(onPressed: widget.onRetry, icon: const Icon(Icons.wifi),
               label: const Text('Reconnect and verify access')),
+            if(CampusTrust.enabled && account?['trial_ends_at']==null && account?['email_verified']==true)TextButton(onPressed:appealing?null:appealTrial,child:const Text('Request a trial identity review')),
             const SizedBox(height: 10),
             OutlinedButton.icon(onPressed: () => showModalBottomSheet<void>(
                 context: context, isScrollControlled: true, showDragHandle: true,
@@ -70,6 +104,11 @@ class _RestrictedCampusHomeState extends State<RestrictedCampusHome> {
             const SizedBox(height: 16),
             ListTile(leading: const Icon(Icons.person), title: Text(firstName),
               subtitle: Text((account?['email'] ?? '').toString())),
+            if (AuthApi.account?['cwic_available'] == true && AuthApi.onlineSessionVerified) ...[
+              ListTile(leading: const Icon(Icons.privacy_tip_outlined), title: const Text('Privacy and rights'), onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const CampusPrivacy054()))),
+              ListTile(leading: const Icon(Icons.notifications_none), title: const Text('Campus notifications'), onTap: () => Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const LocalInbox053Screen()))),
+            ],
+            if(CampusTrust.localBiometrics || CampusTrust.enabled) ListTile(leading: const Icon(Icons.security),title: const Text('Account security'),onTap:()=>Navigator.of(context).push(MaterialPageRoute<void>(builder:(_)=>const TrustSettings052()))),
             const ListTile(leading: Icon(Icons.lock_outline),
               title: Text('Academic records preserved'),
               subtitle: Text('Your saved information remains on this device.')),
@@ -128,6 +167,7 @@ class _BasicCgpaCalculatorState extends State<BasicCgpaCalculator> {
         Text('Free GPA calculator', style: Theme.of(context).textTheme.titleLarge),
         const SizedBox(height: 6),
         const Text('An estimate using course credit units. No results are saved.'),
+        const FeatureHelpM01(feature: 'Free GPA calculator', steps: ['Choose your institution’s grading scale.', 'Enter credit units and grades for each course.', 'Tap Calculate GPA to view the estimate.']),
         DropdownButton<int>(value: scale, items: const [
           DropdownMenuItem(value:5, child:Text('5-point scale')),
           DropdownMenuItem(value:4, child:Text('4-point scale'))],
