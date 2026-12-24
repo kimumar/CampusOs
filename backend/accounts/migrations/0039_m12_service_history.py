@@ -1,0 +1,9 @@
+from django.conf import settings
+from django.db import migrations,models
+import django.db.models.deletion as d
+
+class Migration(migrations.Migration):
+    dependencies=[('accounts','0038_m14_dynamic_withdrawal')]
+    operations=[
+        migrations.CreateModel(name='AmbassadorServicePeriodM12',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('appointment',models.ForeignKey(on_delete=d.PROTECT,related_name='service_periods',to='accounts.ambassadorappointmentm12')),('starts_at',models.DateTimeField()),('expires_at',models.DateTimeField()),('closed_at',models.DateTimeField(null=True,blank=True))],options={'constraints':[models.CheckConstraint(condition=models.Q(expires_at__gt=models.F('starts_at')),name='m12_period_positive'),models.CheckConstraint(condition=models.Q(closed_at__isnull=True)|models.Q(closed_at__gte=models.F('starts_at'),closed_at__lte=models.F('expires_at')),name='m12_period_close_bounds'),models.UniqueConstraint(fields=['appointment'],condition=models.Q(closed_at__isnull=True),name='m12_period_open_once')]}),
+        migrations.CreateModel(name='AmbassadorRosterChangeM12',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('previous',models.OneToOneField(on_delete=d.PROTECT,related_name='roster_successor',to='accounts.ambassadorappointmentm12')),('successor',models.OneToOneField(on_delete=d.PROTECT,related_name='roster_predecessor',to='accounts.ambassadorappointmentm12')),('actor',models.ForeignKey(on_delete=d.PROTECT,related_name='+',to=settings.AUTH_USER_MODEL)),('kind',models.CharField(max_length=12)),('reason',models.CharField(max_length=240)),('created_at',models.DateTimeField(auto_now_add=True))],options={'constraints':[models.CheckConstraint(condition=models.Q(kind__in=['transfer','replacement']),name='m12_roster_change_kind')]})]

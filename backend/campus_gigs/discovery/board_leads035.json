@@ -1,0 +1,129 @@
+{
+  "sources": [
+    {
+      "name": "kuda",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/kuda"
+    },
+    {
+      "name": "fairmoney",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/fairmoney"
+    },
+    {
+      "name": "remotepass",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/remotepass"
+    },
+    {
+      "name": "resiliv",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/resiliv"
+    },
+    {
+      "name": "town-web",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/town-web"
+    },
+    {
+      "name": "get-reliance-health",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/get-reliance-health"
+    },
+    {
+      "name": "openfn",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/openfn"
+    },
+    {
+      "name": "reworkssolutions",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/reworkssolutions"
+    },
+    {
+      "name": "the-global-talent-co",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/the-global-talent-co"
+    },
+    {
+      "name": "hirehangar",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/hirehangar"
+    },
+    {
+      "name": "everai",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/everai"
+    },
+    {
+      "name": "sardine",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/sardine"
+    },
+    {
+      "name": "marble",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/marble"
+    },
+    {
+      "name": "realmalliance",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/realmalliance"
+    },
+    {
+      "name": "lua",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/lua"
+    },
+    {
+      "name": "masterborn-2",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/masterborn-2"
+    },
+    {
+      "name": "ThePlace1",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/ThePlace1"
+    },
+    {
+      "name": "JobsForHumanity",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/JobsForHumanity"
+    },
+    {
+      "name": "IN-VR",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/IN-VR"
+    },
+    {
+      "name": "OECD",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/OECD"
+    },
+    {
+      "name": "micro1 public job index",
+      "provider": "structured",
+      "base_url": "https://jobs.micro1.ai/"
+    },
+    {
+      "name": "micro1 opportunities",
+      "provider": "structured",
+      "base_url": "https://www.micro1.ai/experts/opportunities"
+    },
+    {
+      "name": "Mercor public explore",
+      "provider": "structured",
+      "base_url": "https://work.mercor.com/explore"
+    },
+    {
+      "name": "uTest projects",
+      "provider": "structured",
+      "base_url": "https://www.utest.com/projects"
+    },
+    {
+      "name": "TELUS AI Community",
+      "provider": "structured",
+      "base_url": "https://jobs.telusdigital.com/search/cfm5/ai-community/jobs"
+    }
+  ]
+}

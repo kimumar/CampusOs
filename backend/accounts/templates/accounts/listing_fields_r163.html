@@ -1,0 +1,19 @@
+<label>Headline (optional)<input name="headline" maxlength="120" value="{{ creative.headline }}"></label>
+<label>Description (optional)<textarea name="description" maxlength="1200">{{ creative.description }}</textarea></label>
+<label>Business display name<input name="business_name" maxlength="160" value="{{ creative.business_name }}"></label>
+<label>CTA label<input name="cta_label" maxlength="60" value="{{ creative.cta_label }}"></label>
+<label>CTA HTTPS link<input name="cta_url" maxlength="1200" value="{{ creative.cta_url }}"></label>
+<label>Phone<input name="phone" maxlength="40" value="{{ creative.phone }}"></label>
+<label>WhatsApp number<input name="whatsapp" maxlength="40" value="{{ creative.whatsapp }}"></label>
+<label>Email<input name="email" type="email" maxlength="254" value="{{ creative.email }}"></label>
+<label>Website<input name="website" maxlength="1200" value="{{ creative.website }}"></label>
+<label>Address/location<input name="location" maxlength="240" value="{{ creative.location }}"></label>
+<label>Category<input name="category" maxlength="80" value="{{ creative.category }}"></label>
+<label>Event date/time (ISO with timezone)<input name="event_date" maxlength="40" value="{{ creative.event_date }}"></label>
+<label>Event relevance ends (ISO with timezone)<input name="event_end" maxlength="40" value="{{ creative.event_end }}"></label>
+<label>Venue<input name="venue" maxlength="240" value="{{ creative.venue }}"></label>
+<label>Image (JPEG, PNG, WebP; max 4 MiB)<input type="file" name="image" accept="image/jpeg,image/png,image/webp"></label>
+<label>Logo (JPEG, PNG, WebP; max 4 MiB)<input type="file" name="logo" accept="image/jpeg,image/png,image/webp"></label>
+<label>Video (MP4, max 8 MiB and 30 seconds; muted)<input type="file" name="video" accept="video/mp4"></label>
+{% if draft %}{% if creative.image %}<a href="{% url 'cw_listing_preview_r163' 'listing_draft' draft.payload.identity 'image' %}">Preview existing image</a><label><input type="checkbox" name="remove_image" value="yes">Remove image</label>{% endif %}{% if creative.logo %}<a href="{% url 'cw_listing_preview_r163' 'listing_draft' draft.payload.identity 'logo' %}">Preview logo</a><label><input type="checkbox" name="remove_logo" value="yes">Remove logo</label>{% endif %}{% if creative.video %}<a href="{% url 'cw_listing_preview_r163' 'listing_draft' draft.payload.identity 'video' %}">Preview video</a><label><input type="checkbox" name="remove_video" value="yes">Remove video</label>{% endif %}{% endif %}
+<label><input type="checkbox" name="contact_consent" value="yes" {% if creative.contact_consent %}checked{% endif %}>The advertiser authorizes publication of the supplied contact details, links and location.</label>

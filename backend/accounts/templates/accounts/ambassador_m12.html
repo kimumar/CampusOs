@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{% if is_designated %}Ambassador Centre{% else %}Ambassador Programme{% endif %} | Campus Walk</title>
+  {% include "accounts/premium_workspace_r62.css.html" %}
+  <style>
+    main{font:16px system-ui;max-width:900px;margin:2rem auto;padding:1rem}
+    article,section{border:1px solid #ccc;border-radius:10px;padding:1rem;margin:1rem 0}
+    label{display:block;margin:.65rem 0}
+    input,select,textarea{font:inherit;max-width:100%;padding:.55rem;border:1px solid #999;border-radius:6px}
+    textarea{width:100%;box-sizing:border-box}
+    button{font:inherit;padding:.6rem .9rem}
+    .muted{color:#5d6875}
+    .amount{font-size:1.5rem;font-weight:700}
+    .row{display:flex;gap:1rem;flex-wrap:wrap}
+    .row>div{flex:1;min-width:180px}
+  </style>
+</head>
+<body>
+<main data-private-workspace>
+  <h1>{% if is_designated %}Ambassador Centre{% else %}Ambassador Programme{% endif %}</h1>
+  <p role="status">{{ notice }}</p>
+
+  <section>
+    <h2>Free community ambassador membership</h2>
+    <p>{{ community.consent.text }}</p>
+    {% if community.membership %}
+      <p>{{ community.membership.university }} · {{ community.membership.state }} · current eligibility: {{ community.membership.currently_eligible|yesno:"Available,Unavailable" }}</p>
+      <p>Department: {{ community.membership.department }}{% if community.membership.role %} · {{ community.membership.role_scope }} {{ community.membership.role }}{% endif %}</p>
+      {% if community.membership.state == 'alumni' %}<p>Recorded alumni status. Student community roles and training access have ended.</p>{% endif %}
+      {% if community.membership.can_leave %}<form method="post">{% csrf_token %}<button name="action" value="community_leave">Leave community membership</button></form>{% endif %}
+    {% elif community.can_join %}
+      <p>Current verified institution: {{ community.university }}</p>
+      <form method="post">{% csrf_token %}<input type="hidden" name="consent_version" value="{{ community.consent.version }}"><input type="hidden" name="consent_sha256" value="{{ community.consent.sha256 }}"><label><input type="checkbox" name="accepted" value="yes" required> I have read and accept the current community code of conduct.</label><button name="action" value="community_join">Join free community programme</button></form>
+    {% elif not community.institution_verified %}<p>Verify your institution through your existing academic account before joining.</p>
+    {% else %}<p>Enrolment is not currently available for your institution, capacity or account policy.</p>{% endif %}
+  </section>
+
+  {% if community.training %}<section><h2>Ambassador training</h2><p>Optional learning: choose the courses relevant to you. You do not need to finish all courses to participate. Individual completed modules can receive an owner-reviewed record; the full-curriculum record is optional. No accredited qualification, appointment or reward is granted.</p>
+  {% for module in community.training %}<article><h3>{{ module.title }}</h3><p>Record: {{ module.training_kind }} · Version {{ module.version }} · {% if module.completed %}Completed {{ module.completed_at }}{% else %}Not yet completed{% endif %}</p>{% if module.last_score != None %}<p>Last assessment: {{ module.last_score }}/3 · Attempts {{ module.attempts }}</p>{% endif %}
+  {% for lesson in module.lessons %}<p>{{ lesson }}</p>{% endfor %}{% if module.optional_reference %}<details><summary>Optional category-specific partnership reference</summary><p>{{ module.optional_reference.policy }}</p>{% for item in module.optional_reference.items %}<p><strong>{{ item.category }}</strong>: {{ item.guidance }}</p>{% endfor %}<p>{{ module.optional_reference.version }}</p></details>{% endif %}
+  {% if not module.completed %}<form method="post">{% csrf_token %}<input type="hidden" name="module" value="{{ module.id }}"><input type="hidden" name="training_context" value="{{ module.training_context }}"><input type="hidden" name="content_sha256" value="{{ module.sha256 }}">
+  {% for question in module.questions %}<fieldset><legend>{{ question.prompt }}</legend>{% for choice in question.choices %}<label><input required type="radio" name="answer{{ forloop.parentloop.counter0 }}" value="{{ forloop.counter0 }}"> {{ choice }}</label>{% endfor %}</fieldset>{% endfor %}
+  <label><input type="checkbox" name="acknowledged" value="yes" required> I have reviewed this lesson and am submitting my own answers.</label><button name="action" value="community_training_submit">Submit assessment</button></form>{% endif %}</article>{% endfor %}</section>{% endif %}
+
+  {% if community.training_credentials.records %}<section><h2>Your reviewed training records</h2><p>Internal Campus Walk learning evidence. Print this section using your browser or save its details. It is not an accredited qualification.</p>
+  {% for record in community.training_credentials.records %}<article><h3>{% if record.record_kind == "module" %}Reviewed individual module{% else %}Campus Walk full optional curriculum{% endif %}</h3><p>Reference {{ record.reference }} · {{ record.status }} · {{ record.institution }} · {{ record.version }} · Issued {{ record.issued_at }}</p><ul>{% for module in record.modules %}<li>{{ module.title }} · completed {{ module.completed_at }}</li>{% endfor %}</ul>
+  {% if record.recognition_badge and record.status == "valid" %}<p><strong>Recognition badge: {{ record.recognition_badge }}</strong> — private, nonfinancial recognition.</p>{% endif %}
+  {% if record.verify_path %}<p><a href="{{ record.verify_path }}" rel="noreferrer">Public verification link</a></p><form method="post">{% csrf_token %}<input type="hidden" name="credential_id" value="{{ record.id }}"><input type="hidden" name="expected_revision" value="{{ record.revision }}"><input type="hidden" name="enabled" value="no"><input type="hidden" name="consent_sha256" value=""><button name="action" value="community_credential_share">Disable public sharing</button></form>
+  {% elif record.status == 'valid' %}<form method="post">{% csrf_token %}<input type="hidden" name="credential_id" value="{{ record.id }}"><input type="hidden" name="expected_revision" value="{{ record.revision }}"><input type="hidden" name="enabled" value="yes"><label><input type="checkbox" name="consent_sha256" value="{{ community.training_credentials.consent_sha256 }}" required> {{ community.training_credentials.consent }}</label><button name="action" value="community_credential_share">Enable public verification</button></form>{% endif %}</article>{% endfor %}</section>{% endif %}
+
+  {% with c=community.appointment_credentials %}{% if c.records or c.portfolio %}<section><h2>Your appointment and service portfolio</h2><p>Private, recorded evidence only; no claim of employment, accreditation, earnings or hours worked. Share only by choice.</p><p><a href="?download=service">Download private service record (text)</a></p>
+  {% for record in c.records %}<article><h3>Founding appointment letter</h3><p>{{ record.role }} · {{ record.institution }} · {{ record.status }}</p><p>Reference {{ record.reference }} · Activation {{ record.activated_at }} · Issued {{ record.issued_at }} · {{ record.version }}</p>
+  {% if record.verify_path %}<p><a href="{{ record.verify_path }}" rel="noreferrer">Public verification link</a></p><form method="post">{% csrf_token %}<input type="hidden" name="credential_id" value="{{ record.id }}"><input type="hidden" name="expected_revision" value="{{ record.revision }}"><input type="hidden" name="enabled" value="no"><input type="hidden" name="consent_sha256" value=""><button name="action" value="community_credential_share">Disable public sharing</button></form>
+  {% elif record.status == 'valid' %}<form method="post">{% csrf_token %}<input type="hidden" name="credential_id" value="{{ record.id }}"><input type="hidden" name="expected_revision" value="{{ record.revision }}"><input type="hidden" name="enabled" value="yes"><label><input type="checkbox" name="consent_sha256" value="{{ c.consent_sha256 }}" required> {{ c.consent }}</label><button name="action" value="community_credential_share">Enable public verification</button></form>{% endif %}</article>{% endfor %}
+  {% for item in c.portfolio %}<article><h3>{{ item.role }} · {{ item.institution }}</h3><p>{{ item.state }} · Recorded activation {{ item.activated_at }}</p>{% if item.recorded_service_seconds == None %}<p>Service intervals require review; duration unavailable.</p>{% else %}<p>Recorded elapsed service: {{ item.recorded_service_seconds }} seconds (not hours worked).</p>{% for interval in item.recorded_service_intervals %}<p>{{ interval.start }} – {{ interval.end }}</p>{% endfor %}{% endif %}</article>{% endfor %}{% if c.portfolio_truncated %}<p>Older records not included; contact support.</p>{% endif %}</section>{% endif %}{% endwith %}
+
+  {% with p=community.professional_routes %}{% if p.cv or p.gigs or p.opportunities or p.circles %}<section><h2>Professional development</h2><p>Use the existing services with their independent access checks. No new entitlement, job offer, mentor or automatic portfolio transfer.</p>{% if p.cv %}<p><a href="{% url 'cw_cv_builder' %}">Quick CV Builder</a></p>{% endif %}{% if p.gigs %}<p><a href="{% url 'cw_student_gigs_r133' %}">Campus Gigs</a></p>{% endif %}{% if p.opportunities %}<p><a href="{% url 'cw_student_opportunities_r137' %}">Campus Opportunities</a></p>{% endif %}{% if p.circles %}<p><a href="{% url 'cw_student_circles_r241' %}">Study Circles</a> — use the existing Android circle mentorship workflow where available.</p>{% endif %}</section>{% endif %}{% endwith %}
+  {% with o=community.outreach %}<section><h2>Campus outreach and workshops</h2><p>Nonfinancial events only. Code-confirmed check-ins are not evidence of physical presence or learning.</p>{% if o.can_propose %}<form method="post">{% csrf_token %}<label>Template <select name="kind">{% for template in o.templates %}<option value="{{ template.id }}">{{ template.title }}</option>{% endfor %}</select></label><label>Scope <select name="scope"><option value="department">Current department</option>{% if o.can_campus %}<option value="campus">Campus</option>{% endif %}</select></label><label>Event title <input name="title" required maxlength="120"></label><label>Venue (no personal contact details) <input name="venue" required maxlength="160"></label><label>Start with timezone (ISO 8601) <input name="starts_at" required placeholder="2026-12-20T14:00:00+01:00"></label><label>End with timezone <input name="ends_at" required placeholder="2026-12-20T15:00:00+01:00"></label><label>Capacity <input name="capacity" type="number" min="1" max="1000" required></label><button name="action" value="community_outreach_propose">Submit for owner review</button></form>{% for template in o.templates %}<p><strong>{{ template.title }}:</strong> {{ template.agenda }}</p>{% endfor %}{% endif %}
+  {% for event in o.events %}<article><h3>{{ event.title }}</h3><p>{{ event.kind }} · {{ event.scope }} · {{ event.state }} · {{ event.starts_at }} – {{ event.ends_at }}</p>{% if event.venue %}<p>{{ event.venue }}</p>{% endif %}<p>{{ event.agenda }}</p>{% if event.owned %}<p>Code-confirmed check-ins: {{ event.checkin_count }}</p>{% if event.checkin_code %}<p>Private check-in code (share only with participants): <code>{{ event.checkin_code }}</code></p>{% endif %}{% endif %}
+  {% if event.can_checkin %}<form method="post">{% csrf_token %}<input type="hidden" name="event_id" value="{{ event.id }}"><input type="hidden" name="consent_sha256" value="{{ o.consent_sha256 }}"><label>Event check-in code <input name="code" required minlength="32" maxlength="32" autocomplete="off"></label><label><input type="checkbox" name="accepted" value="yes" required> {{ o.consent }}</label><button name="action" value="community_outreach_checkin">Record voluntary check-in</button></form>{% endif %}{% if event.checked_in %}<form method="post">{% csrf_token %}<input type="hidden" name="event_id" value="{{ event.id }}"><button name="action" value="community_outreach_withdraw">Remove my check-in</button></form>{% endif %}</article>{% empty %}<p>No current or recorded outreach events.</p>{% endfor %}</section>{% endwith %}
+
+  {% if not is_designated %}
+    <p class="muted">This is the application area. Appointment, ambassador performance, financial records and the Ambassador Centre are available only after an owner-approved appointment.</p>
+    <section>
+      <h2>Founding ambassador application</h2>
+      {% if data.can_apply %}
+        <form method="post">
+          {% csrf_token %}
+          <label>Preferred role
+            <select name="role">{% for r in roles %}<option value="{{ r }}">{{ r }}</option>{% endfor %}</select>
+          </label>
+          <label>Why would you like to become an ambassador?
+            <textarea name="motivation" maxlength="2000" required></textarea>
+          </label>
+          <label><input type="checkbox" name="adult_attestation" value="yes" required> I declare that I am at least 18 years old.</label>
+          <button name="action" value="apply">Submit application</button>
+        </form>
+      {% elif data.application %}
+        <p>Your application: {{ data.application.university }} · {{ data.application.preferred_role }} · {{ data.application.state }}</p>
+        {% if data.application.state == 'submitted' or data.application.state == 'shortlisted' or data.application.state == 'reserve' %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="application" value="{{ data.application.id }}"><button name="action" value="withdraw_application">Withdraw application</button></form>
+        {% endif %}
+      {% else %}
+        <p>Applications are not currently available for your account.</p>
+      {% endif %}
+    </section>
+  {% else %}
+    <p class="muted">Your appointment, performance, verified commissions and withdrawal status. Financial rewards remain subject to the published programme activation and settlement rules.</p>
+
+    <section>
+      <h2>Your verified rewards</h2>
+      <div class="row">
+        <div><div class="muted">Available for withdrawal</div><div class="amount">₦{{ data.withdrawal_available_ngn }}</div></div>
+        <div><div class="muted">Minimum withdrawal</div><div class="amount">₦{{ data.withdrawal_minimum_ngn }}</div></div>
+        <div><div class="muted">Held for review</div><div class="amount">₦{{ data.held_reward_ngn|default:0|floatformat:0 }}</div></div>
+      </div>
+      <p class="muted">A verified balance is not a guarantee of immediate payout. Existing manual approval, destination verification and settlement safeguards remain in force.</p>
+    </section>
+
+    <section>
+      <h2>Your appointments</h2>
+      {% for a in data.appointments %}
+        <article>
+          <h3>{{ a.university }} · {{ a.role }}</h3>
+          <p>{{ a.state }} · institution eligible: {{ a.institution_eligible }} · service expiry: {{ a.service_until|default:"Not granted" }}</p>
+          <details><summary>View appointment agreement</summary><div style="white-space:pre-wrap">{{ a.agreement }}</div></details>
+          {% if a.state == 'invited' and a.institution_eligible %}
+            <form method="post">{% csrf_token %}<input type="hidden" name="appointment" value="{{ a.id }}"><input type="hidden" name="agreement_sha256" value="{{ a.agreement_sha256 }}"><button name="action" value="accept">Review and accept agreement</button></form>
+          {% endif %}
+          {% if a.institution_eligible and a.state == 'accepted' or a.service_active %}
+            <h4>Submit a non-binding commercial lead</h4>
+            <form method="post">
+              {% csrf_token %}
+              <input type="hidden" name="appointment" value="{{ a.id }}">
+              <input type="hidden" name="policy_revision" value="{{ request.m09_render_revision }}">
+              <label>Business or opportunity title <input name="title" maxlength="160" required></label>
+              <label>Category <select name="category">{% for c in categories %}<option value="{{ c }}">{{ c }}</option>{% endfor %}</select></label>
+              <label>Details <textarea name="description" maxlength="2000" required></textarea></label>
+              <label>Estimated net proceeds (kobo) <input type="number" min="1" name="proposed_net_kobo" required></label>
+              <button name="action" value="lead">Submit lead for review</button>
+            </form>
+          {% endif %}
+        </article>
+      {% empty %}<p>No appointments found.</p>{% endfor %}
+    </section>
+
+    <section>
+      <h2>Founding recruitment</h2>
+      {% if data.can_apply %}
+        <form method="post">
+          {% csrf_token %}
+          <label>Preferred role <select name="role">{% for r in roles %}<option value="{{ r }}">{{ r }}</option>{% endfor %}</select></label>
+          <label>Motivation <textarea name="motivation" maxlength="2000" required></textarea></label>
+          <label><input type="checkbox" name="adult_attestation" value="yes" required> I declare that I am at least 18 years old.</label>
+          <button name="action" value="apply">Submit application</button>
+        </form>
+      {% endif %}
+      {% if data.application %}
+        <p>{{ data.application.university }} · {{ data.application.preferred_role }} · {{ data.application.state }}</p>
+        {% if data.application.state == 'submitted' or data.application.state == 'shortlisted' or data.application.state == 'reserve' %}
+          <form method="post">{% csrf_token %}<input type="hidden" name="application" value="{{ data.application.id }}"><button name="action" value="withdraw_application">Withdraw application</button></form>
+        {% endif %}
+      {% endif %}
+    </section>
+
+    <section>
+      <h2>Advertising and listing commissions</h2>
+      <p class="muted">Only successfully settled, qualifying campaigns appear here. For new R173 terms, the initial university advertisement earns ₦2,000; the next four consecutive qualifying settled renewals earn 25% each. No time expiry. Historical contractual terms and vested claims are preserved. LC02 uses its approved fixed schedule.</p>
+      {% for c in data.campaign_commissions %}
+        <article>
+          <h3>{% if c.product_type == 'university_ad' %}University-targeted advertising{% else %}Business/event listing{% endif %}</h3>
+          <p>Qualifying payment {{ c.ordinal }} · Settled gross ₦{{ c.gross_ngn }} · Commission ₦{{ c.commission_ngn }} · Net after reversals ₦{{ c.net_commission_ngn }}</p>
+          <p>Status: {% if not c.commission_payable %}No commission payable on this payment{% elif c.cash_eligible %}Subject to existing withdrawal controls{% else %}Held / not currently cash-eligible{% endif %}</p>
+          {% if c.reason == 'initial' and c.product_type == 'university_ad' %}<p class="muted">Initial qualifying payment recorded under {{ c.commission_policy_version }}.</p>{% endif %}
+          <p>{{ c.business_label }}</p>{% if c.product_type == 'university_ad' and c.remaining_renewals != None %}<p class="muted">Remaining count-based renewal opportunities after this payment: {{ c.remaining_renewals }} (subject to the current terms and latest verified chain).</p>{% endif %}
+          {% if c.reason == 'window_expired' %}<p class="muted">Historical R166 commission window ended; this is not the new prospective rule.</p>{% endif %}
+          {% if c.reason == 'cap_exhausted' %}<p class="muted">The approved renewal commission limit has been reached.</p>{% endif %}
+          {% if c.window_end %}<p class="muted">Renewal window ends: {{ c.window_end }}</p>{% endif %}
+        </article>
+      {% empty %}<p>No qualifying advertising or listing commission records yet.</p>{% endfor %}
+    </section>
+
+    <section>
+      <h2>Other reward ledger entries</h2>
+      {% for r in data.own_reward_entries %}
+        <p>{{ r.category }} · Original ₦{{ r.amount_ngn }} · Remaining ₦{{ r.net_ngn }} · {% if r.cash_eligible %}Cash eligible under existing controls{% else %}Held / not cash-eligible{% endif %} · {{ r.created_at }}</p>
+      {% empty %}<p>No other reward entries.</p>{% endfor %}
+    </section>
+
+    <section>
+      <h2>Request a withdrawal</h2>
+      {% if data.withdrawals_enabled and data.withdrawal_available_ngn >= data.withdrawal_minimum_ngn %}
+        <form method="post">
+          {% csrf_token %}
+          <input type="hidden" name="request_key" value="{{ data.withdrawal_request_key }}">
+          <input type="hidden" name="policy_revision" value="{{ data.withdrawal_policy_revision }}">
+          <label>Amount (₦) <input type="number" name="amount_ngn" min="{{ data.withdrawal_minimum_ngn }}" max="{{ data.withdrawal_available_ngn }}" step="1" required></label>
+          <label>Bank code <input name="bank_code" maxlength="12" required></label>
+          <label>Account number <input name="account_number" inputmode="numeric" minlength="10" maxlength="10" required></label>
+          <button name="action" value="withdrawal">Submit withdrawal request</button>
+        </form>
+      {% else %}
+        <p class="muted">Withdrawal is unavailable until the existing programme, verified balance and minimum-withdrawal requirements are satisfied.</p>
+      {% endif %}
+      <h3>Recent withdrawal requests</h3>
+      {% for w in data.withdrawal_requests %}<p>#{{ w.id }} · ₦{{ w.amount_ngn }} · {{ w.state }} · {{ w.destination_bank }} · ending {{ w.destination_last4 }} · {{ w.created_at }}</p>{% empty %}<p>No withdrawal requests.</p>{% endfor %}
+    </section>
+
+    <section>
+      <h2>My commercial leads</h2>
+      {% for l in data.commercial_leads %}<p>{{ l.title }} · {{ l.state }} · illustrative commission {{ l.illustrative_commission_kobo }} kobo (not earned) · {{ l.review_note }}</p>{% empty %}<p>No leads submitted.</p>{% endfor %}
+    </section>
+
+    <section>
+      <h2>Weekly performance evidence</h2>
+      <p class="muted">Reporting only. Provider history may be incomplete; these reports are not payout authority.</p>
+      {% for week in data.weekly_reports %}
+        <article>
+          <h3>{{ week.week }} · revision {{ week.revision }}</h3>
+          <p>{{ week.ranking_status }}</p>
+          {% for row in week.individuals %}
+            <p>{{ row.role }} · {{ row.score }} points · {{ row.metrics.verified_new_paid }} verified conversions · {{ row.conversion_review_count }} reviews pending</p>
+            {% if row.commercial_evidence %}<p>Commercial collections {{ row.commercial_evidence.gross_kobo }} kobo · recorded refunds {{ row.commercial_evidence.recorded_refund_kobo }} kobo · retained gross {{ row.commercial_evidence.retained_gross_kobo }} kobo · tax {{ row.commercial_evidence.tax_kobo }} kobo · direct costs {{ row.commercial_evidence.direct_cost_kobo }} kobo · recorded commission reversals {{ row.commercial_evidence.reversed_commission_kobo }} kobo</p>{% endif %}
+            {% for provider, totals in row.subscription_evidence.items %}<p>{{ provider }} · gross {{ totals.gross_kobo }} kobo · bank net {{ totals.bank_net_kobo }} kobo · recorded refunds {{ totals.recorded_refund_gross_kobo }} kobo</p>{% endfor %}
+          {% endfor %}
+        </article>
+      {% empty %}<p>No weekly reports available.</p>{% endfor %}
+      {% if data.weekly_reports|length == 12 %}<p><a href="?before_week={{ data.weekly_reports.11.week }}">Older reports</a></p>{% endif %}
+      <p><a href="{% url 'cw_student_ambassador_m12' %}">Latest reports</a></p>
+    </section>
+  {% endif %}
+</main>
+{% include "accounts/policy_refresh_m09_r33.html" %}
+{% include "accounts/browser_entitlement_r200.html" %}</body>
+</html>

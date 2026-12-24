@@ -1,0 +1,4 @@
+from django.db import migrations,models
+class Migration(migrations.Migration):
+    dependencies=[('cwic','0007_finance053')]
+    operations=[migrations.CreateModel(name='OpportunitySource',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('name',models.CharField(max_length=160)),('feed_url',models.URLField(max_length=1000,unique=True)),('allowed_hosts',models.JSONField(default=list)),('approved',models.BooleanField(default=False)),('refresh_hours',models.PositiveSmallIntegerField(default=24)),('next_due',models.DateTimeField(db_index=True)),('last_success',models.DateTimeField(null=True,blank=True)),('failures',models.PositiveSmallIntegerField(default=0)),('last_error',models.CharField(max_length=100,blank=True)),('discovered',models.PositiveIntegerField(default=0))])]

@@ -1,0 +1,4 @@
+/* Non-sensitive appearance preferences only; independent of private account state. */
+(()=>{'use strict';const root=document.documentElement,validTheme=['system','light','dark','night'],validAccent=['gold','white'];
+function bind(id,key,values,defaultValue,attribute){const control=document.getElementById(id);let value=defaultValue;try{const saved=localStorage.getItem(key);if(values.includes(saved))value=saved;}catch(_){}root.dataset[attribute]=value;if(!control)return;control.value=value;control.addEventListener('change',()=>{if(!values.includes(control.value))return;root.dataset[attribute]=control.value;try{localStorage.setItem(key,control.value);}catch(_){}});}
+bind('cw-theme-mode','cw.appearance.theme.r250',validTheme,'system','theme');bind('cw-theme-accent','cw.appearance.accent.r250',validAccent,'gold','accent');})();

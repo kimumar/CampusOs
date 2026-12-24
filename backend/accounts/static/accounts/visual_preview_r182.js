@@ -1,0 +1,29 @@
+/* Typed educational vector preview. No HTML, model SVG, URLs or external loads. */
+(function(root,factory){const api=factory();if(typeof module==='object'&&module.exports)module.exports=api;else root.CWVisualR182=api;})(typeof globalThis==='object'?globalThis:this,()=>{
+'use strict';
+const NS='http://www.w3.org/2000/svg';
+const palette=Object.freeze({ink:'#20242b',muted:'#606770',accent:'#7953aa',paper:'#ffffff',blue:'#326da8',green:'#25764c',red:'#b94343',gold:'#b38b28'});
+const fields=Object.freeze({line:['x1','y1','x2','y2'],arrow:['x1','y1','x2','y2'],rect:['x','y','width','height'],circle:['x','y','radius'],ellipse:['x','y','rx','ry'],polyline:['points'],polygon:['points'],text:['x','y','text']});
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const exact=(v,keys)=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.keys(v).length===keys.length&&keys.every(k=>own(v,k));
+const num=(n,max)=>{if(typeof n!=='number'||!Number.isFinite(n)||n<0||n>max)throw Error('Invalid visual coordinate.');return n;};
+const label=(s,cap)=>{if(typeof s!=='string'||!s.trim()||Array.from(s.trim()).length>cap||/[<>\p{Cc}\p{Cf}\p{Cs}\p{Zl}\p{Zp}]/u.test(s)||Array.from(s).some(c=>{const n=c.codePointAt(0);return (n>=0xfdd0&&n<=0xfdef)||(n&0xffff)>=0xfffe;})||s.includes('://'))throw Error('Invalid visual label.');return s.trim();};
+function validate(d){
+ if(!(exact(d,['version','title','width','height','objects'])||exact(d,['version','title','width','height','objects','description']))||d.version!==1||![d.width,d.height].every(n=>Number.isInteger(n)&&n>=64&&n<=2048)||!Array.isArray(d.objects)||d.objects.length<1||d.objects.length>128)throw Error('Invalid drawing.');
+ const w=d.width,h=d.height;let points=0,chars=0;const objects=[];
+ for(const o of d.objects){if(!o||typeof o.kind!=='string'||!own(fields,o.kind)||!exact(o,['kind','color',...fields[o.kind]])||typeof o.color!=='string'||!own(palette,o.color))throw Error('Invalid primitive.');const v={kind:o.kind,color:o.color};
+ for(const f of fields[o.kind]){if(f==='text'){v[f]=label(o[f],120);chars+=Array.from(v[f]).length;}
+ else if(f==='points'){if(!Array.isArray(o[f])||o[f].length<(o.kind==='polygon'?3:2)||o[f].length>64)throw Error('Invalid points.');points+=o[f].length;v[f]=o[f].map(pt=>{if(!Array.isArray(pt)||pt.length!==2)throw Error('Invalid point.');return [num(pt[0],w),num(pt[1],h)];});}
+ else v[f]=num(o[f],['x','x1','x2','width','rx'].includes(f)?w:['y','y1','y2','height','ry'].includes(f)?h:Math.min(w,h));}
+ if(o.kind==='rect'&&(!v.width||!v.height||v.x+v.width>w||v.y+v.height>h))throw Error('Rectangle outside canvas.');
+ if(['circle','ellipse'].includes(o.kind)){const rx=v.radius??v.rx,ry=v.radius??v.ry;if(!rx||!ry||v.x-rx<0||v.x+rx>w||v.y-ry<0||v.y+ry>h)throw Error('Shape outside canvas.');}if(o.kind==='arrow'){const dx=v.x2-v.x1,dy=v.y2-v.y1,len=Math.hypot(dx,dy);if(len<12)throw Error('Arrow too short.');const ux=dx/len,uy=dy/len;objects.push({...v,kind:'line'});for(const sign of [-1,1])objects.push({kind:'line',color:v.color,x1:num(v.x2-10*ux+sign*4*uy,w),y1:num(v.y2-10*uy-sign*4*ux,h),x2:v.x2,y2:v.y2});}else objects.push(v);}
+ if(objects.length>128||points>1024||chars>4096)throw Error('Drawing complexity limit.');return {version:1,title:label(d.title,120),width:w,height:h,objects,...(own(d,'description')?{description:label(d.description,2048)}:{})};
+}
+function render(raw,doc){const d=validate(raw),svg=doc.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${d.width} ${d.height}`);svg.setAttribute('width','100%');svg.setAttribute('role','img');svg.setAttribute('aria-label',d.title);const title=doc.createElementNS(NS,'title');title.textContent=d.title;svg.append(title);if(d.description){const desc=doc.createElementNS(NS,'desc');desc.textContent=d.description;svg.append(desc);svg.setAttribute('aria-label',d.title+'. '+d.description);}
+ const paper=doc.createElementNS(NS,'rect');paper.setAttribute('width',String(d.width));paper.setAttribute('height',String(d.height));paper.setAttribute('fill',palette.paper);svg.append(paper);
+ for(const o of d.objects){const el=doc.createElementNS(NS,o.kind),color=palette[o.color];if(o.kind==='text'){el.textContent=o.text;el.setAttribute('x',String(o.x));el.setAttribute('y',String(o.y));el.setAttribute('fill',color);el.setAttribute('font-size','14');}
+ else{const rename=o.kind==='circle'?{x:'cx',y:'cy',radius:'r'}:o.kind==='ellipse'?{x:'cx',y:'cy'}:{};for(const f of fields[o.kind])el.setAttribute(rename[f]||f,f==='points'?o.points.map(p=>p.join(',')).join(' '):String(o[f]));el.setAttribute('fill','none');el.setAttribute('stroke',color);el.setAttribute('stroke-width','2');}svg.append(el);}return svg;}
+// Text alternatives expose the exact typed coordinates and labels, not inferred meaning.
+function describe(raw){const d=validate(raw);return {title:d.title,description:d.description??'No explanatory description supplied.',size:`Canvas ${d.width} by ${d.height}; coordinates from top left.`,items:d.objects.map(o=>o.kind==='text'?`${o.text} (at ${o.x}, ${o.y}; ${o.color})`:`${o.kind} (${o.color}): `+fields[o.kind].map(f=>`${f} ${f==='points'?o[f].map(p=>p.join(', ')).join('; '):o[f]}`).join('; '))};}
+function renderAccessible(raw,doc){const svg=render(raw,doc),d=describe(raw),wrap=doc.createElement('div'),details=doc.createElement('details'),summary=doc.createElement('summary'),description=doc.createElement('p'),size=doc.createElement('p'),list=doc.createElement('ol');wrap.className='cw-visual-accessible';summary.textContent='Read diagram details';description.textContent=d.description;size.textContent=d.size;for(const item of d.items){const li=doc.createElement('li');li.textContent=item;list.append(li);}details.append(summary,description,size,list);wrap.append(svg,details);return wrap;}
+return Object.freeze({validate,render,describe,renderAccessible});});

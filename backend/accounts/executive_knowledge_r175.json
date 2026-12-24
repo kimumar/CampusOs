@@ -1,0 +1,184 @@
+{
+  "revision": "R175",
+  "parent": "R174",
+  "status_basis": "Source inventory and approved scope, not live feature acceptance. Current runtime settings may disable source-implemented features.",
+  "provenance": [
+    "APPROVED_EXECUTIVE_AI_R145",
+    "APPROVED_ADVERTISING_R148",
+    "R173 amendment v3",
+    "R174 public registry scope supplement"
+  ],
+  "features": [
+    {
+      "name": "Home",
+      "state": "source_implemented",
+      "description": "Personal academic dashboard, courses, timetable, tasks, study plan, missions and academic coaching. Revised daily greeting/order and removal of duplicate controls scheduled M29C."
+    },
+    {
+      "name": "Campus Life",
+      "state": "source_implemented",
+      "description": "Campus Connect class-only announcement foundation, registry, circles, events and competitions; revised spacious layout pending M29C."
+    },
+    {
+      "name": "WorkLife Tools",
+      "state": "source_implemented",
+      "description": "Free utilities; no unsolicited ads within Campus Walk. Existing navigation becomes Student Hub in M29C."
+    },
+    {
+      "name": "Student Hub",
+      "state": "pending",
+      "description": "Consolidated existing practical tools; no new banking or transfer services. Relocation and duplicate removal M29C."
+    },
+    {
+      "name": "Gigs and Opportunities",
+      "state": "source_implemented",
+      "description": "Verified eligible career and funding catalogue; Plus only; canonical institution targeting."
+    },
+    {
+      "name": "Campus AI",
+      "state": "source_implemented",
+      "description": "Student-owned typed academic, career and account tools; device-first chat, bounded model access; general course-aware adaptive tutoring and expanded personal context pending M28A."
+    },
+    {
+      "name": "Profile",
+      "state": "source_implemented",
+      "description": "Personal account, entitlements, referrals, ambassador access where designated, settings and security; overview ad and appearance improvements pending M29C."
+    },
+    {
+      "name": "Campus Pulse",
+      "state": "retirement_pending",
+      "description": "Owner cancelled future Pulse 2.0 and directed complete retirement in M28D. Historical source still present; not a promised current product feature."
+    },
+    {
+      "name": "Class communication",
+      "state": "source_implemented",
+      "description": "R174 class-only authority foundation; free, one principal and at most two delegated administrators; invitation link and publishing management pending M28A/M29B/M29C."
+    },
+    {
+      "name": "Public institution registry",
+      "state": "source_implemented",
+      "description": "R174 public universities and polytechnic-register institutions, 241 canonical seed records; private expansion deferred; live migration not accepted."
+    },
+    {
+      "name": "Student Deals and advertisement directory",
+      "state": "disabled_by_default",
+      "description": "Independent launch switches; internal Plus fallback and eligible placement remain; use live switch report for actual state."
+    },
+    {
+      "name": "Executive AI",
+      "state": "source_implemented",
+      "description": "R175 owner-only read investigations; mutation, approval and supervised briefing integration pending M27E/M27F."
+    },
+    {
+      "name": "Subscription and payment",
+      "state": "source_implemented",
+      "description": "Monthly Free/Plus, paid/sponsored/complimentary lifetime entitlement parity. Provider-specific checkout rules and manual payout gates; native provider acceptance pending."
+    },
+    {
+      "name": "Class and collaborative study",
+      "state": "source_implemented",
+      "description": "Study circles and collaboration; expanded adaptive tutoring, class invitations and imports pending M28A."
+    },
+    {
+      "name": "Smart Notes and revision",
+      "state": "source_implemented",
+      "description": "Device-first notes, recall, assessment, mastery and planning; no private student content in Executive AI."
+    },
+    {
+      "name": "Advertisements",
+      "state": "source_implemented",
+      "description": "Shared server delivery, separate static internal promotions; larger theme-native rendering and exact placement design pending M29C."
+    },
+    {
+      "name": "Website and PWA",
+      "state": "source_implemented",
+      "description": "Existing web routes; visual parity, branded PWA and final layout pending M29A–C."
+    },
+    {
+      "name": "Owner management",
+      "state": "source_implemented",
+      "description": "Existing Owner Control dashboards and worker controls; Executive AI execution not permitted until M27E."
+    },
+    {
+      "name": "Infrastructure",
+      "state": "source_implemented",
+      "description": "One model, 80/10/10 allocation, bounded queues, emergency shutdown; ₦5,000 monthly ceiling, no paid fallback."
+    },
+    {
+      "name": "Background",
+      "state": "pending",
+      "description": "Reuse exact login/register gradient: primaryContainer, surface, tertiaryContainer; topLeft to bottomRight; stops 0, .53, 1. White/Gold options and existing modes; M29A–C."
+    }
+  ],
+  "policies": [
+    {
+      "name": "Pricing",
+      "description": "Approved baseline ₦300 first eligible month, ₦700 recurring; no quarterly new sales. Live M09 effective policy is authoritative; provider availability independently checked."
+    },
+    {
+      "name": "Commercial",
+      "description": "Ordinary listing ₦7,000/5 days; fixed ₦2,000 first commission and ₦1,000 next four eligible renewals. University ads ₦7,000 first target, ₦2,000 each extra; fixed ₦2,000 initial and 25% next four consecutive qualifying renewals; no stacking or calendar expiry for new terms. Historical vested terms preserved."
+    },
+    {
+      "name": "Ads",
+      "description": "Free-only unsolicited eligible placements; default 20/day, 3 per commercial advertiser/day, 1 per screen; Lagos day. Never first/last, no protected screens or WorkLife, no push ads. Commercial priority when enabled; static Plus fallback, not commissionable."
+    },
+    {
+      "name": "Academic privacy",
+      "description": "Self-declared canonical institution preference freely changeable; no compulsory verification. Separate academic group membership and representative authorization. Device-first private notes/transcripts."
+    },
+    {
+      "name": "Financial authority",
+      "description": "M14/M15 existing ledger and reviewed settlement/reversal services. No automatic cash payouts or new financial engine. Historic rights not repriced."
+    },
+    {
+      "name": "Access",
+      "description": "Owner Executive AI only; no student entitlement bypass. Ordinary users cannot access privileged records; no unrestricted database, shell, provider calls, private student contents or mutation."
+    },
+    {
+      "name": "Resources",
+      "description": "₦5,000 combined monthly infrastructure cap; no new paid service or automatic fallback. Preserve essential work and paid priority. No Executive AI inference allocation in M27D."
+    },
+    {
+      "name": "Release",
+      "description": "R55 exact rollback; source closure separate from native and production gates. Installation and production unauthorized."
+    }
+  ],
+  "historical_incidents": [
+    {
+      "revision": "R50",
+      "title": "Migration repair",
+      "description": "Historical migration repair; see R50_MIGRATION_REPAIR.md. Not proof of current runtime success."
+    },
+    {
+      "revision": "R51",
+      "title": "Windows archive repair",
+      "description": "Historical archive repair; see R51_WINDOWS_ARCHIVE_REPAIR.md."
+    },
+    {
+      "revision": "R52",
+      "title": "Native acceptance repair",
+      "description": "Native test acceptance remained separate; see R52_NATIVE_ACCEPTANCE_REPAIR.md."
+    },
+    {
+      "revision": "R53–R55",
+      "title": "APK evidence and recovery",
+      "description": "Historical APK evidence recovery and exact R55 rollback baseline; see R53_APK_EVIDENCE_RECOVERY.md and R55_FLUTTER_ACCEPTANCE_AND_DESIGN_HANDOFF.md."
+    },
+    {
+      "revision": "R169–R171",
+      "title": "Financial reconciliation",
+      "description": "Historical M27A chargeback and commission restoration source changes; native verification pending."
+    },
+    {
+      "revision": "R172",
+      "title": "Advertisement and capacity",
+      "description": "M27B source closure; internal Plus fallback correction; native acceptance pending."
+    },
+    {
+      "revision": "R173–R174",
+      "title": "Institution registry and attribution",
+      "description": "Initial partial registry replaced under owner public-only scope adjustment. R174 source closure, native acceptance pending."
+    }
+  ]
+}

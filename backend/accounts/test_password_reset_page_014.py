@@ -31,3 +31,20 @@ class PasswordResetPageTests(TestCase):
         self.assertTrue(self.user.check_password("NewPassword#123"))
         response = self.client.get(url, {"uid": uid, "token": token})
         self.assertContains(response, "Link expired")
+
+    def test_inactive_account_with_otherwise_valid_token_cannot_reset(self):
+        uid = urlsafe_base64_encode(force_bytes(self.user.pk))
+        token = default_token_generator.make_token(self.user)
+        self.user.is_active=False;self.user.save(update_fields=['is_active'])
+        self.assertTrue(default_token_generator.check_token(self.user,token))
+        data={'uid':uid,'token':token,'password':'NewPassword#123','confirm':'NewPassword#123'}
+        self.assertContains(self.client.post(reverse('password_reset_page'),data),'Link expired')
+        self.assertEqual(self.client.post('/api/v1/auth/password-reset/confirm/',data).status_code,400)
+        self.user.refresh_from_db();self.assertTrue(self.user.check_password('OldPassword#123'))
+
+    def test_reset_service_rechecks_consumed_token(self):
+        from .views import _apply_password_reset
+        token=default_token_generator.make_token(self.user)
+        _apply_password_reset(self.user.pk,token,'FirstResetPassword#123')
+        with self.assertRaises(ValueError):_apply_password_reset(self.user.pk,token,'SecondResetPassword#123')
+        self.user.refresh_from_db();self.assertTrue(self.user.check_password('FirstResetPassword#123'))

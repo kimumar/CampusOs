@@ -1,1 +1,1 @@
-"""CampusOS Django community progress extension."""
+"""Campus Walk Django community progress extension."""

@@ -1,0 +1,3732 @@
+[
+  {
+    "key": "ng-nuc-federal-001",
+    "name": "Abubakar Tafawa Balewa University, Bauchi",
+    "abbreviation": "ATBU",
+    "aliases": [
+      "Abubakar Tafawa Balewa University"
+    ],
+    "state": "Bauchi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-002",
+    "name": "Ahmadu Bello University, Zaria",
+    "abbreviation": "ABU",
+    "aliases": [
+      "Ahmadu Bello University"
+    ],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-003",
+    "name": "Bayero University, Kano",
+    "abbreviation": "BUK",
+    "aliases": [
+      "Bayero University"
+    ],
+    "state": "Kano",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-004",
+    "name": "Federal University Gashua",
+    "abbreviation": "FUGASHUA",
+    "aliases": [],
+    "state": "Yobe",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-005",
+    "name": "Federal University of Petroleum Resources, Effurun",
+    "abbreviation": "FUPRE",
+    "aliases": [
+      "Federal University of Petroleum Resources"
+    ],
+    "state": "Delta",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-006",
+    "name": "Federal University of Technology, Akure",
+    "abbreviation": "FUTA",
+    "aliases": [],
+    "state": "Ondo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-007",
+    "name": "Federal University of Technology, Minna",
+    "abbreviation": "FUTMINNA",
+    "aliases": [],
+    "state": "Niger",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-008",
+    "name": "Federal University of Technology, Owerri",
+    "abbreviation": "FUTO",
+    "aliases": [],
+    "state": "Imo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-009",
+    "name": "Federal University, Dutse",
+    "abbreviation": "FUD",
+    "aliases": [],
+    "state": "Jigawa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-010",
+    "name": "Federal University, Dutsin-Ma",
+    "abbreviation": "FUDMA",
+    "aliases": [],
+    "state": "Katsina",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-011",
+    "name": "Federal University, Kashere",
+    "abbreviation": "FUKASHERE",
+    "aliases": [],
+    "state": "Gombe",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-012",
+    "name": "Federal University, Lafia",
+    "abbreviation": "FULAFIA",
+    "aliases": [],
+    "state": "Nasarawa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-013",
+    "name": "Federal University, Lokoja",
+    "abbreviation": "FULOKOJA",
+    "aliases": [],
+    "state": "Kogi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-014",
+    "name": "Alex Ekwueme University, Ndufu-Alike",
+    "abbreviation": "AE-FUNAI",
+    "aliases": [
+      "FUNAI",
+      "Alex Ekwueme Federal University Ndufu Alike Ikwo",
+      "Alex Ekwueme University"
+    ],
+    "state": "Ebonyi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-015",
+    "name": "Federal University, Otuoke",
+    "abbreviation": "FUOTUOKE",
+    "aliases": [],
+    "state": "Bayelsa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-016",
+    "name": "Federal University, Oye-Ekiti",
+    "abbreviation": "FUOYE",
+    "aliases": [],
+    "state": "Ekiti",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-017",
+    "name": "Federal University, Wukari",
+    "abbreviation": "FUWUKARI",
+    "aliases": [],
+    "state": "Taraba",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-018",
+    "name": "Federal University, Birnin Kebbi",
+    "abbreviation": "FUBK",
+    "aliases": [],
+    "state": "Kebbi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-019",
+    "name": "Federal University, Gusau",
+    "abbreviation": "FUGUS",
+    "aliases": [],
+    "state": "Zamfara",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-020",
+    "name": "Michael Okpara University of Agricultural Umudike",
+    "abbreviation": "MOUAU",
+    "aliases": [
+      "Michael Okpara University of Agriculture Umudike"
+    ],
+    "state": "Abia",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-021",
+    "name": "Modibbo Adama University of Technology, Yola",
+    "abbreviation": "MAU",
+    "aliases": [
+      "MAUTECH",
+      "Modibbo Adama University",
+      "Modibbo Adama University of Technology"
+    ],
+    "state": "Adamawa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-022",
+    "name": "National Open University of Nigeria, Abuja",
+    "abbreviation": "NOUN",
+    "aliases": [
+      "National Open University of Nigeria"
+    ],
+    "state": "FCT",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-023",
+    "name": "Nigeria Police Academy, Wudil",
+    "abbreviation": "POLAC",
+    "aliases": [
+      "Nigeria Police Academy"
+    ],
+    "state": "Kano",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-024",
+    "name": "Nigerian Defence Academy, Kaduna",
+    "abbreviation": "NDA",
+    "aliases": [
+      "Nigerian Defence Academy"
+    ],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-025",
+    "name": "Nnamdi Azikiwe University, Awka",
+    "abbreviation": "UNIZIK",
+    "aliases": [
+      "Nnamdi Azikiwe University"
+    ],
+    "state": "Anambra",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-026",
+    "name": "Obafemi Awolowo University, Ile-Ife",
+    "abbreviation": "OAU",
+    "aliases": [
+      "Obafemi Awolowo University"
+    ],
+    "state": "Osun",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-027",
+    "name": "University of Abuja, Gwagwalada",
+    "abbreviation": "UNIABUJA",
+    "aliases": [
+      "University of Abuja"
+    ],
+    "state": "FCT",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-028",
+    "name": "Federal University of Agriculture, Abeokuta",
+    "abbreviation": "FUNAAB",
+    "aliases": [
+      "UNAAB"
+    ],
+    "state": "Ogun",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-029",
+    "name": "Joseph Sarwuan Tarka University, Makurdi",
+    "abbreviation": "JOSTUM",
+    "aliases": [
+      "University of Agriculture Makurdi",
+      "UAM",
+      "Joseph Sarwuan Tarka University"
+    ],
+    "state": "Benue",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-030",
+    "name": "University of Benin",
+    "abbreviation": "UNIBEN",
+    "aliases": [],
+    "state": "Edo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-031",
+    "name": "University of Calabar",
+    "abbreviation": "UNICAL",
+    "aliases": [],
+    "state": "Cross River",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-032",
+    "name": "University of Ibadan",
+    "abbreviation": "UI",
+    "aliases": [],
+    "state": "Oyo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-033",
+    "name": "University of Ilorin",
+    "abbreviation": "UNILORIN",
+    "aliases": [],
+    "state": "Kwara",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-034",
+    "name": "University of Jos",
+    "abbreviation": "UNIJOS",
+    "aliases": [],
+    "state": "Plateau",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-035",
+    "name": "University of Lagos",
+    "abbreviation": "UNILAG",
+    "aliases": [],
+    "state": "Lagos",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-036",
+    "name": "University of Maiduguri",
+    "abbreviation": "UNIMAID",
+    "aliases": [],
+    "state": "Borno",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-037",
+    "name": "University of Nigeria, Nsukka",
+    "abbreviation": "UNN",
+    "aliases": [
+      "University of Nigeria"
+    ],
+    "state": "Enugu",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-038",
+    "name": "University of Port Harcourt",
+    "abbreviation": "UNIPORT",
+    "aliases": [],
+    "state": "Rivers",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-039",
+    "name": "University of Uyo",
+    "abbreviation": "UNIUYO",
+    "aliases": [],
+    "state": "Akwa Ibom",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-040",
+    "name": "Usumanu Danfodiyo University",
+    "abbreviation": "UDUS",
+    "aliases": [
+      "UDUSOK",
+      "Usmanu Danfodiyo University Sokoto"
+    ],
+    "state": "Sokoto",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-041",
+    "name": "Nigerian Maritime University, Okerenkoko",
+    "abbreviation": "NMU",
+    "aliases": [
+      "Nigeria Maritime University",
+      "Nigerian Maritime University"
+    ],
+    "state": "Delta",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-042",
+    "name": "Air Force Institute of Technology, Kaduna",
+    "abbreviation": "AFIT",
+    "aliases": [
+      "Air Force Institute of Technology"
+    ],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university",
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-043",
+    "name": "Nigerian Army University Biu",
+    "abbreviation": "NAUB",
+    "aliases": [],
+    "state": "Borno",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-044",
+    "name": "Federal University of Health Sciences, Otukpo",
+    "abbreviation": "FUHSO",
+    "aliases": [],
+    "state": "Benue",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-045",
+    "name": "Federal University of Agriculture, Zuru",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Kebbi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-046",
+    "name": "Federal University of Technology, Babura",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Jigawa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-047",
+    "name": "Federal University of Technology, Ikot Abasi",
+    "abbreviation": "FUTIA",
+    "aliases": [],
+    "state": "Akwa Ibom",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-048",
+    "name": "Federal University of Health Sciences, Azare",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Bauchi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-049",
+    "name": "Federal University of Health Sciences, Ila Orangun",
+    "abbreviation": "FUHSI",
+    "aliases": [],
+    "state": "Osun",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-050",
+    "name": "David Nweze Umahi Federal University of Medical Sciences, Uburu",
+    "abbreviation": "DUFUMS",
+    "aliases": [
+      "King David University of Medical Sciences",
+      "David Nweze Umahi Federal University of Medical Sciences"
+    ],
+    "state": "Ebonyi",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-051",
+    "name": "Admiralty University, Ibusa",
+    "abbreviation": "ADUN",
+    "aliases": [
+      "Admiralty University"
+    ],
+    "state": "Delta",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-052",
+    "name": "Federal University of Transportation, Daura",
+    "abbreviation": "FUTD",
+    "aliases": [
+      "Federal University of Transportation"
+    ],
+    "state": "Katsina",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-053",
+    "name": "African Aviation and Aerospace University",
+    "abbreviation": "AAAU",
+    "aliases": [],
+    "state": "FCT",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-054",
+    "name": "National University of Science and Technology, Abuja",
+    "abbreviation": "",
+    "aliases": [
+      "National University of Science and Technology"
+    ],
+    "state": "FCT",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-055",
+    "name": "Federal University of Agriculture, Bassam-Biri",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Bayelsa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-056",
+    "name": "Federal University of Health Sciences, Kwale",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Delta",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-057",
+    "name": "Federal University of Health Sciences, Katsina",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Katsina",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-058",
+    "name": "Federal University of Agriculture, Mubi",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Adamawa",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-059",
+    "name": "Federal University of Education, Zaria",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-060",
+    "name": "Alvan Ikoku Federal University of Education, Owerri",
+    "abbreviation": "AIFUE",
+    "aliases": [
+      "Alvan Ikoku Federal University of Education"
+    ],
+    "state": "Imo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-061",
+    "name": "Yusuf Maitama Sule Federal University of Education, Kano",
+    "abbreviation": "",
+    "aliases": [
+      "Yusuf Maitama Sule Federal University of Education"
+    ],
+    "state": "Kano",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-062",
+    "name": "Adeyemi Federal University of Education, Ondo",
+    "abbreviation": "",
+    "aliases": [
+      "Adeyemi Federal University of Education"
+    ],
+    "state": "Ondo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-063",
+    "name": "Federal University of Allied Health Sciences, Enugu",
+    "abbreviation": "FUAHSE",
+    "aliases": [
+      "Federal University of Allied Health Sciences"
+    ],
+    "state": "Enugu",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-064",
+    "name": "Federal University of Medicine and Medical Sciences, Abeokuta",
+    "abbreviation": "FUMMSA",
+    "aliases": [
+      "Federal University of Medicine and Medical Sciences"
+    ],
+    "state": "Ogun",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-065",
+    "name": "Federal University of Education, Pankshin",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Plateau",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-066",
+    "name": "Federal University of Education, Kontagora",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Niger",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-067",
+    "name": "University of Maritime Studies, Oron",
+    "abbreviation": "",
+    "aliases": [
+      "University of Maritime Studies"
+    ],
+    "state": "Akwa Ibom",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-068",
+    "name": "Federal University of Environment and Technology, Tai Town, Ogoniland",
+    "abbreviation": "",
+    "aliases": [
+      "Federal University of Environment and Technology"
+    ],
+    "state": "Rivers",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-069",
+    "name": "Federal University of Applied Sciences, Kachia",
+    "abbreviation": "",
+    "aliases": [
+      "Nok University Kachia",
+      "Federal University of Applied Sciences"
+    ],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-070",
+    "name": "Tai Solarin Federal University of Education, Ijagun",
+    "abbreviation": "TASUED",
+    "aliases": [
+      "Tai Solarin University of Education",
+      "Tai Solarin Federal University of Education"
+    ],
+    "state": "Ogun",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-071",
+    "name": "Federal University of Agriculture and Developmental Studies, Iragbuji",
+    "abbreviation": "",
+    "aliases": [
+      "Federal University of Agriculture and Developmental Studies"
+    ],
+    "state": "Osun",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-072",
+    "name": "Federal University of Technology and Environmental Studies, Iyin-Ekiti",
+    "abbreviation": "",
+    "aliases": [
+      "Federal University of Technology and Environmental Studies"
+    ],
+    "state": "Ekiti",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-073",
+    "name": "Federal University of Agriculture and Technology, Okeho",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Oyo",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-074",
+    "name": "Federal University of Health Science and Technology, Tsafe",
+    "abbreviation": "",
+    "aliases": [
+      "Federal University of Health Science and Technology"
+    ],
+    "state": "Zamfara",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-075",
+    "name": "Federal University of Agriculture and Technology, Obio-Akpa",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Akwa Ibom",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-076",
+    "name": "Federal University of Science and Technology, Epe",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Lagos",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-federal-077",
+    "name": "Federal University of Science and Technology, Kabo",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Kano",
+    "ownership": "Federal",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/federal-univeristies/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-001",
+    "name": "Rivers State University",
+    "abbreviation": "RSU",
+    "aliases": [
+      "Rivers State University of Science and Technology",
+      "RSUST"
+    ],
+    "state": "Rivers",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-002",
+    "name": "Ambrose Alli University, Ekpoma",
+    "abbreviation": "AAU",
+    "aliases": [
+      "Ambrose Alli University"
+    ],
+    "state": "Edo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-003",
+    "name": "Abia State University, Uturu",
+    "abbreviation": "ABSU",
+    "aliases": [
+      "Abia State University"
+    ],
+    "state": "Abia",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-004",
+    "name": "Ekiti State University",
+    "abbreviation": "EKSU",
+    "aliases": [],
+    "state": "Ekiti",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-005",
+    "name": "Enugu State University of Science and Technology, Enugu",
+    "abbreviation": "ESUT",
+    "aliases": [
+      "Enugu State University of Science and Technology"
+    ],
+    "state": "Enugu",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-006",
+    "name": "Olabisi Onabanjo University, Ago Iwoye",
+    "abbreviation": "OOU",
+    "aliases": [
+      "Olabisi Onabanjo University"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-007",
+    "name": "Lagos State University, Ojo",
+    "abbreviation": "LASU",
+    "aliases": [
+      "Lagos State University"
+    ],
+    "state": "Lagos",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-008",
+    "name": "Ladoke Akintola University of Technology, Ogbomoso",
+    "abbreviation": "LAUTECH",
+    "aliases": [
+      "Ladoke Akintola University of Technology"
+    ],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-009",
+    "name": "Rev. Fr. Moses Orshio Adasu University, Makurdi",
+    "abbreviation": "BSU",
+    "aliases": [
+      "Benue State University",
+      "Benue State University Makurdi",
+      "Rev. Fr. Moses Orshio Adasu University"
+    ],
+    "state": "Benue",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-010",
+    "name": "Delta State University, Abraka",
+    "abbreviation": "DELSU",
+    "aliases": [
+      "Delta State University"
+    ],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-011",
+    "name": "Imo State University, Owerri",
+    "abbreviation": "IMSU",
+    "aliases": [
+      "Imo State University"
+    ],
+    "state": "Imo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-012",
+    "name": "Adekunle Ajasin University, Akungba",
+    "abbreviation": "AAUA",
+    "aliases": [
+      "Adekunle Ajasin University"
+    ],
+    "state": "Ondo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-013",
+    "name": "Prince Abubakar Audu University, Anyigba",
+    "abbreviation": "PAAU",
+    "aliases": [
+      "Kogi State University Anyigba",
+      "KSU Anyigba",
+      "Prince Abubakar Audu University"
+    ],
+    "state": "Kogi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-014",
+    "name": "Chukwuemeka Odumegwu Ojukwu University, Uli",
+    "abbreviation": "COOU",
+    "aliases": [
+      "Anambra State University",
+      "Chukwuemeka Odumegwu Ojukwu University"
+    ],
+    "state": "Anambra",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-015",
+    "name": "Ebonyi State University, Abakaliki",
+    "abbreviation": "EBSU",
+    "aliases": [
+      "Ebonyi State University"
+    ],
+    "state": "Ebonyi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-016",
+    "name": "Aliko Dangote University of Science and Technology, Wudil",
+    "abbreviation": "ADUSTECH",
+    "aliases": [
+      "KUST",
+      "Kano University of Science and Technology Wudil",
+      "Aliko Dangote University of Science and Technology"
+    ],
+    "state": "Kano",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-017",
+    "name": "Niger Delta University, Yenagoa",
+    "abbreviation": "NDU",
+    "aliases": [
+      "Niger Delta University"
+    ],
+    "state": "Bayelsa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-018",
+    "name": "Adamawa State University, Mubi",
+    "abbreviation": "ADSU",
+    "aliases": [
+      "Adamawa State University"
+    ],
+    "state": "Adamawa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-019",
+    "name": "Nasarawa State University, Keffi",
+    "abbreviation": "NSUK",
+    "aliases": [
+      "Nasarawa State University"
+    ],
+    "state": "Nasarawa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-020",
+    "name": "University of Cross River State, Calabar",
+    "abbreviation": "UNICROSS",
+    "aliases": [
+      "CRUTECH",
+      "Cross River University of Technology",
+      "University of Cross River State"
+    ],
+    "state": "Cross River",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-021",
+    "name": "Gombe State University, Gombe",
+    "abbreviation": "GSU",
+    "aliases": [
+      "Gombe State University"
+    ],
+    "state": "Gombe",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-022",
+    "name": "Kaduna State University, Kaduna",
+    "abbreviation": "KASU",
+    "aliases": [
+      "Kaduna State University"
+    ],
+    "state": "Kaduna",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-023",
+    "name": "Ibrahim Badamasi Babangida University, Lapai",
+    "abbreviation": "IBBU",
+    "aliases": [
+      "Ibrahim Badamasi Babangida University"
+    ],
+    "state": "Niger",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-024",
+    "name": "Plateau State University, Bokkos",
+    "abbreviation": "PLASU",
+    "aliases": [
+      "Plateau State University"
+    ],
+    "state": "Plateau",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-025",
+    "name": "Yobe State University, Damaturu",
+    "abbreviation": "YSU",
+    "aliases": [
+      "Yobe State University"
+    ],
+    "state": "Yobe",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-026",
+    "name": "Kebbi State University of Science and Technology, Aliero",
+    "abbreviation": "KSUSTA",
+    "aliases": [
+      "Kebbi State University of Science and Technology"
+    ],
+    "state": "Kebbi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-027",
+    "name": "Umar Musa Yar'Adua University, Katsina",
+    "abbreviation": "UMYU",
+    "aliases": [
+      "Umar Musa Yar'Adua University"
+    ],
+    "state": "Katsina",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-028",
+    "name": "Osun State University, Osogbo",
+    "abbreviation": "UNIOSUN",
+    "aliases": [
+      "Osun State University"
+    ],
+    "state": "Osun",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-029",
+    "name": "Olusegun Agagu University of Science and Technology, Okitipupa",
+    "abbreviation": "OAUSTECH",
+    "aliases": [
+      "OSUSTECH",
+      "Ondo State University of Science and Technology",
+      "Olusegun Agagu University of Science and Technology"
+    ],
+    "state": "Ondo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-030",
+    "name": "Taraba State University, Jalingo",
+    "abbreviation": "TSU",
+    "aliases": [
+      "Taraba State University"
+    ],
+    "state": "Taraba",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-031",
+    "name": "Kwara State University, Ilorin",
+    "abbreviation": "KWASU",
+    "aliases": [
+      "Kwara State University"
+    ],
+    "state": "Kwara",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-032",
+    "name": "Sokoto State University",
+    "abbreviation": "SSU",
+    "aliases": [],
+    "state": "Sokoto",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-033",
+    "name": "Akwa Ibom State University, Ikot Akpaden",
+    "abbreviation": "AKSU",
+    "aliases": [
+      "Akwa Ibom State University"
+    ],
+    "state": "Akwa Ibom",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-034",
+    "name": "Ignatius Ajuru University of Education, Rumuolumeni",
+    "abbreviation": "IAUE",
+    "aliases": [
+      "Ignatius Ajuru University of Education"
+    ],
+    "state": "Rivers",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-035",
+    "name": "Bauchi State University, Gadau",
+    "abbreviation": "BASUG",
+    "aliases": [
+      "Sa'adu Zungur University",
+      "Bauchi State University"
+    ],
+    "state": "Bauchi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-036",
+    "name": "Northwest University Kano",
+    "abbreviation": "NWU",
+    "aliases": [
+      "Yusuf Maitama Sule University Kano"
+    ],
+    "state": "Kano",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-037",
+    "name": "First Technical University Ibadan",
+    "abbreviation": "TECH-U",
+    "aliases": [],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-038",
+    "name": "Sule Lamido University, Kafin Hausa",
+    "abbreviation": "SLU",
+    "aliases": [
+      "Sule Lamido University"
+    ],
+    "state": "Jigawa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-039",
+    "name": "University of Medical Sciences, Ondo City",
+    "abbreviation": "UNIMED",
+    "aliases": [
+      "University of Medical Sciences"
+    ],
+    "state": "Ondo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-040",
+    "name": "Edo State University, Iyamho",
+    "abbreviation": "EDSU",
+    "aliases": [
+      "Edo State University"
+    ],
+    "state": "Edo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-041",
+    "name": "Kingsley Ozumba Mbadiwe University, Ogboko",
+    "abbreviation": "KOMU",
+    "aliases": [
+      "Kingsley Ozumba Mbadiwe University"
+    ],
+    "state": "Imo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-042",
+    "name": "University of Africa, Toru Orua",
+    "abbreviation": "UAT",
+    "aliases": [
+      "University of Africa"
+    ],
+    "state": "Bayelsa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-043",
+    "name": "Kashim Ibrahim University, Maiduguri",
+    "abbreviation": "",
+    "aliases": [
+      "Borno State University",
+      "Bornu State University",
+      "Kashim Ibrahim University"
+    ],
+    "state": "Borno",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-044",
+    "name": "Moshood Abiola University of Science and Technology, Abeokuta",
+    "abbreviation": "MAUST",
+    "aliases": [
+      "Moshood Abiola University of Science and Technology"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-045",
+    "name": "Zamfara State University",
+    "abbreviation": "ZSU",
+    "aliases": [],
+    "state": "Zamfara",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-046",
+    "name": "Bayelsa Medical University",
+    "abbreviation": "BMU",
+    "aliases": [],
+    "state": "Bayelsa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-047",
+    "name": "University of Agriculture and Environmental Sciences, Umuagwo",
+    "abbreviation": "UAES",
+    "aliases": [
+      "University of Agriculture and Environmental Sciences"
+    ],
+    "state": "Imo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-048",
+    "name": "Confluence University of Science and Technology, Osara",
+    "abbreviation": "CUSTECH",
+    "aliases": [
+      "Confluence University of Science and Technology"
+    ],
+    "state": "Kogi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-049",
+    "name": "Bamidele Olumilua University of Science and Technology, Ikere",
+    "abbreviation": "BOUESTI",
+    "aliases": [
+      "Bamidele Olumilua University of Science and Technology"
+    ],
+    "state": "Ekiti",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-050",
+    "name": "University of Delta, Agbor",
+    "abbreviation": "UNIDEL",
+    "aliases": [
+      "University of Delta"
+    ],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-051",
+    "name": "Delta University of Science and Technology, Ozoro",
+    "abbreviation": "DSUST",
+    "aliases": [
+      "Delta State Polytechnic Ozoro",
+      "Delta State University of Science and Technology Ozoro",
+      "Delta University of Science and Technology"
+    ],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-052",
+    "name": "Dennis Osadebe University, Asaba",
+    "abbreviation": "DOU",
+    "aliases": [
+      "Dennis Osadebe University"
+    ],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-053",
+    "name": "Lagos State University of Education, Ijanikin",
+    "abbreviation": "LASUED",
+    "aliases": [
+      "Lagos State University of Education"
+    ],
+    "state": "Lagos",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-054",
+    "name": "Lagos State University of Science and Technology, Ikorodu",
+    "abbreviation": "LASUSTECH",
+    "aliases": [
+      "LASPOTECH",
+      "Lagos State Polytechnic Ikorodu",
+      "Lagos State University of Science and Technology",
+      "Lagos State Polytechnic"
+    ],
+    "state": "Lagos",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-055",
+    "name": "Shehu Shagari University of Education, Sokoto",
+    "abbreviation": "SSUE",
+    "aliases": [
+      "Shehu Shagari University of Education"
+    ],
+    "state": "Sokoto",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-056",
+    "name": "State University of Medical and Applied Sciences, Igbo-Eno",
+    "abbreviation": "SUMAS",
+    "aliases": [
+      "State University of Medical and Applied Sciences"
+    ],
+    "state": "Enugu",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-057",
+    "name": "University of Ilesa",
+    "abbreviation": "UNILESA",
+    "aliases": [],
+    "state": "Osun",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-058",
+    "name": "Emanuel Alayande University of Education, Oyo",
+    "abbreviation": "EAUED",
+    "aliases": [
+      "Emanuel Alayande University of Education"
+    ],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-059",
+    "name": "Kogi State University, Kabba",
+    "abbreviation": "",
+    "aliases": [
+      "Kogi State University"
+    ],
+    "state": "Kogi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-060",
+    "name": "AbdulKadir Kure University, Minna",
+    "abbreviation": "AKU",
+    "aliases": [
+      "AbdulKadir Kure University"
+    ],
+    "state": "Niger",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-061",
+    "name": "Kwara State University of Education, Ilorin",
+    "abbreviation": "",
+    "aliases": [
+      "Kwara State University of Education"
+    ],
+    "state": "Kwara",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-062",
+    "name": "Abdulsalam Abubakar University of Agriculture and Climate Action, Mokwa",
+    "abbreviation": "",
+    "aliases": [
+      "Abdulsalam Abubakar University of Agriculture and Climate Action"
+    ],
+    "state": "Niger",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-063",
+    "name": "Ebonyi State University of ICT, Science and Technology, Oferekpe",
+    "abbreviation": "",
+    "aliases": [
+      "Ebonyi State University of ICT"
+    ],
+    "state": "Ebonyi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-064",
+    "name": "Cross River University of Education and Entrepreneurship, Akampa",
+    "abbreviation": "",
+    "aliases": [
+      "Cross River University of Education and Entrepreneurship"
+    ],
+    "state": "Cross River",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-065",
+    "name": "Benue State University of Agriculture Science and Technology, Ihugh",
+    "abbreviation": "",
+    "aliases": [
+      "Benue State University of Agriculture Science and Technology"
+    ],
+    "state": "Benue",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-066",
+    "name": "University of Aeronautics and Aerospace Engineering, Ezza",
+    "abbreviation": "",
+    "aliases": [
+      "University of Aeronautics and Aerospace Engineering"
+    ],
+    "state": "Ebonyi",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-067",
+    "name": "University of Innovation, Science and Technology, Omuma",
+    "abbreviation": "",
+    "aliases": [
+      "University of Innovation"
+    ],
+    "state": "Imo",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-068",
+    "name": "Taraba State University of Tropical Agriculture, Science, Technology and Climate Action, Gembu",
+    "abbreviation": "",
+    "aliases": [
+      "Taraba State University of Tropical Agriculture"
+    ],
+    "state": "Taraba",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nuc-state-069",
+    "name": "Jigawa State University of Medical and Allied Health Sciences, Majia",
+    "abbreviation": "",
+    "aliases": [
+      "Jigawa State University of Medical and Allied Health Sciences"
+    ],
+    "state": "Jigawa",
+    "ownership": "State",
+    "kind": "university",
+    "source": "https://www.nuc.edu.ng/nigerian-univerisities/state-univerisity/",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "university"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-001",
+    "name": "Abdu Gusau Polytechnic, Talata Mafara",
+    "abbreviation": "",
+    "aliases": [
+      "Abdu Gusau Polytechnic"
+    ],
+    "state": "Zamfara",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-002",
+    "name": "Abia State Polytechnic, Aba",
+    "abbreviation": "ABIAPOLY",
+    "aliases": [
+      "Abia State Polytechnic"
+    ],
+    "state": "Abia",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-003",
+    "name": "Abraham Adesanya Polytechnic, Ijebu-Igbo",
+    "abbreviation": "AAPOLY",
+    "aliases": [
+      "Abraham Adesanya Polytechnic"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-004",
+    "name": "Abubakar Tatari Ali Polytechnic, Bauchi",
+    "abbreviation": "ATAP",
+    "aliases": [
+      "Abubakar Tatari Ali Polytechnic"
+    ],
+    "state": "Bauchi",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-005",
+    "name": "Adamawa State Polytechnic, Yola",
+    "abbreviation": "",
+    "aliases": [
+      "Adamawa State Polytechnic"
+    ],
+    "state": "Adamawa",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-006",
+    "name": "Adeseun Ogundoyin Polytechnic, Eruwa",
+    "abbreviation": "AOPE",
+    "aliases": [
+      "Adeseun Ogundoyin Polytechnic"
+    ],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-007",
+    "name": "Akanu Ibiam Federal Polytechnic, Unwana-Afikpo",
+    "abbreviation": "AIFPU",
+    "aliases": [
+      "Akanu Ibiam Federal Polytechnic"
+    ],
+    "state": "Ebonyi",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-008",
+    "name": "Akawe Torkula Polytechnic, Makurdi",
+    "abbreviation": "",
+    "aliases": [
+      "Akawe Torkula Polytechnic"
+    ],
+    "state": "Benue",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-009",
+    "name": "Akwa Ibom State College of Arts and Science, Nung Ukim",
+    "abbreviation": "",
+    "aliases": [
+      "Akwa Ibom State College of Arts and Science"
+    ],
+    "state": "Akwa Ibom",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-010",
+    "name": "Akwa Ibom State Polytechnic, Ikot Osurua",
+    "abbreviation": "AKWAPOLY",
+    "aliases": [
+      "Akwa Ibom State Polytechnic"
+    ],
+    "state": "Akwa Ibom",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=1&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-011",
+    "name": "Anambra State Polytechnic, Mgbakwu",
+    "abbreviation": "ANSPOLY",
+    "aliases": [
+      "Anambra State Polytechnic"
+    ],
+    "state": "Anambra",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=2&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-012",
+    "name": "Auchi Polytechnic, Auchi",
+    "abbreviation": "AUCHIPOLY",
+    "aliases": [
+      "Auchi Polytechnic"
+    ],
+    "state": "Edo",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=2&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-013",
+    "name": "Bayelsa State Polytechnic, Aleibiri",
+    "abbreviation": "",
+    "aliases": [
+      "Bayelsa State Polytechnic"
+    ],
+    "state": "Bayelsa",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=2&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-014",
+    "name": "Benue State Polytechnic, Ugbokolo",
+    "abbreviation": "",
+    "aliases": [
+      "Benue State Polytechnic"
+    ],
+    "state": "Benue",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=2&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-015",
+    "name": "Binyamu Usman Polytechnic, Hadejia",
+    "abbreviation": "BUPOLY",
+    "aliases": [
+      "Binyamu Usman Polytechnic"
+    ],
+    "state": "Jigawa",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=2&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-016",
+    "name": "College of Agriculture, Science and Technology, Gujba",
+    "abbreviation": "",
+    "aliases": [
+      "College of Agriculture"
+    ],
+    "state": "Yobe",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=3&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-017",
+    "name": "Cross River Institute of Technology and Management, Ugep",
+    "abbreviation": "",
+    "aliases": [
+      "Cross River Institute of Technology and Management"
+    ],
+    "state": "Cross River",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=3&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-018",
+    "name": "D.S. Adegbenro ICT Polytechnic, Itori-Ewekoro",
+    "abbreviation": "",
+    "aliases": [
+      "D.S. Adegbenro ICT Polytechnic"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=3&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-019",
+    "name": "Delta State Maritime Polytechnic, Burutu",
+    "abbreviation": "",
+    "aliases": [
+      "Delta State Maritime Polytechnic"
+    ],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=4&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-020",
+    "name": "Delta State Polytechnic, Ogwashi-Uku",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=4&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-021",
+    "name": "Delta State Polytechnic, Otefe-Oghara",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Delta",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=4&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-022",
+    "name": "Edo State Polytechnic, Usen",
+    "abbreviation": "",
+    "aliases": [
+      "Edo State Polytechnic"
+    ],
+    "state": "Edo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=4&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-023",
+    "name": "Ekiti State Polytechnic, Isan-Ekiti",
+    "abbreviation": "",
+    "aliases": [
+      "Ekiti State Polytechnic"
+    ],
+    "state": "Ekiti",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=4&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-024",
+    "name": "Enugu State Polytechnic, Iwollo",
+    "abbreviation": "",
+    "aliases": [
+      "Enugu State Polytechnic"
+    ],
+    "state": "Enugu",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-025",
+    "name": "Federal Polytechnic, Ekowe",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Bayelsa",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-026",
+    "name": "Federal Polytechnic, Idah",
+    "abbreviation": "FPI",
+    "aliases": [],
+    "state": "Kogi",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-027",
+    "name": "Federal Polytechnic, Ile-Oluji",
+    "abbreviation": "FEDPOLEL",
+    "aliases": [],
+    "state": "Ondo",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-028",
+    "name": "Federal Polytechnic, Kabo",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Kano",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-029",
+    "name": "Federal Polytechnic, Kaltungo",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Gombe",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-030",
+    "name": "Federal Polytechnic, Kaura-Namoda",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Zamfara",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-031",
+    "name": "Federal Polytechnic, Ngodo Isuochi",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Abia",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-032",
+    "name": "Federal Polytechnic of Oil and Gas, Bonny",
+    "abbreviation": "",
+    "aliases": [
+      "Federal Polytechnic of Oil and Gas"
+    ],
+    "state": "Rivers",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-033",
+    "name": "Federal Polytechnic, Oko",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Anambra",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=5&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-034",
+    "name": "Federal Polytechnic, Ado Ekiti",
+    "abbreviation": "FEDPOLYADO",
+    "aliases": [],
+    "state": "Ekiti",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-035",
+    "name": "Federal Polytechnic, Ayede",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Oyo",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-036",
+    "name": "Federal Polytechnic, Bali",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Taraba",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-037",
+    "name": "Federal Polytechnic, Bauchi",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Bauchi",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-038",
+    "name": "Federal Polytechnic, Bida",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Niger",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-039",
+    "name": "Federal Polytechnic, Damaturu",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Yobe",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-040",
+    "name": "Federal Polytechnic, Daura",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Katsina",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-041",
+    "name": "Federal Polytechnic, Ede",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Osun",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-042",
+    "name": "Federal Polytechnic, Ilaro",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Ogun",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-043",
+    "name": "Federal Polytechnic, Monguno",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Borno",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-044",
+    "name": "Federal Polytechnic, Mubi",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Adamawa",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-045",
+    "name": "Federal Polytechnic, Nasarawa",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Nasarawa",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=6&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-046",
+    "name": "Federal Polytechnic, Nekede",
+    "abbreviation": "FPNO",
+    "aliases": [],
+    "state": "Imo",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-047",
+    "name": "Federal Polytechnic, Nyak, Shendam",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Plateau",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-048",
+    "name": "Federal Polytechnic, Offa",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Kwara",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-049",
+    "name": "Federal Polytechnic, Ohodo",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Enugu",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-050",
+    "name": "Federal Polytechnic, Orogun",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Delta",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-051",
+    "name": "Federal Polytechnic, Ugep",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Cross River",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-052",
+    "name": "Federal Polytechnic, Ukana",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Akwa Ibom",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-053",
+    "name": "Federal Polytechnic, Wannune",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Benue",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=7&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-054",
+    "name": "Gateway Polytechnic, Saapade",
+    "abbreviation": "GAPOSA",
+    "aliases": [
+      "Gateway Polytechnic"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=8&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-055",
+    "name": "Gombe State Polytechnic, Bajoga",
+    "abbreviation": "",
+    "aliases": [
+      "Gombe State Polytechnic"
+    ],
+    "state": "Gombe",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=8&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-056",
+    "name": "Hassan Usman Katsina Polytechnic, Katsina",
+    "abbreviation": "HUKPOLY",
+    "aliases": [
+      "Hassan Usman Katsina Polytechnic"
+    ],
+    "state": "Katsina",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=9&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-057",
+    "name": "Hussaini Adamu Federal Polytechnic, Kazaure",
+    "abbreviation": "HAFEDPOLY",
+    "aliases": [
+      "Hussaini Adamu Federal Polytechnic"
+    ],
+    "state": "Jigawa",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=9&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-058",
+    "name": "Imo State Polytechnic, Omuma",
+    "abbreviation": "",
+    "aliases": [
+      "Imo State Polytechnic"
+    ],
+    "state": "Imo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=9&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-059",
+    "name": "Institute of Management and Technology, Enugu",
+    "abbreviation": "IMT",
+    "aliases": [
+      "Institute of Management and Technology"
+    ],
+    "state": "Enugu",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=9&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-060",
+    "name": "Isa Mustapha Agwai Polytechnic, Lafia",
+    "abbreviation": "IMAP",
+    "aliases": [
+      "Nasarawa State Polytechnic Lafia",
+      "Isa Mustapha Agwai Polytechnic"
+    ],
+    "state": "Nasarawa",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-061",
+    "name": "Jigawa State Polytechnic, Dutse",
+    "abbreviation": "",
+    "aliases": [
+      "Jigawa State Polytechnic"
+    ],
+    "state": "Jigawa",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-062",
+    "name": "Kaduna Polytechnic, Kaduna",
+    "abbreviation": "KADPOLY",
+    "aliases": [
+      "Kaduna Polytechnic"
+    ],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-063",
+    "name": "Kano State Polytechnic, Kano",
+    "abbreviation": "KANOPOLY",
+    "aliases": [
+      "Kano State Polytechnic"
+    ],
+    "state": "Kano",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-064",
+    "name": "Katsina Institute of Technology and Management, Katsina",
+    "abbreviation": "KIST",
+    "aliases": [
+      "Katsina Institute of Technology and Management"
+    ],
+    "state": "Katsina",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-065",
+    "name": "Kebbi State Polytechnic, Dakingari",
+    "abbreviation": "",
+    "aliases": [
+      "Kebbi State Polytechnic"
+    ],
+    "state": "Kebbi",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-066",
+    "name": "Kenule Beeson Saro-Wiwa Polytechnic, Bori",
+    "abbreviation": "KENPOLY",
+    "aliases": [
+      "Rivers State Polytechnic Bori",
+      "Kenule Beeson Saro-Wiwa Polytechnic"
+    ],
+    "state": "Rivers",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=10&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-067",
+    "name": "Kogi State Polytechnic, Lokoja",
+    "abbreviation": "KOGIPOLY",
+    "aliases": [
+      "Kogi State Polytechnic"
+    ],
+    "state": "Kogi",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=11&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-068",
+    "name": "Kwara State Polytechnic, Ilorin",
+    "abbreviation": "KWARAPOLY",
+    "aliases": [
+      "Kwara State Polytechnic"
+    ],
+    "state": "Kwara",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=11&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-069",
+    "name": "Mai-Idris Alooma Polytechnic, Geidam",
+    "abbreviation": "",
+    "aliases": [
+      "Mai-Idris Alooma Polytechnic"
+    ],
+    "state": "Yobe",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=11&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-070",
+    "name": "Maritime Academy of Nigeria, Oron",
+    "abbreviation": "MAN",
+    "aliases": [
+      "Maritime Academy of Nigeria"
+    ],
+    "state": "Akwa Ibom",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=12&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-071",
+    "name": "Minna Institute of Technology and Innovation",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Niger",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=12&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-072",
+    "name": "Moshood Abiola Polytechnic, Abeokuta",
+    "abbreviation": "MAPOLY",
+    "aliases": [
+      "Moshood Abiola Polytechnic"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=12&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-073",
+    "name": "Nasarawa State College of Agriculture, Science and Technology, Lafia",
+    "abbreviation": "",
+    "aliases": [
+      "College of Agriculture Science and Technology Lafia",
+      "Nasarawa State College of Agriculture"
+    ],
+    "state": "Nasarawa",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=12&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-074",
+    "name": "National Institute of Construction Technology and Management, Uromi",
+    "abbreviation": "NICTM",
+    "aliases": [
+      "National Institute of Construction Technology and Management"
+    ],
+    "state": "Edo",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=12&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-075",
+    "name": "Niger State Polytechnic, Zungeru",
+    "abbreviation": "",
+    "aliases": [
+      "Niger State Polytechnic"
+    ],
+    "state": "Niger",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=12&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-076",
+    "name": "Nigerian Army College of Environmental Science and Technology, Makurdi",
+    "abbreviation": "NACEST",
+    "aliases": [
+      "Nigerian Army College of Environmental Science and Technology"
+    ],
+    "state": "Benue",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-077",
+    "name": "Nigerian College of Aviation Technology, Zaria",
+    "abbreviation": "NCAT",
+    "aliases": [
+      "Nigerian College of Aviation Technology"
+    ],
+    "state": "Kaduna",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-078",
+    "name": "Nuhu Bamalli Polytechnic, Zaria",
+    "abbreviation": "NUBAPOLY",
+    "aliases": [
+      "Nuhu Bamalli Polytechnic"
+    ],
+    "state": "Kaduna",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-079",
+    "name": "Ogun State Institute of Technology, Igbesa",
+    "abbreviation": "OGITECH",
+    "aliases": [
+      "Ogun State Institute of Technology"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-080",
+    "name": "Ogun State Polytechnic, Ipokia",
+    "abbreviation": "",
+    "aliases": [
+      "Ogun State Polytechnic"
+    ],
+    "state": "Ogun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-081",
+    "name": "Osun State College of Technology, Esa-Oke",
+    "abbreviation": "OSCOTECH",
+    "aliases": [
+      "Osun State College of Technology"
+    ],
+    "state": "Osun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-082",
+    "name": "Osun State Polytechnic, Iree",
+    "abbreviation": "OSPOLY",
+    "aliases": [
+      "Osun State Polytechnic"
+    ],
+    "state": "Osun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=13&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-083",
+    "name": "Oyo State College of Agriculture and Technology, Igbo-Ora",
+    "abbreviation": "OYSCATECH",
+    "aliases": [
+      "Oyo State College of Agriculture and Technology"
+    ],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=14&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-084",
+    "name": "Petroleum Training Institute, Effurun",
+    "abbreviation": "PTI",
+    "aliases": [
+      "Petroleum Training Institute"
+    ],
+    "state": "Delta",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=14&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-085",
+    "name": "Plateau State Polytechnic, Barkin-Ladi",
+    "abbreviation": "PLAPOLY",
+    "aliases": [
+      "Plateau State Polytechnic"
+    ],
+    "state": "Plateau",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=14&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-086",
+    "name": "Port Harcourt Polytechnic, Port Harcourt",
+    "abbreviation": "",
+    "aliases": [
+      "Captain Elechi Amadi Polytechnic",
+      "Port Harcourt Polytechnic"
+    ],
+    "state": "Rivers",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=14&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-087",
+    "name": "Ramat Polytechnic, Maiduguri",
+    "abbreviation": "RAMATPOLY",
+    "aliases": [
+      "Ramat Polytechnic"
+    ],
+    "state": "Borno",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=14&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-088",
+    "name": "Rufus Giwa Polytechnic, Owo",
+    "abbreviation": "RUGIPO",
+    "aliases": [
+      "Rufus Giwa Polytechnic"
+    ],
+    "state": "Ondo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=15&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-089",
+    "name": "Taraba State Polytechnic, Suntai",
+    "abbreviation": "",
+    "aliases": [
+      "Taraba State Polytechnic"
+    ],
+    "state": "Taraba",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=15&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-090",
+    "name": "The Oke-Ogun Polytechnic, Saki",
+    "abbreviation": "TOPS",
+    "aliases": [
+      "The Oke-Ogun Polytechnic"
+    ],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=16&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-091",
+    "name": "The Polytechnic, Ibadan",
+    "abbreviation": "POLYIBADAN",
+    "aliases": [],
+    "state": "Oyo",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=16&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-092",
+    "name": "The Polytechnic, Iresi",
+    "abbreviation": "",
+    "aliases": [],
+    "state": "Osun",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=16&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-093",
+    "name": "Umaru Ali Shinkafi Polytechnic, Sokoto",
+    "abbreviation": "",
+    "aliases": [
+      "Umaru Ali Shinkafi Polytechnic"
+    ],
+    "state": "Sokoto",
+    "ownership": "State",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=17&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-094",
+    "name": "Waziri Umaru Federal Polytechnic, Birnin-Kebbi",
+    "abbreviation": "WUFPBK",
+    "aliases": [
+      "Waziri Umaru Federal Polytechnic"
+    ],
+    "state": "Kebbi",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=17&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  },
+  {
+    "key": "ng-nbte-public-095",
+    "name": "Yaba College of Technology, Yaba",
+    "abbreviation": "YABATECH",
+    "aliases": [
+      "Yaba College of Technology"
+    ],
+    "state": "Lagos",
+    "ownership": "Federal",
+    "kind": "polytechnic",
+    "source": "https://www.digitalnbte.nbte.gov.ng/Public/Institutions?page=18&type=polytechnic",
+    "reviewed_on": "2026-12-12",
+    "type_tags": [
+      "polytechnic"
+    ]
+  }
+]

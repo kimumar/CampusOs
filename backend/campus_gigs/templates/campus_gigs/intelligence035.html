@@ -1,0 +1,187 @@
+{% load owner056 %}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Walk | Autonomous Job Intelligence</title>
+<style>
+:root{color-scheme:dark;--bg:#20152e;--surface:#30223f;--edge:#6b526f;--accent:#f5df9a;--muted:#c8bfdc}*{box-sizing:border-box}body{background:var(--bg);color:#e5edf5;font:16px/1.5 system-ui;margin:0}main{max-width:1240px;margin:auto;padding:22px}a{color:var(--accent)}h1{font-size:clamp(1.7rem,4vw,2.5rem)}h2{margin-top:0}section{background:var(--surface);border:1px solid var(--edge);border-radius:15px;padding:19px;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px}.grid section{margin:0}.metric{font-size:1.8rem;color:var(--accent);display:block}.muted,small{color:var(--muted)}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere;vertical-align:top}th{color:var(--accent)}.scroll{overflow:auto}button,input{font:inherit;border:1px solid var(--edge);border-radius:8px;padding:9px 12px;background:#251735;color:#f7f4ff}button{background:var(--accent);color:#251044;font-weight:700;cursor:pointer}form{margin:6px 0}.actions{display:flex;flex-wrap:wrap;gap:8px}.danger{background:#ffcfb8;color:#41200e}label{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px}input[type=number]{width:96px}summary{cursor:pointer}.status{font-weight:700;color:var(--accent)}.warning{color:#ffd29d}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid white;outline-offset:3px}
+
+.cw56-page main>section{border-radius:22px;box-shadow:0 8px 26px #160b2330}.cw56-page .grid section{border-radius:17px;padding:16px;background:linear-gradient(135deg,#3c2a50,#2b2039)}.metric{font-variant-numeric:tabular-nums}.cw56-page main>p{max-width:85ch}.cw56-page main table tbody tr:nth-child(even){background:#ffffff08}.cw56-page main .scroll{border:1px solid var(--edge);border-radius:12px}.cw56-page main button{min-height:44px}.cw56-page main .grid{gap:14px}.cw56-page main summary{padding:10px 0;min-height:44px}@media(max-width:600px){main{padding:12px}section{padding:14px}.cw56-page main .grid section{padding:12px}.metric{font-size:1.5rem}}
+</style>
+</head>
+<body class="cw56-page">{% owner_shell056 %}<main>
+<details><summary>Technical duplicate review</summary><p><a href="?duplicate_review=1">Cross-provider duplicate review (JSON)</a> — potential matches are review only; no jobs or applications are removed. Bounded to 10,000 active, non-reported-closed records; includes local and unpaid listings.</p></details>
+<a href="/control/">← Owner Control Centre</a>
+<h1>Campus Walk — Autonomous Job Intelligence</h1>
+<section aria-label="Live automation status"><h2>Live recruitment activity</h2>
+<p><a href="/control/">Owner Control Centre</a> · <a href="/admin/">Django Administration</a></p>
+<p>Worker status: <strong class="status">{% if state.paused %}Paused{% elif last_worker %}{{ last_worker.status }}{% else %}Not yet recorded{% endif %}</strong> · Stage: {{ last_worker.details.stage|default:"Waiting for worker" }}</p>
+{% if last_worker.details.error %}<p role="alert"><strong>Last failure:</strong> {{ last_worker.details.error }}{% if last_worker.details.error_code %} · {{ last_worker.details.error_code }}{% endif %}{% if last_worker.details.source_id %} · source #{{ last_worker.details.source_id }}{% endif %}{% if last_worker.details.error_file %} · {{ last_worker.details.error_file }}:{{ last_worker.details.error_line }} ({{ last_worker.details.error_function }}){% endif %}. Review the local worker log for the full traceback.</p>{% endif %}
+{% if last_worker.details.source_qualification056z %}<p>Qualification: {{ last_worker.details.source_qualification056z.attempted|default_if_none:"Not measured" }} attempted · {{ last_worker.details.source_qualification056z.failed|default_if_none:"Not measured" }} failed · {{ last_worker.details.source_qualification056z.deferred_scan|default_if_none:"Not measured" }} not scanned this cycle. Deferred does not mean failed.</p>{% endif %}
+<p><a href="/control/workers/">Worker Control Centre — manual start/stop and schedule status</a></p>
+<p>Last start: {{ last_worker.started_at|date:"Y-m-d H:i:s T"|default:"Not recorded" }} · Finished: {{ last_worker.finished_at|date:"Y-m-d H:i:s T"|default:"Not yet recorded" }}</p>
+<p>Elapsed: <strong id="cw-elapsed">—</strong> · Next engine due (estimate): <strong id="cw-next">—</strong></p>
+<p>Verified primary catalogue URL identities in review window: <strong>{{ audit036.active_qualifying_distinct }}</strong> · Confirmed paid: {{ audit036.active_paid_distinct }} · Compensation undisclosed: {{ audit036.active_compensation_undisclosed }} · Current source permission flags: <strong>{{ audit036.approved_sources }}</strong>. New listings become visible after database publication.</p>
+<p class="muted">The estimate is the engine's recorded due time, not the Windows Task Scheduler's next trigger. Completion time is unknown until measured; no fabricated percentage. Lightweight worker status checks every 20 seconds; full snapshot refreshes on worker changes or after five minutes while visible and not editing controls.</p>
+<button type="button" id="cw-auto-toggle">Pause page auto-refresh</button>
+{{ audit036.next_due|json_script:"cw-next-data" }}
+<span id="cw-start" data-time="{{ last_worker.started_at|date:'c' }}" data-end="{{ last_worker.finished_at|date:'c' }}"></span>
+</section>
+<section>
+<h2>Verified qualifying inventory</h2>
+<p>As of {{ audit036.as_of }}. Only fresh verified records count. Primary and supplementary counts are separate. Partner listings are checked against official provider status APIs, not independently against the employer.</p>
+<strong class="metric">{{ audit036.active_qualifying_distinct }}</strong>
+<p>Current distinct stored canonical verification hashes: {{ audit036.dashboard_window.verified_identity_count }}. URL-normalized review covers {{ audit036.dashboard_window.examined }} primary records; {{ audit036.dashboard_window.duplicate_rows }} repeated canonical URLs and {{ audit036.dashboard_window.invalid_rows }} invalid identities omitted.{% if audit036.dashboard_window.truncated %} <strong>Bounded review, lower bound only; all primary URL, category, eligibility and publisher breakdowns below refer to this window.</strong>{% endif %}{% if audit036.dashboard_window.unpaid_truncated %} Supplementary unpaid count is also a lower bound.{% endif %} Different URLs may describe the same vacancy; potential cross-provider duplicates are review only.</p>
+<p>Arrangement (review window): {% for label,value in audit036.arrangements.items %}{{ label }} {{ value }} · {% endfor %}</p>
+<p>Verified contributing sources in the window: {{ audit036.dashboard_window.sources|length }} (distinct source records, not distinct legal publishers).</p>
+<h3>Recorded student-work evidence (primary review window)</h3>
+<p>Explicit student-friendly role or flexible schedule: {{ audit036.dashboard_window.evidence.student_friendly_explicit }} · Beginner eligibility evidence supported: {{ audit036.dashboard_window.evidence.beginner_supported }} · Role evidence present: {{ audit036.dashboard_window.evidence.role_evidence_present }} · Missing/conflicting role evidence: {{ audit036.dashboard_window.evidence.role_evidence_unknown_or_conflicting }}. Labels can overlap; missing evidence is not proof of ineligibility.</p>
+<table><thead><tr><th>Recorded role type</th><th>Distinct URL identities</th></tr></thead><tbody>{% for label,value in audit036.dashboard_window.roles.items %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% endfor %}</tbody></table>
+<p>Confirmed paid: {{ audit036.active_paid_distinct }} · Compensation not disclosed: {{ audit036.active_compensation_undisclosed }}</p>
+<p>Primary minimum: 1,000 · Supplementary unpaid remote: {{ audit036.active_unpaid_remote }} / 500. Unpaid is excluded from the primary target.</p>
+<p>Recruitment performance: <strong>{{ audit036.performance046 }}</strong>. Execution success does not indicate target achievement.</p>
+<p>Employer identities: {{ audit036.employer_directory046.employer_identities }} · Approved: {{ audit036.employer_directory046.approved_employer_identities }} · Operational: {{ audit036.employer_directory046.operational_employer_identities }}. Registry identities are not guaranteed distinct legal entities. Registry review: {{ audit036.employer_directory_window.examined }} rows{% if audit036.employer_directory_window.truncated %} (bounded, partial){% endif %}.</p>
+<p>Employer relational registry: {{ audit036.employer_registry046c.employers|default_if_none:"Not recorded" }} historical identities · {{ audit036.employer_registry046c.current_source_links|default_if_none:"Not recorded" }} current source relationships{% if audit036.employer_registry046c.error %} · Registry error: {{ audit036.employer_registry046c.error }}{% endif %}.</p>
+<p>Concurrent search-provider waves: {{ audit036.parallel_search_waves046c|default_if_none:"Not measured" }}.</p>
+<p>Parallel feed waves: {{ audit036.last_ingestion046.parallel_waves|default_if_none:"Not measured" }} · Feeds retrieved in parallel: {{ audit036.last_ingestion046.parallel_feeds|default_if_none:"Not measured" }} · Independent verification processes started: {{ audit036.last_ingestion046.verification_processes046d|default_if_none:"Not measured" }}.</p>
+<p>Detected bottlenecks: {% for reason in audit036.bottlenecks046 %}{{ reason }}{% if not forloop.last %} · {% endif %}{% empty %}Not identified{% endfor %}.</p>
+<p>Last ingestion: raw {{ audit036.last_ingestion046.raw|default_if_none:'—' }} · Unique per-source candidates {{ audit036.last_ingestion046.unique_source_candidates|default_if_none:'—' }} · Publication/reverification events {{ audit036.last_ingestion046.published|default_if_none:'—' }} · New/reactivated primary {{ audit036.last_ingestion046.new_primary|default_if_none:'—' }} · Net primary growth {{ audit036.net_primary_growth046|default_if_none:'—' }} · Deferred by budget {{ audit036.last_ingestion046.deferred_budget|default_if_none:'—' }} · Link unverified {{ audit036.last_ingestion046.link_unverified|default_if_none:'—' }} · Fresh unchanged jobs spared repeat checks {{ audit036.last_ingestion046.fresh_unchanged_skipped|default_if_none:"Not measured" }}.</p>
+<p>Minimum shortfall to 1,000: {{ audit036.shortfall_1000|default_if_none:"Not established" }} · Growth reference target: {{ target }} (not an inventory ceiling)</p>
+<p>Partner API verified: {{ audit036.partner_verified }} · {% for provider,count in audit036.partner_inventory.items %}{{ provider }}: {{ count }} · {% endfor %}</p>
+<p>Legacy paid records not yet reverified: {{ audit036.legacy_paid_unverified_by_036 }}. Stored nonpublication records: {{ audit036.hold_breakdown.total_records }}.</p>
+<p>Current enabled source permission flags: {{ audit036.approved_sources }} · Recently operational: {{ audit036.operational_sources }} · Source failures: {{ audit036.source_failures }}</p>
+<h3>Nigeria eligibility</h3>
+{% for status,count in audit036.nigeria.items %}<p>{{ status }}: {{ count }}</p>{% empty %}<p>No verified Release 036 inventory yet.</p>{% endfor %}
+<h3>Category coverage</h3>
+<h3>Contributing adapter types (verified qualifying jobs)</h3>{% for adapter,n in audit036.contributing_adapter_types.items %}<p>{{ adapter }}: {{ n }}</p>{% empty %}<p>No verified contributing adapter types recorded.</p>{% endfor %}<h3>Job categories</h3>{% for row in audit036.category_counts %}<p>{{ row.categories__slug }}: {{ row.count }}</p>{% empty %}<p>No category coverage yet.</p>{% endfor %}
+<h3>Academic family coverage</h3>
+{% for family,count in audit036.department_family_coverage.items %}<p>{{ family }}: {{ count }}</p>{% endfor %}
+</section>
+<p>The remote catalogue count applies the current publication predicate, not a specific student’s institution or entitlement. Search links, held candidates and research leads are never counted as verified jobs.</p>
+{% for message in messages %}<section>{{ message }}</section>{% endfor %}
+<div class="grid">
+<section>Verified remote catalogue records<strong class="metric">{{ active }}</strong></section>
+<section>Remote records below target<strong class="metric">{{ shortfall }}</strong></section>
+<section>Currently visible remote records published today<strong class="metric">{{ new_today }}</strong></section>
+<section>Automatic public API approval flags<strong class="metric">{{ audit036.autonomy042.automatic_public_api_sources }}</strong></section>
+<section>Licensed feeds<strong class="metric">{{ audit036.autonomy042.licensed_sources }}</strong></section>
+<section>Discovery-only sources<strong class="metric">{{ audit036.autonomy042.discovery_only_sources }}</strong></section>
+<section>Evidence holds<strong class="metric">{{ audit036.hold_breakdown.evidence_hold }}</strong></section>
+<section>Research leads<strong class="metric">{{ lead_count }}</strong></section>
+</div>
+<section aria-label="Vacancy qualification breakdown">
+<h2>Inventory sanitation</h2>
+<p>Last sanitation pass: jobs deleted {{ audit036.sanitation045.jobs_deleted|default_if_none:"Not measured" }} · candidate records deleted {{ audit036.sanitation045.candidates_deleted|default_if_none:"Not measured" }} · compact rejection fingerprints {{ audit036.sanitation045.compact_fingerprints|default_if_none:"Not measured" }} · errors {{ audit036.sanitation045.errors|default_if_none:"Not measured" }}.</p>
+<p>Deletion requires a verified database backup; a missing response alone is not proof of closure.</p>
+<h2>Evidence and recovery intelligence — 055</h2>
+<p>Selected: {{ audit036.recovery_metrics055.selected|default_if_none:"Not measured" }} · Not assessed: {{ audit036.recovery_metrics055.unassessed|default_if_none:"Not measured" }}. These are candidate records, not distinct vacancies.</p>
+{% for reason,counts in audit036.recovery_metrics055.by_reason.items %}<p>{{ reason }}: {{ counts.assessed }} assessed / {{ counts.selected }} attempted selection</p>{% endfor %}
+{% if last_worker.details.partial_reasons055 %}<p>Partial-cycle reasons: {% for reason,count in last_worker.details.partial_reasons055.items %}{{ reason }}: {{ count }}; {% endfor %}</p>{% endif %}
+<p>Policy: {{ audit036.policy047|default:'Not yet run' }} · Last recovery pass actually assessed {{ audit036.recovery_assessed047|default_if_none:'Not measured' }} candidate records (not selected records).</p>
+<p>Suggested recovery actions from observed window: {% for action in audit036.adaptive_actions047 %}{{ action }}{% if not forloop.last %} · {% endif %}{% empty %}No bottleneck detected yet{% endfor %}.</p>
+<p>Illustrative allocation from this observed window (actual worker uses its full current records; public-feed/link requests, not paid API credits): first pass {{ audit036.cycle_plan047.pre_requests|default_if_none:"Not measured" }} · continuation {{ audit036.cycle_plan047.post_requests|default_if_none:"Not measured" }} · reassessment backlog {{ audit036.cycle_plan047.recovery_backlog|default_if_none:"Not measured" }}.</p>
+<details><summary>Evidence dimensions in bounded seven-day event window (events, not unique jobs)</summary>
+{% for key,count in audit036.assessment047.items %}<p>{{ key }}: {{ count }}</p>{% empty %}<p>No 047 assessment results yet.</p>{% endfor %}</details>
+<h2>Vacancy holds and exclusions</h2>
+<p>Last recovery snapshot: {{ audit036.backlog_recovery_r81_at|default:"Not measured" }}. Actionable selection pool {{ audit036.backlog_recovery_r81.eligible_backlog047|default_if_none:"Not measured" }} · Recently assessed {{ audit036.backlog_recovery_r81.recently_assessed_r81|default_if_none:"Not measured" }} · Repeated unchanged holds awaiting next retry {{ audit036.backlog_recovery_r81.unchanged_hold_cooldown_r81|default_if_none:"Not measured" }}. Cooldown does not mean resolution.</p>
+<p>Independent recovery (last completed pass): selected {{ audit036.recovery044.selected|default_if_none:"Not measured" }} · matched fresh source records {{ audit036.recovery044.recovery_matched|default_if_none:"Not measured" }} · publication operations {{ audit036.recovery044.published|default_if_none:"Not measured" }} · source errors {{ audit036.recovery044.source_errors|default_if_none:"Not measured" }}. Publication operations include updates, not necessarily new distinct jobs.</p>
+<div class="grid">
+<section>Evidence gaps<strong class="metric">{{ audit036.hold_breakdown.evidence_hold }}</strong></section>
+<section>Stored exclusions<strong class="metric">{{ audit036.hold_breakdown.excluded }}</strong></section>
+<section>Owner policy holds<strong class="metric">{{ audit036.hold_breakdown.policy_hold }}</strong></section>
+<section>Unclassified legacy records<strong class="metric">{{ audit036.hold_breakdown.unclassified }}</strong></section>
+</div>
+<p class="muted">Reason breakdown covers {{ audit036.hold_window.examined }} of {{ audit036.hold_window.total_records }} stored pending/auto-excluded candidate records{% if audit036.hold_window.truncated %} (bounded partial review){% endif %}, not necessarily unique vacancies across providers. Legacy reasons may be stale; they update when a source is reprocessed. Evidence gaps are rechecked automatically during normal ingestion and the independent recovery rotation for supported approved feeds. Exclusions are not published unless later evidence satisfies every gate. No manual bulk approval is needed.</p>
+<p>Seven-day event window ({{ audit036.history_window.examined }} source runs{% if audit036.history_window.truncated %}; capped, partial{% endif %}): detail evidence rechecks {{ audit036.seven_day_counters.detail_evidence_rechecks|default_if_none:"Not measured" }} · evidence holds resolved at screening {{ audit036.seven_day_counters.hold_evidence_recovered|default_if_none:"Not measured" }} (observations, not published jobs).</p>
+<div class="scroll"><table><thead><tr><th>Stored outcome</th><th>Reason</th><th>Records</th></tr></thead><tbody>
+{% for row in audit036.hold_breakdown.reasons %}<tr><td>{{ row.group }}</td><td>{{ row.reason }}</td><td>{{ row.count }}</td></tr>{% empty %}<tr><td colspan="3">No nonpublication records.</td></tr>{% endfor %}
+</tbody></table></div>
+</section>
+<section>
+<h2>Autonomous operating mode</h2>
+<p>Status: <span class="status">{% if state.paused %}PAUSED{% else %}ENABLED{% endif %}</span>.</p>
+{% if last_worker %}<p>Last worker attempt: {{ last_worker.started_at }} · {{ last_worker.status }} · stage: {{ last_worker.details.stage }}{% if last_worker.details.error %} · error: {{ last_worker.details.error }}{% endif %} · finished: {{ last_worker.finished_at|default:'Not finished' }}.</p>{% else %}<p>No worker attempt recorded in this database. Check Windows task status and local worker log.</p>{% endif %}
+<p>Configured local worker cadence is nominally every 15 minutes while this Windows computer is awake and connected; actual last and next scheduler triggers are shown by the existing Worker Control Centre when available. The worker runs source qualification, search discovery, vacancy verification and same-run publication. The computer must remain on for local scheduled runs; this is not a cloud-hosted worker.</p>
+<p>Source policy: {{ audit036.autonomy042.policy_version }}. Routine source approval queue: <strong>{{ audit036.autonomy042.manual_approval_required }}</strong>.</p>
+<div class="actions">
+{% if state.paused %}<form method="post">{% csrf_token %}<button name="action" value="resume">Resume automation</button></form>{% else %}<form method="post">{% csrf_token %}<button class="danger" name="action" value="pause">Pause automation</button></form>{% endif %}
+<form method="post">{% csrf_token %}<button name="action" value="refresh">Queue immediate refresh</button></form>
+<form method="post">{% csrf_token %}<button name="action" value="import_leads">Import known source leads</button></form>
+<a href="?export=csv">Export active inventory CSV (excludes Himalayas)</a>
+</div>
+<form method="post">{% csrf_token %}
+<label>Boards/run <input type="number" name="limit" min="1" max="100" value="{{ state.limit }}" required></label>
+<label>Source recheck hours <input type="number" name="interval" min="6" max="168" value="{{ state.interval_hours }}" required></label>
+<label>Inventory target <input type="number" name="target" min="1000" max="10000" value="{{ state.target }}" required></label>
+<label><input type="checkbox" name="allow_potential" value="yes" {% if state.allow_potential %}checked{% endif %}> Publish qualifying potential Nigeria eligibility</label>
+<button name="action" value="settings">Save settings</button>
+</form>
+<small>Provider quotas, bounded request budgets, duplicate checks, employer or attributed provider application links and failed-source backoff remain active. Unsupported sources are automatically excluded and replaced; they do not wait in an owner approval queue.</small>
+</section>
+<section>
+<h2>Autonomous recovery and source expansion</h2>
+<p>Target {{ audit036.recovery.target }} · Shortfall {{ audit036.recovery.gap }} · Batch {{ audit036.recovery.batch }} · Critical: {{ audit036.recovery.critical|yesno:"Yes,No" }}</p>
+<p>Last intelligence run: {{ audit036.last_intelligence_run|default:"Never" }} · Next due: {{ audit036.next_due|default:"Not scheduled" }}</p>
+<p>Source lifecycle: {{ audit036.source_lifecycle }}</p>
+<p>Seven-day processing counters (observations, not distinct jobs): {{ audit036.seven_day_counters }}</p>
+<p>Automated public API approvals: {{ audit036.autonomy042.automatic_public_api_sources }} · Licensed sources: {{ audit036.autonomy042.licensed_sources }} · Discovery-only: {{ audit036.autonomy042.discovery_only_sources }} · Degraded: {{ audit036.autonomy042.degraded_sources }} · Owner-disabled: {{ audit036.autonomy042.owner_disabled_sources }}.</p>
+<p class="muted">Greenhouse, Lever, Ashby, SmartRecruiters, Workable, Personio, Recruitee, Himalayas and Jobicy public listings, plus robots-allowed structured job pages, are automatically probed. YubHub feeds are separately approved only after their live redistribution notice is verified. Other source types remain discovery-only until a documented public access policy and compatible adapter exist.</p>
+<h3>Search provider health</h3>
+{% for provider,health in audit036.search_provider_health.items %}<p>{{ provider }}: {{ health.last_status|default:"No attempt" }} · 24h attempts {{ health.attempts_24h }} · failures {{ health.failed_24h }} · {{ health.last_error|default:"No reported error" }}</p>{% endfor %}
+</section>
+<section>
+<h2>Eligibility breakdown</h2>
+{% for row in statuses %}<p>{{ row.nigeria_eligibility_status }}: {{ row.count }}</p>{% empty %}<p>No active vacancies.</p>{% endfor %}
+</section>
+<section>
+<h2>Source registry</h2>
+<p>Registered sources are considered by existing workers according to permission and due status. Supported sources are activated after a live API probe; unsupported sources are placed in discovery-only mode. No routine manual source approval is required.</p>
+<p><a href="/admin/campus_gigs/jobsource/">Inspect source registry</a> · <a href="/admin/campus_gigs/jobcandidate/">Inspect automated holds</a> · <a href="/admin/campus_gigs/jobopportunity/">Manage published jobs</a></p>
+<form method="get"><input name="q" value="{{ q }}" placeholder="Filter employer or provider"><button>Search</button></form>
+<div class="scroll"><table>
+<tr><th>Source</th><th>Provider</th><th>Enabled</th><th>Automated lifecycle</th><th>Stored active job rows</th><th>Last success / error / retry</th><th>Control</th></tr>
+{% for s in page %}<tr>
+<td>{{ s.name }}</td><td>{{ s.access_method }}</td><td>{{ s.enabled|yesno:'Yes,No' }}</td>
+<td>{{ s.lifecycle.status|default:"Untracked" }}<br><small>{% firstof s.lifecycle.permission_note s.lifecycle.last_error "Awaiting automated classification" %}</small></td>
+<td>{{ s.active_count }}<br><small>Raw {{ s.lifecycle.raw_count|default_if_none:"Not measured" }} · Qualified {{ s.lifecycle.qualified_count|default_if_none:"Not measured" }}</small></td>
+<td>{{ s.last_success|default:'Never' }}<br>Retry: {{ s.retry_status }}{% if s.retry_at %} · backoff ends {{ s.retry_at }}{% endif %} (not a guaranteed run)<br>{{ s.last_error|default:'—' }}{% if s.last_attempt %}<small><br>Last attempt: {{ s.last_attempt.status }} · {{ s.last_attempt.finished_at }}<br>Seen {{ s.last_attempt.details.seen|default_if_none:"Unavailable" }} · published {{ s.last_attempt.details.published|default_if_none:"Unavailable" }} · held {{ s.last_attempt.details.held|default_if_none:"Unavailable" }} · rejected {{ s.last_attempt.details.rejected|default_if_none:"Unavailable" }}<br>Elapsed ms {{ s.last_attempt.details.elapsed_ms|default_if_none:"Not measured" }} · thread CPU ms {{ s.last_attempt.details.thread_cpu_ms|default_if_none:"Not measured" }} · new qualified {{ s.last_attempt.details.new_qualified|default_if_none:s.last_attempt.details.new_primary|default_if_none:"Not measured" }} · thread CPU ms per new qualified {{ s.last_attempt.details.cpu_ms_per_new_qualified|default_if_none:"Not measured" }} · monetary compute cost unmeasured</small>{% endif %}</td>
+<td>{% if s.enabled %}<form method="post">{% csrf_token %}<input type="hidden" name="source_id" value="{{ s.pk }}"><button name="action" value="disable_source" class="danger">Disable source</button></form>{% else %}<small>Automatic policy decides eligibility</small>{% endif %}</td>
+</tr>{% empty %}<tr><td colspan="7">No registered sources.</td></tr>{% endfor %}
+</table></div>
+<p>{% if page.has_previous %}<a href="?q={{ q|urlencode }}&page={{ page.previous_page_number }}">Previous</a> · {% endif %}Page {{ page.number }} of {{ page.paginator.num_pages }}{% if page.has_next %} · <a href="?q={{ q|urlencode }}&page={{ page.next_page_number }}">Next</a>{% endif %}</p>
+</section>
+<section>
+<h2>Research expansion pipeline</h2>
+<p>Research leads are not vacancies. Leads become student-visible only after permitted employer or attributed provider link, compensation classification (unpaid only if verified remote and Nigeria eligible), beginner suitability, Nigeria eligibility, freshness and duplicate checks pass.</p>
+<details><summary>View {{ lead_count }} source leads</summary><div class="scroll"><table><tr><th>Category</th><th>Source</th><th>Status</th></tr>{% for lead in leads %}<tr><td>{{ lead.category }}</td><td>{{ lead.name }}</td><td>{{ lead.status }}</td></tr>{% endfor %}</table></div></details>
+</section>
+<section><h2>Recent automation runs</h2>{% for run in runs %}<p>{{ run.started_at }} · {{ run.status }}</p><small>Task {{ run.task }} · stage {{ run.details.stage|default:"Not recorded" }} · finished {{ run.finished_at|default:"Not recorded" }} · recorded error code {{ run.details.error_code|default:"Not recorded" }}</small>{% empty %}<p>No runs recorded.</p>{% endfor %}</section>
+<section><h2>Recruitment conversion and recovery</h2>
+<p>Last recorded worker progress: {{ audit036.worker_progress055j.last_progress|default:"Not measured" }} · {{ audit036.worker_progress055j.state }}. Independent heartbeat: {{ audit036.heartbeat055k.state|default:"Not measured" }} ({{ audit036.heartbeat055k.age_seconds|default_if_none:"unknown" }} seconds). Heartbeat is a liveness signal, not a scheduler guarantee. A stale result is an investigation signal, not permission to start a duplicate worker.</p>
+<p>Last ingestion: source-cycle event counts, not globally distinct job identities. Blank values or “Not measured” indicate older unmeasured metrics. Zero means a recorded zero.</p>
+<table><thead><tr><th>Measure</th><th>Observed count</th></tr></thead><tbody>{% for label,value in audit036.funnel055j.items %}<tr><td>{{ label }}</td><td>{{ value|default_if_none:"Not measured" }}</td></tr>{% endfor %}</tbody></table>
+<p>Latest recovery pass: committed outcomes grouped by the reason before reassessment.</p>
+<table><thead><tr><th>Reason</th><th>Selected</th><th>Assessed</th><th>Published</th><th>Held</th><th>Excluded</th><th>Owner rejected</th><th>Unresolved</th></tr></thead><tbody>{% for reason,c in audit036.recovery_metrics055.outcomes.items %}<tr><td>{{ reason }}</td><td>{{ c.selected|default_if_none:"Not measured" }}</td><td>{{ c.assessed|default_if_none:"Not measured" }}</td><td>{{ c.published|default_if_none:"Not measured" }}</td><td>{{ c.held|default_if_none:"Not measured" }}</td><td>{{ c.excluded|default_if_none:"Not measured" }}</td><td>{{ c.owner_rejected|default_if_none:"Not measured" }}</td><td>{{ c.unresolved|default_if_none:"Not measured" }}</td></tr>{% empty %}<tr><td colspan="8">No measured committed recovery outcomes yet.</td></tr>{% endfor %}</tbody></table>
+</section>
+<section><h2>Stored processing outcomes and backlog</h2>
+<p>Current candidate records by state (includes search leads and historical review; not distinct vacancies):</p>
+<table><thead><tr><th>Candidate state</th><th>Stored records</th></tr></thead><tbody>{% for label,value in audit036.candidate_states.items %}<tr><td>{{ label }}</td><td>{{ value }}</td></tr>{% empty %}<tr><td colspan="2">No stored candidate records.</td></tr>{% endfor %}</tbody></table>
+<p>Stored job rows (overlapping measures, not current verified inventory):</p>
+<table><tbody>{% for label,value in audit036.stored_job_states.items %}<tr><th scope="row">{{ label }}</th><td>{{ value }}</td></tr>{% endfor %}</tbody></table>
+<p>Last finished recovery pass: {{ audit036.backlog_visibility_at|default:"Not recorded" }} · {{ audit036.backlog_visibility_status }}. Counts describe recorded scan, selection, assessment and publication operations, not distinct vacancies. Cursor is a continuation position, not a percentage or proof of assessment. Reattempted means another recorded candidate attempt within 24 hours; it does not prove a network request or assessment.</p>
+<table><tbody>{% for label,value in audit036.backlog_visibility.items %}<tr><th scope="row">{{ label }}</th><td>{{ value|default_if_none:"Not measured" }}</td></tr>{% endfor %}</tbody></table>
+<p>Last committed legacy scan: {{ audit036.legacy_scan_at|default:"Not recorded" }}</p><table><tbody>{% for label,value in audit036.legacy_scan.items %}<tr><th scope="row">{{ label }}</th><td>{{ value|default_if_none:"Not measured" }}</td></tr>{% endfor %}</tbody></table>
+</section><section><h2>Deterministic and optional inference telemetry</h2>
+<p>Ordinary discovery, verification and qualification use existing deterministic rules. The ingestion funnel above (last completed ingestion {{ audit036.ingestion_at|default:"Not recorded" }}) contains decision events, including any independently validated optional evidence recovery. It is not an exclusive deterministic-versus-model split. Recorded optional evidence-recovery events in last ingestion: {{ audit036.optional_evidence_recovery_events|default_if_none:"Not measured" }}. Stored optional citation markers in the primary review window: {{ audit036.dashboard_window.evidence.stored_optional_citation }}; these are not model invocations. </p>
+<p>Existing UTC-day reservation meters (as of {{ audit036.as_of }}); an enabled configuration does not imply admission. Reservations are conservative allocation, not actual inference duration, calls or monetary cost.</p>
+<table><thead><tr><th>Lane</th><th>Configuration</th><th>Reserved seconds</th><th>Reservations</th><th>Actual attempts</th><th>Actual seconds</th></tr></thead><tbody>{% for lane,m in audit036.optional_processing.items %}<tr><td>{{ lane }}</td><td>{{ m.configuration }}</td><td>{{ m.reserved_seconds|default_if_none:"Not measured" }}</td><td>{{ m.reservation_count|default_if_none:"Not measured" }}</td><td>{{ m.actual_attempts|default_if_none:"Not measured" }}</td><td>{{ m.actual_elapsed_seconds|default_if_none:"Not measured" }}</td></tr>{% endfor %}</tbody></table>
+<p>Infrastructure expenditure is not inferred from worker time or reserved capacity. Existing cost controls remain authoritative.</p></section>
+<section><h2>Observed primary inventory trends</h2><p>Measured from completed worker snapshots after this upgrade. Net change includes all additions and removals; it is not a new-publication count.</p>{% for days,trend in trends055c.items %}<p>{{ days }} days: {{ trend.samples }} measured snapshots. {% if trend.change is not None %}First {{ trend.first }} ({{ trend.first_at }}) · latest {{ trend.last }} ({{ trend.last_at }}) · net change {{ trend.change }}{% else %}Insufficient observations{% endif %}</p>{% endfor %}</section></main><script>
+(function(){
+  var s=document.getElementById('cw-start'), next=JSON.parse(document.getElementById('cw-next-data').textContent), paused=false, editing=false;
+  function duration(ms){if(!Number.isFinite(ms))return 'Not recorded';var sec=Math.max(0,Math.floor(ms/1000));return Math.floor(sec/60)+'m '+(sec%60)+'s';}
+  function update(){var start=Date.parse(s.dataset.time), end=Date.parse(s.dataset.end), due=Date.parse(next||'');document.getElementById('cw-elapsed').textContent=duration((Number.isFinite(end)?end:Date.now())-start);document.getElementById('cw-next').textContent=Number.isFinite(due)?(due<=Date.now()?'Due / waiting for worker':duration(due-Date.now())+' · '+new Date(due).toLocaleTimeString()):'Not recorded';}
+  update();setInterval(update,1000);var toggle=document.getElementById('cw-auto-toggle');toggle.onclick=function(){paused=!paused;toggle.textContent=paused?'Resume page auto-refresh':'Pause page auto-refresh';};
+  document.addEventListener('input',function(){editing=true;});var baselineRun='{{ last_worker.pk|default_if_none:"" }}', baselineStatus='{{ last_worker.status|default:"not_recorded"|escapejs }}', baselineStage='{{ last_worker.details.stage|escapejs }}';
+  var snapshotAt=Date.now();var polling=false;setInterval(async function(){if(polling||paused||editing||document.hidden||document.activeElement.matches('input,select,textarea,button'))return;polling=true;try{var u=new URL(location.href);u.searchParams.set('live','1');var r=await fetch(u,{cache:'no-store',credentials:'same-origin',redirect:'error'});if(!r.ok)return;var d=await r.json();if(Date.now()-snapshotAt>=300000||String(d.id||'')!==baselineRun||d.status!==baselineStatus||String(d.stage||'')!==baselineStage)location.reload();}catch(e){/* keep last snapshot available */}finally{polling=false;}},20000);
+})();</script></body></html>

@@ -1,0 +1,89 @@
+{
+  "sources": [
+    {
+      "name": "SEND",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/trysend"
+    },
+    {
+      "name": "Welo Global",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/weloglobal"
+    },
+    {
+      "name": "RWS TrainAI",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/rws"
+    },
+    {
+      "name": "Openprovider",
+      "provider": "personio",
+      "base_url": "https://openprovider.jobs.personio.com"
+    },
+    {
+      "name": "Meshcapade",
+      "provider": "personio",
+      "base_url": "https://meshcapade.jobs.personio.com"
+    },
+    {
+      "name": "Lightbox Animation",
+      "provider": "personio",
+      "base_url": "https://lightbox-animation-studios.jobs.personio.com"
+    },
+    {
+      "name": "Talk360",
+      "provider": "recruitee",
+      "base_url": "https://talk360.recruitee.com"
+    },
+    {
+      "name": "Tether",
+      "provider": "recruitee",
+      "base_url": "https://tether.recruitee.com"
+    },
+    {
+      "name": "RESILIV",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/resiliv"
+    },
+    {
+      "name": "Pivotage Consulting",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/PivotageConsulting"
+    },
+    {
+      "name": "Procept Associates",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/proceptassociatesprofessionalserviceslimited"
+    },
+    {
+      "name": "Renmoney",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/renmoney"
+    },
+    {
+      "name": "Fosad Consulting",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/FosadConsulting"
+    },
+    {
+      "name": "Photizzo Technologies",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/PhotizzoTechnologiesLimited"
+    },
+    {
+      "name": "Catilas Resources",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/catilas-resources-limited"
+    },
+    {
+      "name": "IITA",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/iita"
+    },
+    {
+      "name": "Yassir",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/Yassir"
+    }
+  ]
+}

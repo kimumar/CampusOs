@@ -1,0 +1,13 @@
+/* Browser appearance controls; native-resolved gradient is deliberately absent until exported
+   using test/m44b_theme_export_test.dart.
+   Surface/text colors match the existing native CampusTheme constants. */
+:root{color-scheme:light;--bg:#fbf7ed;--panel:#fffcf7;--text:#251044;--muted:#666477;--line:#b9aac9;--gold:#673ab7;--focus:#673ab7}
+:root[data-theme=dark]{color-scheme:dark;--bg:#20152e;--panel:#30223f;--text:#f7f4ff;--muted:#bbb5d0;--line:#685777;--gold:#f5df9a;--focus:#f5df9a}
+:root[data-theme=night]{color-scheme:dark;--bg:#251d2d;--panel:#362a3a;--text:#f0e8e2;--muted:#d1c6cf;--line:#756277;--gold:#e2c68b;--focus:#e2c68b}
+@media(prefers-color-scheme:dark){:root:not([data-theme]),:root[data-theme=system]{color-scheme:dark;--bg:#20152e;--panel:#30223f;--text:#f7f4ff;--muted:#bbb5d0;--line:#685777;--gold:#f5df9a;--focus:#f5df9a}}
+:root[data-accent=white]{--gold:var(--text);--focus:var(--text)}
+body{min-height:100vh;background:var(--bg)}
+header,.hero,input,select,button,#cw-material textarea,#cw-revision textarea{background:var(--panel)}.primary{background:var(--gold);color:var(--panel)}
+
+/* Public auth and signed-in workspace consume the same native export. */
+body.cw-public-auth{color:var(--text)}.cw-public-auth .card,.cw-public-auth .tag{background:var(--panel);border-color:var(--line)}.cw-public-auth .brand,.cw-public-auth a,.cw-public-auth summary{color:var(--gold)}.cw-public-auth p{color:var(--muted)}.cw-public-auth input{background:var(--panel);color:var(--text);border-color:var(--line)}.cw-public-auth button{background:var(--gold);color:var(--panel)}.cw-public-auth .error{color:#fff}.cw-public-auth :focus-visible{outline-color:var(--focus)}

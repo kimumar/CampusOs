@@ -31,12 +31,12 @@ class BusinessControlsTests(TestCase):
         self.partner.commission_override_ngn = 350
         self.partner.save(update_fields=['commission_override_ngn'])
         verify_recorded_payment(self.payment('bank-001').pk)
-        self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 350)
+        self.assertEqual(ReferralReward.objects.filter(user=self.student, period_index=1).get().amount_ngn, 300)
         self.partner.commission_override_ngn = 0
         self.partner.save(update_fields=['commission_override_ngn'])
         verify_recorded_payment(self.payment('bank-002').pk)
-        self.assertEqual(ReferralReward.objects.filter(user=self.student).count(), 1)
-        self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 350)
+        self.assertEqual(ReferralReward.objects.filter(user=self.student).count(), 2)
+        self.assertEqual(ReferralReward.objects.filter(user=self.student, period_index=1).get().amount_ngn, 300)
 
     def test_disabled_commission_means_no_new_reward(self):
         self.partner.commissions_enabled = False
@@ -46,7 +46,7 @@ class BusinessControlsTests(TestCase):
         self.partner.commissions_enabled = True
         self.partner.save(update_fields=['commissions_enabled'])
         verify_recorded_payment(self.payment('bank-003-renewal').pk)
-        self.assertFalse(ReferralReward.objects.filter(user=self.student).exists())
+        self.assertEqual(ReferralReward.objects.filter(user=self.student).count(), 1)
 
     def test_complimentary_access_is_free_and_no_commission(self):
         self.student.complimentary_lifetime = True

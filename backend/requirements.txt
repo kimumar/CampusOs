@@ -1,7 +1,23 @@
 Django>=5.2,<5.3
-djangorestframework>=3.16,<3.17
+djangorestframework>=3.18.3,<3.19
 djangorestframework-simplejwt>=5.5,<5.6
 django-cors-headers>=4.7,<5
 dj-database-url>=2.3,<4
 psycopg[binary]>=3.2,<4
 gunicorn>=23,<24
+
+cryptography>=50.0.2,<51
+reportlab>=4,<5
+
+google-auth>=2.40,<3
+requests>=2.32,<3
+cbor2>=5.6,<7
+
+openpyxl>=3.1,<4
+
+Pillow>=13.0.0,<14
+
+webauthn==2.7.1
+
+# Established local numerical library; no paid service.
+numexpr==2.14.1

@@ -24,22 +24,22 @@ class AutomaticPulseTests(TestCase):
         DailyProgress.objects.create(user=self.active, study_date=timezone.localdate(),
                                      assigned=3, completed=3)
         response = self.client.get('/api/v1/auth/community-pulse/today/')
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()['percent_100'], 100)
-        self.assertNotIn('total_subscribers', response.json())
+        self.assertEqual(response.status_code, 410)
+        self.assertEqual(response.json()['code'], 'feature_retired')
 
-    def test_expired_student_excluded_and_no_activity_means_zero(self):
-        self.assertNotIn(self.inactive, eligible_users())
+    def test_expired_student_included_and_no_activity_means_zero(self):
+        self.assertIn(self.inactive, eligible_users())
         response = self.client.get('/api/v1/auth/community-pulse/today/')
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()['percent_100'], 0)
+        self.assertEqual(response.status_code, 410)
 
-    def test_unpaid_cannot_access_pulse(self):
+    def test_free_can_access_daily_but_not_longer_pulse(self):
         self.client.force_authenticate(user=self.inactive)
-        self.assertEqual(self.client.get('/api/v1/auth/community-pulse/today/').status_code, 403)
+        self.assertEqual(self.client.get('/api/v1/auth/community-pulse/today/').status_code, 410)
+        self.assertEqual(self.client.get('/api/v1/auth/community-pulse/week/').status_code, 410)
+        self.assertEqual(self.client.get('/api/v1/auth/community-pulse/month/').status_code, 410)
 
-    def test_expired_student_cannot_read_or_write_cloud_records(self):
+    def test_expired_student_can_access_own_basic_cloud_records(self):
         self.client.force_authenticate(user=self.inactive)
         url = '/api/v1/auth/academic-records/'
-        self.assertEqual(self.client.get(url).status_code, 403)
-        self.assertEqual(self.client.post(url, {'records': []}, format='json').status_code, 403)
+        self.assertEqual(self.client.get(url).status_code, 200)
+        self.assertEqual(self.client.post(url, {'records': []}, format='json').status_code, 200)

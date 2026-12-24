@@ -1,0 +1,76 @@
+{% load owner056 %}<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Walk Financial Intelligence</title>{% include "accounts/premium_workspace_r62.css.html" %}</head><body class="cw56-page">{% owner_shell056 %}
+<main><section class="cw56-card" data-dashboard-url="{% url 'cw_owner_dashboard_api_m16' %}">
+  <header class="cw-panel__header">
+    <div><h1>Campus Walk Business Intelligence</h1><p>Authoritative, read-only snapshot · NGN amounts stored in kobo</p></div>
+    <button type="button" id="cw-m16-refresh">Refresh now</button>
+  </header>
+  <p id="cw-m16-status" role="status">Snapshot generated {{ snapshot.generated_at }} · Policy version {{ snapshot.policy.id|default:'None' }}</p>
+  <div class="cw56-metrics">
+    <article class="cw56-card"><h2>Student accounts</h2><strong id="cw-m16-students">{{ snapshot.subscriptions.student_accounts }}</strong></article>
+    <article class="cw56-card"><h2>Verified payment records</h2><strong id="cw-m16-payments">{{ snapshot.subscriptions.verified_payment_records }}</strong><small>Recorded gross: <span id="cw-m16-gross">{{ snapshot.subscriptions.verified_recorded_gross_kobo }}</span> kobo</small></article>
+    <article class="cw56-card"><h2>Active ambassador services</h2><strong id="cw-m16-ambassadors">{{ snapshot.ambassadors.active_service_now }}</strong><small id="cw-m16-appointments">{{ snapshot.ambassadors.appointments_total }} appointments</small></article>
+    <article class="cw56-card"><h2>Net recorded rewards before payout allocation</h2><strong id="cw-m16-liability">{{ snapshot.rewards.total_net_recorded_before_payout_allocation_kobo }}</strong><small>kobo · not necessarily cash available</small></article>
+    <article class="cw56-card"><h2>Open reward reviews</h2><strong id="cw-m16-reviews">{{ snapshot.rewards.open_review_cases }}</strong></article>
+    <article class="cw56-card"><h2>Pending/approved withdrawals</h2><strong id="cw-m16-withdrawals">{{ snapshot.withdrawals.requested_or_approved_kobo }}</strong><small>kobo · owner review required</small></article>
+    <article class="cw56-card"><h2>Student referral attributions</h2><strong id="cw-m16-referrals">{{ snapshot.referrals.student_attributions }}</strong><small>codes: <span id="cw-m16-referral-codes">{{ snapshot.referrals.student_invitation_codes }}</span></small></article>
+    <article class="cw56-card"><h2>Active subscription entitlements</h2><strong id="cw-m16-paid-entitlements">{{ snapshot.entitlements.active_paid_until_accounts }}</strong><small>Google: <span id="cw-m16-google-entitlements">{{ snapshot.entitlements.active_google_paid_accounts }}</span> · sponsored: <span id="cw-m16-sponsored-entitlements">{{ snapshot.entitlements.active_sponsored_accounts }}</span></small></article>
+    <article class="cw56-card"><h2>Current monthly price</h2><strong id="cw-m16-monthly-price">₦{{ snapshot.subscriptions.current_monthly_price_ngn }}</strong><small>intro: ₦<span id="cw-m16-intro-price">{{ snapshot.subscriptions.current_intro_price_ngn }}</span> · new sales: <span id="cw-m16-sales-enabled">{{ snapshot.subscriptions.monthly_sales_enabled }}</span></small></article>
+  </div>
+  <h2>Reward programme ledger</h2>
+  <div class="cw56-table"><table><thead><tr><th>Programme</th><th>Entries</th><th>Accrued (kobo)</th><th>Reversed (kobo)</th><th>Net (kobo)</th><th>Receivable outstanding (kobo)</th><th>Activation</th></tr></thead><tbody id="cw-m16-reward-rows">
+    {% for key, row in snapshot.rewards.categories.items %}<tr><td>{{ key }}</td><td>{{ row.entries }}</td><td>{{ row.accrued_kobo }}</td><td>{{ row.reversed_kobo }}</td><td>{{ row.net_kobo }}</td><td>{{ row.receivable_outstanding_kobo }}</td><td>See programme controls</td></tr>{% endfor %}
+  </tbody></table></div>
+  <h2>Commercial and campus reconciliation</h2>
+  <div class="cw56-metrics">
+    <article class="cw56-card"><h3>Commercial settlements</h3><strong id="cw-m16-commercial-settlements">{{ snapshot.commercial.settlements }}</strong><small>Booked commission: <span id="cw-m16-commercial-commission">{{ snapshot.commercial.commission_booked_kobo }}</span> kobo</small></article>
+    <article class="cw56-card"><h3>Campus reward pool</h3><strong id="cw-m16-campus-pool">{{ snapshot.rewards.campus_pool_kobo }}</strong><small>kobo · unallocated: <span id="cw-m16-campus-unallocated">{{ snapshot.rewards.campus_unallocated_kobo }}</span></small></article>
+    <article class="cw56-card"><h3>Annual profit pools</h3><strong id="cw-m16-profit-pool">{{ snapshot.rewards.profit_pool_kobo }}</strong><small>kobo · subject to approved close and allocation</small></article>
+  </div>
+  <h2>Independent host supervisors</h2><p id="cw-m16-host-schema">{% if snapshot.operations.host_supervision_schema_available %}Host supervisor schema available{% else %}Database migration 0046 required before host-agent status is available{% endif %}</p>
+  <div class="cw56-metrics">
+    <article class="cw56-card"><h3>Fresh host agents</h3><strong id="cw-m16-host-fresh">{{ snapshot.operations.host_supervisors_fresh }}</strong></article>
+    <article class="cw56-card"><h3>Stale/expired host agents</h3><strong id="cw-m16-host-stale">{{ snapshot.operations.host_supervisors_stale }}</strong></article>
+  </div>
+  <div class="cw56-table"><table><thead><tr><th>Host digest</th><th>PID</th><th>Fence token</th><th>Heartbeat</th><th>Lease until</th><th>Status</th></tr></thead><tbody id="cw-m16-host-rows">
+    {% for row in snapshot.operations.host_supervisors %}<tr><td>{{ row.host_id }}</td><td>{{ row.process_id }}</td><td>{{ row.fencing_token }}</td><td>{{ row.heartbeat_at }}</td><td>{{ row.lease_until }}</td><td>{{ row.fresh|yesno:'Fresh,Stale' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <h2>Autonomous worker status</h2>
+  <div class="cw56-table"><table><thead><tr><th>Worker</th><th>Last success</th><th>Next due</th><th>Lease until</th><th>Failures</th><th>Error class</th></tr></thead><tbody id="cw-m16-worker-rows">
+    {% for row in snapshot.operations.workers %}<tr><td>{{ row.task }}</td><td>{{ row.last_success|default:'—' }}</td><td>{{ row.next_due|default:'—' }}</td><td>{{ row.lease_until|default:'—' }}</td><td>{{ row.failures }}</td><td>{{ row.error_class|default:'—' }}</td></tr>{% endfor %}
+  </tbody></table></div>
+  <p class="cw-muted">This dashboard reports recorded database state. It does not prove bank cash, provider settlement completeness, worker process liveness or payout authorization. Figures refresh from the server every 60 seconds while this page is open.</p>
+</section>
+<script>
+(function(){
+  const panel=document.querySelector('[data-dashboard-url]'); if(!panel)return;
+  const status=document.getElementById('cw-m16-status');
+  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value==null?'—':String(value);};
+  const money=value=>{try{return BigInt(String(value)).toLocaleString('en-NG');}catch(_){return '—';}};
+  const table=(id,rows,columns)=>{const body=document.getElementById(id);if(!body)return;body.replaceChildren();for(const row of rows||[]){const tr=document.createElement('tr');for(const key of columns){const td=document.createElement('td');td.textContent=row[key]==null?'—':String(row[key]);tr.appendChild(td);}body.appendChild(tr);}};
+  async function refresh(){
+    try{
+      const response=await fetch(panel.dataset.dashboardUrl,{method:'GET',credentials:'same-origin',cache:'no-store',headers:{'Accept':'application/json'}});
+      if(!response.ok)throw new Error(response.status===403?'Owner session/MFA expired. Re-authenticate.':'Dashboard refresh failed.');
+      const d=await response.json();
+      set('cw-m16-students',d.subscriptions.student_accounts);set('cw-m16-payments',d.subscriptions.verified_payment_records);set('cw-m16-gross',money(d.subscriptions.verified_recorded_gross_kobo));
+      set('cw-m16-ambassadors',d.ambassadors.active_service_now);set('cw-m16-appointments',`${d.ambassadors.appointments_total} appointments`);
+      set('cw-m16-referrals',d.referrals.student_attributions);set('cw-m16-referral-codes',d.referrals.student_invitation_codes);
+      set('cw-m16-paid-entitlements',d.entitlements.active_paid_until_accounts);set('cw-m16-google-entitlements',d.entitlements.active_google_paid_accounts);set('cw-m16-sponsored-entitlements',d.entitlements.active_sponsored_accounts);
+      set('cw-m16-monthly-price',`₦${d.subscriptions.current_monthly_price_ngn}`);set('cw-m16-intro-price',d.subscriptions.current_intro_price_ngn);set('cw-m16-sales-enabled',d.subscriptions.monthly_sales_enabled?'Enabled':'Paused');
+      set('cw-m16-liability',money(d.rewards.total_net_recorded_before_payout_allocation_kobo));set('cw-m16-reviews',d.rewards.open_review_cases);set('cw-m16-withdrawals',money(d.withdrawals.requested_or_approved_kobo));
+      set('cw-m16-commercial-settlements',d.commercial.settlements);set('cw-m16-commercial-commission',money(d.commercial.commission_booked_kobo));
+      set('cw-m16-campus-pool',money(d.rewards.campus_pool_kobo));set('cw-m16-campus-unallocated',money(d.rewards.campus_unallocated_kobo));set('cw-m16-profit-pool',money(d.rewards.profit_pool_kobo));
+      const activationMap={personal_commission:'personal_ledger',achievement_bonus:'achievement',campus_revenue:'campus',commercial_commission:'commercial',annual_profit_share:'profit'};
+      table('cw-m16-reward-rows',Object.entries(d.rewards.categories||{}).map(([name,r])=>({name,entries:r.entries,accrued:r.accrued_kobo,reversed:r.reversed_kobo,net:r.net_kobo,receivable:r.receivable_outstanding_kobo,activation:name==='commercial_commission'?(d.commercial.posting_enabled?'Enabled':'Not enabled'):((d.rewards.activation[activationMap[name]]||{}).enabled?'Enabled':'Not enabled')})),['name','entries','accrued','reversed','net','receivable','activation']);
+      set('cw-m16-host-fresh',d.operations.host_supervisors_fresh);set('cw-m16-host-stale',d.operations.host_supervisors_stale);set('cw-m16-host-schema',d.operations.host_supervision_schema_available?'Host supervisor schema available':'Database migration 0046 required');
+      table('cw-m16-host-rows',(d.operations.host_supervisors||[]).map(r=>({host_id:r.host_id,process_id:r.process_id,fencing_token:r.fencing_token,heartbeat_at:r.heartbeat_at,lease_until:r.lease_until,status:r.fresh?'Fresh':'Stale'})),['host_id','process_id','fencing_token','heartbeat_at','lease_until','status']);
+      table('cw-m16-worker-rows',(d.operations.workers||[]).map(r=>({task:r.task,last_success:r.last_success,next_due:r.next_due,lease_until:r.lease_until,failures:r.failures,error_class:r.error_class})),['task','last_success','next_due','lease_until','failures','error_class']);
+      status.textContent=`Synchronized ${d.generated_at} · Policy version ${d.policy.id??'None'} · Snapshot ${d.snapshot_sha256.slice(0,12)}`;
+    }catch(e){status.textContent=e.message||'Dashboard is stale. Refresh after reconnecting.';}
+  }
+  document.getElementById('cw-m16-refresh')?.addEventListener('click',refresh);
+  window.setInterval(refresh,60000);
+})();
+</script>
+</main>{% include "accounts/policy_refresh_m09_r33.html" %}
+</body></html>

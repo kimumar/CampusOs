@@ -1,0 +1,84 @@
+{
+  "sources": [
+    {
+      "name": "Anyone AI",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/anyone-ai"
+    },
+    {
+      "name": "Clipboard",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/clipboard"
+    },
+    {
+      "name": "Hire Hangar",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/hirehangar"
+    },
+    {
+      "name": "Maple",
+      "provider": "ashby",
+      "base_url": "https://jobs.ashbyhq.com/maple"
+    },
+    {
+      "name": "Imagine Worldwide",
+      "provider": "greenhouse",
+      "base_url": "https://job-boards.greenhouse.io/imagineworldwide"
+    },
+    {
+      "name": "SOUM",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/soum"
+    },
+    {
+      "name": "International Institute of Tropical Agriculture",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/iita"
+    },
+    {
+      "name": "Sand Tech Holdings Limited",
+      "provider": "greenhouse",
+      "base_url": "https://job-boards.greenhouse.io/sandtechholdingslimited"
+    },
+    {
+      "name": "Alaro City",
+      "provider": "workable",
+      "base_url": "https://apply.workable.com/alaro-city"
+    },
+    {
+      "name": "FxPro",
+      "provider": "greenhouse",
+      "base_url": "https://job-boards.greenhouse.io/fxpro"
+    },
+    {
+      "name": "Jumia",
+      "provider": "greenhouse",
+      "base_url": "https://job-boards.greenhouse.io/jumia"
+    },
+    {
+      "name": "Food Concepts PLC",
+      "provider": "smartrecruiters",
+      "base_url": "https://jobs.smartrecruiters.com/FOODCONCEPTSPLC2"
+    },
+    {
+      "name": "Welo Data",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/weloglobal"
+    },
+    {
+      "name": "RWS TrainAI",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/rws"
+    },
+    {
+      "name": "CrowdGen by Appen",
+      "provider": "lever",
+      "base_url": "https://jobs.lever.co/appen"
+    },
+    {
+      "name": "OneForma",
+      "provider": "structured",
+      "base_url": "https://www.oneforma.com/projects/"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{% if request.m09_render_revision %}
+<div id="cw-policy-refresh-m09" data-revision="{{ request.m09_render_revision }}" data-post-response="{% if request.method == 'POST' %}yes{% else %}no{% endif %}" data-url="{% url 'cw_browser_policy_revision_m09' %}" role="status" hidden style="position:sticky;bottom:0;padding:12px;background:#352451;color:white;z-index:10">
+  <span>Financial configuration changed or could not be verified. Refresh before confirming any operation. Unsaved entries have not been submitted.</span>
+  <button type="button">Refresh current information</button>
+</div>
+<script>
+(()=>{
+  const panel=document.getElementById('cw-policy-refresh-m09');
+  if(!panel)return;
+  let dirty=panel.dataset.postResponse==='yes',stale=true,running=null,submitting=false,checkingSubmit=false,allowForm=null;
+  const revision=panel.dataset.revision;
+  const refresh=()=>{location.replace(location.href);}; // GET navigation, never replay POST
+  const mark=()=>{stale=true;panel.hidden=false;};
+  panel.querySelector('button').addEventListener('click',refresh);
+  document.addEventListener('input',e=>{if(e.target.closest('form'))dirty=true;});
+  document.addEventListener('change',e=>{if(e.target.closest('form'))dirty=true;});
+  document.addEventListener('submit',e=>{
+    if(e.defaultPrevented)return;
+    if(allowForm===e.target){allowForm=null;submitting=true;return;}
+    // Confirm the revision again on the user's submission, not only at the poll.
+    // Keep the native submitter (name/value and form action); never call form.submit().
+    e.preventDefault();e.stopImmediatePropagation();
+    if(checkingSubmit||submitting||document.hidden)return;
+    const form=e.target,button=e.submitter;checkingSubmit=true;dirty=true;
+    check().then(ok=>{
+      if(!ok||stale||document.hidden||!form.isConnected||typeof form.requestSubmit!=='function'){mark();return;}
+      allowForm=form;
+      try{if(button){if(!button.isConnected||button.disabled||button.form!==form){mark();return;}form.requestSubmit(button);}else{form.requestSubmit();}}
+      finally{allowForm=null;}
+    }).catch(mark).finally(()=>{checkingSubmit=false;});
+  },true);
+  function check(){
+    if(submitting||document.hidden)return Promise.resolve(false);
+    if(running)return running;
+    running=probe().finally(()=>{running=null;});return running;
+  }
+  async function probe(){
+    const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),8000);
+    try{
+      const response=await fetch(panel.dataset.url,{cache:'no-store',credentials:'same-origin',redirect:'error',signal:controller.signal});
+      if(!response.ok)throw Error('unavailable');
+      const result=await response.json();
+      if(typeof result.revision!=='string'||!/^[0-9a-f]{64}$/.test(result.revision))throw Error('invalid');
+      if(result.revision!==revision){mark();if(!dirty&&!submitting&&!checkingSubmit)refresh();return false;}
+      stale=false;panel.hidden=true;return true;
+    }catch(_){mark();return false;}finally{clearTimeout(timeout);}
+  }
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+  window.addEventListener('pageshow',()=>{submitting=false;check();});
+  setInterval(check,15000);check();
+})();
+</script>
+{% endif %}

@@ -15,16 +15,16 @@ class PlanRewards015Tests(TestCase):
         ReferralAttribution.objects.create(user=self.student, partner=self.partner)
 
     def payment(self, plan, reference):
-        amount = 700 if plan == 'monthly' else 2000
+        amount = 700 if plan == 'monthly' else 2700
         return SubscriptionPayment.objects.create(user=self.student, plan=plan, amount_ngn=amount, external_reference=reference)
 
-    def test_default_monthly_reward_200(self):
+    def test_default_monthly_reward_300(self):
         verify_recorded_payment(self.payment('monthly','015m').pk)
-        self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 200)
+        self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 300)
 
-    def test_default_quarterly_reward_450(self):
+    def test_default_quarterly_reward_600(self):
         verify_recorded_payment(self.payment('quarterly','015q').pk)
-        self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 450)
+        self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 600)
 
     def test_individual_rates_and_no_reward_at_zero(self):
         self.partner.monthly_commission_override_ngn = 0
@@ -41,10 +41,10 @@ class PlanRewards015Tests(TestCase):
         self.partner.save()
         self.assertEqual(ReferralReward.objects.get(user=self.student).amount_ngn, 650)
 
-    def test_no_reward_on_renewal(self):
+    def test_renewals_reward_first_three_periods(self):
         verify_recorded_payment(self.payment('monthly','015first').pk)
         verify_recorded_payment(self.payment('quarterly','015renew').pk)
-        self.assertEqual(ReferralReward.objects.filter(user=self.student).count(),1)
+        self.assertEqual(list(ReferralReward.objects.filter(user=self.student).order_by("period_index").values_list("amount_ngn", flat=True)), [300, 600])
 
     def test_owner_dashboard_requires_superuser(self):
         self.owner.is_staff = True

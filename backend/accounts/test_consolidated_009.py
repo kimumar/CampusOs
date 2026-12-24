@@ -29,16 +29,12 @@ class ConsolidatedTests(TestCase):
         today = timezone.localdate()
         DailyProgress.objects.create(user=self.user, study_date=today, assigned=3, completed=3)
         response = self.client.get("/api/v1/auth/community-pulse/today/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["percent_100"], 100)
-        self.assertEqual(response.json()["percent_90"], 100)
-        self.assertEqual(response.json()["percent_50"], 100)
-        self.assertNotIn("total_subscribers", response.json())
+        self.assertEqual(response.status_code, 410)
+        self.assertEqual(response.json()["code"], "feature_retired")
 
     def test_one_user_no_activity_is_zero_not_full_completion(self):
         response = self.client.get("/api/v1/auth/community-pulse/today/")
-        self.assertEqual(response.status_code, 200)
-        self.assertEqual(response.json()["percent_100"], 0)
+        self.assertEqual(response.status_code, 410)
 
     def test_note_and_recall_account_isolation(self):
         url = "/api/v1/auth/academic-records/"
@@ -54,8 +50,8 @@ class ConsolidatedTests(TestCase):
         self.assertEqual(AcademicRecord.objects.filter(user=self.user).count(), 2)
         self.client.force_authenticate(user=self.other)
         blocked = self.client.get(url)
-        self.assertEqual(blocked.status_code, 403)
-        self.assertNotIn("records", blocked.data)
+        self.assertEqual(blocked.status_code, 200)
+        self.assertEqual(blocked.data["records"], [])
 
     def test_support_submission(self):
         response = self.client.post("/api/v1/auth/support-tickets/", {

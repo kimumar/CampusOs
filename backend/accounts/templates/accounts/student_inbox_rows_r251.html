@@ -1,0 +1,1 @@
+{% for row in inbox_items %}<article class="job"><h3>{{ row.title }}</h3><p>{{ row.kind }} · Expires {{ row.expires_at }}</p>{% if row.body %}<p class="description">{{ row.body }}</p>{% endif %}{% if row.link %}<a href="{{ row.link }}">Open relevant workspace</a>{% endif %}</article>{% empty %}<p>No current authorized updates.</p>{% endfor %}

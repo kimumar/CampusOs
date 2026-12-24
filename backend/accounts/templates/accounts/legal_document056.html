@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>{{ title }} | Campus Walk</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#100e1b; --panel:#1e1a30; --ink:#f7f4ff; --muted:#c9c2d9; --accent:#b99cff; --line:#3a3152; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.68 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(900px,calc(100% - 32px)); margin:36px auto 64px; }
+    header { padding:28px 30px; border:1px solid var(--line); border-radius:24px; background:linear-gradient(135deg,#29213f,#191629); }
+    .brand { color:var(--accent); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:10px 0 8px; font-size:clamp(30px,6vw,44px); line-height:1.15; letter-spacing:-.04em; }
+    .summary,.updated { color:var(--muted); }
+    .updated { margin-top:12px; font-size:13px; }
+    nav { display:flex; gap:10px; flex-wrap:wrap; margin:18px 0; }
+    nav a { color:var(--accent); text-decoration:none; border:1px solid var(--line); border-radius:999px; padding:7px 13px; font-size:14px; }
+    section { margin:14px 0; padding:22px 24px; background:var(--panel); border:1px solid var(--line); border-radius:18px; }
+    h2 { margin:0 0 10px; font-size:20px; line-height:1.3; }
+    p { margin:9px 0; color:var(--muted); }
+    ul { margin:10px 0 0; padding-left:22px; color:var(--muted); }
+    li { margin:8px 0; padding-left:4px; }
+    footer { padding:18px 4px; color:var(--muted); font-size:14px; }
+    footer a { color:var(--accent); }
+    @media (prefers-color-scheme: light) {
+      :root { color-scheme:light; --bg:#f7f5fc; --panel:#fff; --ink:#211b32; --muted:#5e586b; --accent:#6544a2; --line:#e5def0; }
+      header { background:linear-gradient(135deg,#f0eaff,#fff); }
+    }
+  </style>
+{% include "accounts/premium_workspace_r62.css.html" %}</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">Campus Walk · Your Walkway to Success</div>
+      <h1>{{ title }}</h1>
+      <div class="summary">{{ summary }}</div>
+      <div class="updated">Last updated: {{ last_updated }}</div>
+    </header>
+    <nav aria-label="Legal documents">
+      <a href="/privacy/">Privacy Policy</a>
+      <a href="/terms/">Terms of Service</a>
+      <a href="/account-deletion/">Request account deletion</a>
+      <a href="mailto:campusos.support@gmail.com">Contact support</a>
+    </nav>
+    {% for section in sections %}
+      <section>
+        <h2>{{ section.heading }}</h2>
+        {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+        {% if section.items %}
+          <ul>{% for item in section.items %}<li>{{ item }}</li>{% endfor %}</ul>
+        {% endif %}
+      </section>
+    {% endfor %}
+    <footer>Campus Walk · <a href="mailto:campusos.support@gmail.com">campusos.support@gmail.com</a></footer>
+  </main>
+{% include "accounts/policy_refresh_m09_r33.html" %}
+</body>
+</html>

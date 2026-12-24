@@ -3,17 +3,19 @@ from rest_framework import serializers
 from .models import StudentUser, StudentProfile
 
 class RegistrationSerializer(serializers.Serializer):
-    email = serializers.EmailField()
-    password = serializers.CharField(write_only=True, min_length=10, trim_whitespace=False)
+    email = serializers.EmailField(max_length=254)
+    password = serializers.CharField(write_only=True, min_length=10, max_length=1024, trim_whitespace=False)
     referral_code = serializers.CharField(required=False, allow_blank=True, max_length=24)
     def validate_email(self, value):
-        email = value.strip().lower()
+        from .auth_input_r106 import email_value
+        email = email_value(value)
+        if not email:raise serializers.ValidationError("Enter a valid email address.")
         if StudentUser.objects.filter(email__iexact=email).exists():
             raise serializers.ValidationError("An account already exists with this email.")
         return email
-    def validate_password(self, value):
-        validate_password(value)
-        return value
+    def validate(self, attrs):
+        validate_password(attrs["password"], StudentUser(email=attrs["email"]))
+        return attrs
     def validate_referral_code(self, value):
         return value.strip().upper()
 

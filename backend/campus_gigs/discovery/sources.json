@@ -1,0 +1,180 @@
+{
+  "sources": [
+    {
+      "name": "Moniepoint public careers",
+      "employer": "Moniepoint",
+      "provider": "greenhouse",
+      "board": "moniepoint",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Official job board confirmed November 21 2026; do not redistribute descriptions without approval",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "Canonical public careers",
+      "employer": "Canonical",
+      "provider": "greenhouse",
+      "board": "canonical",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Public Canonical Greenhouse board observed 21 November 2026; candidate discovery only, permissions and job eligibility require review",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "Nysonian public careers",
+      "employer": "Nysonian",
+      "provider": "greenhouse",
+      "board": "nysonian",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Official job board confirmed November 21 2026; eligibility must be reviewed",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "RWS public careers",
+      "employer": "RWS",
+      "provider": "lever",
+      "board": "rws",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Public Lever careers listing located 21 November 2026; discovery only; independently verify job facts and reuse permission",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "Welo Global public careers",
+      "employer": "Welo Global",
+      "provider": "lever",
+      "board": "weloglobal",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Public Lever careers listing located 21 November 2026; discovery only; independently verify job facts and reuse permission",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "Aleph public careers",
+      "employer": "Aleph",
+      "provider": "lever",
+      "board": "aleph",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Public Lever careers listing located 21 November 2026; discovery only; independently verify job facts and reuse permission",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "Jobgether public careers",
+      "employer": "Jobgether",
+      "provider": "lever",
+      "board": "jobgether",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "verification_note": "Public Lever careers listing located 21 November 2026; discovery only; independently verify job facts and reuse permission",
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only"
+    },
+    {
+      "name": "One Acre Fund Nigeria public careers",
+      "employer": "One Acre Fund Nigeria",
+      "provider": "greenhouse",
+      "board": "oneacrefundnigeria",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "Jumia public careers",
+      "employer": "Jumia",
+      "provider": "greenhouse",
+      "board": "jumia",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "Remotasks public careers",
+      "employer": "Remotasks",
+      "provider": "greenhouse",
+      "board": "remotasks",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "Remote public careers",
+      "employer": "Remote",
+      "provider": "greenhouse",
+      "board": "remotecom",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "NewGlobe public careers",
+      "employer": "NewGlobe",
+      "provider": "greenhouse",
+      "board": "newglobesandbox",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "Branch public careers",
+      "employer": "Branch",
+      "provider": "greenhouse",
+      "board": "branch",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "SOUM public careers",
+      "employer": "SOUM",
+      "provider": "lever",
+      "board": "soum",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Public ATS employer board evidenced 21 November 2026; factual-link indexing only; role eligibility is evaluated per vacancy"
+    },
+    {
+      "name": "Canonical Jobs public careers",
+      "employer": "Canonical Jobs",
+      "provider": "greenhouse",
+      "board": "canonicaljobs",
+      "approved_for_discovery": false,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Disabled after a confirmed HTTP 404 in live ZIP 017 discovery. Revalidate before re-enabling."
+    },
+    {
+      "name": "Busara Center public careers",
+      "employer": "Busara Center for Behavioral Economics",
+      "provider": "lever",
+      "board": "BusaraCenter",
+      "approved_for_discovery": true,
+      "approved_for_reuse": false,
+      "approved_for_link_index": true,
+      "indexing_scope": "job_title_employer_location_arrangement_payment_status_and_original_https_link_only",
+      "verification_note": "Official Lever job postings identified November 2026, including research and advisory internships; link-only indexing with evidence-based eligibility checks."
+    }
+  ]
+}

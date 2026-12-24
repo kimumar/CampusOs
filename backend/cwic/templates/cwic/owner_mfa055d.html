@@ -1,0 +1,13 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Campus Walk Owner Security</title>
+<style>body{font:16px system-ui;max-width:560px;margin:3rem auto;padding:1rem;color:#172238}input,button{padding:.7rem;margin:.5rem 0;width:100%;box-sizing:border-box}code{overflow-wrap:anywhere}button{background:#17395e;color:white;border:0;border-radius:5px}li{padding:.35rem}</style>{% include "accounts/premium_workspace_r62.css.html" %}<style>main{max-width:640px!important}form{max-width:100%}.error{color:#a31c37!important}</style>
+<h1>Owner security verification</h1>
+{% if error %}<p role="alert">{{ error }}</p>{% endif %}
+{% if recovery %}<h2>Save your recovery codes offline</h2><p>Each code works once. They will not be shown again. Never share them.</p><ul>{% for item in recovery %}<li><code>{{ item }}</code></li>{% endfor %}</ul><a href="/control/">Continue to Owner Centre</a>
+{% elif verified %}<p>Verification active for 15 minutes; changes require verification within five minutes.</p><a href="/control/">Continue to Owner Centre</a> · <a href="?step_up=1">Verify again or replace recovery codes</a> · <a href="/control/security/trust/">Trust review</a>
+{% else %}<form method="post">{% csrf_token %}
+{% if secret %}<p>{% if rotating %}Your existing authenticator remains active until the new one is confirmed. {% endif %}Add the following secret to a TOTP authenticator app:</p><p><code>{{ secret }}</code></p><input type="hidden" name="action" value="{% if rotating %}finish_seed{% else %}enroll{% endif %}">
+{% elif enrolled %}
+{% else %}<p>Set up an authenticator before accessing owner functions. Obtain an enrollment code from the authorized server operator.</p><label>Enrollment code<input name="bootstrap" required autocomplete="off" maxlength="80"></label><input type="hidden" name="action" value="start">{% endif %}
+<label>Current password<input type="password" name="password" required autocomplete="current-password" maxlength="1024"></label>
+{% if enrolled or secret %}<label>Authenticator code{% if enrolled %} or recovery code{% endif %}<input name="code" autocomplete="one-time-code" required maxlength="80"></label>{% endif %}<button{% if enrolled and not rotating %} name="action" value="verify"{% endif %}>Continue securely</button>{% if enrolled and not rotating %}<button name="action" value="rotate_recovery">Replace all recovery codes</button><button name="action" value="start_seed">Replace authenticator</button>{% endif %}</form>{% endif %}
+<form method="post">{% csrf_token %}<input type="hidden" name="action" value="logout"><button>Sign out</button></form></html>

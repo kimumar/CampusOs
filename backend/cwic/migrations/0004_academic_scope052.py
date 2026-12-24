@@ -1,0 +1,11 @@
+from django.conf import settings
+from django.db import migrations,models
+class Migration(migrations.Migration):
+    dependencies=[('cwic','0003_trust052')]
+    operations=[
+      migrations.CreateModel(name='AcademicCourse',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('code',models.CharField(max_length=40)),('title',models.CharField(max_length=160)),('session',models.CharField(max_length=40)),('unit',models.ForeignKey('cwic.academicunit',on_delete=models.PROTECT))],options={'constraints':[models.UniqueConstraint(fields=['unit','code','session'],name='cwic_course_unique')]}),
+      migrations.CreateModel(name='CourseEnrollment',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('active',models.BooleanField(default=True)),('member',models.ForeignKey('cwic.academicmembership',on_delete=models.CASCADE)),('course',models.ForeignKey('cwic.academiccourse',on_delete=models.PROTECT))],options={'constraints':[models.UniqueConstraint(fields=['member','course'],name='cwic_enroll_unique')]}),
+      migrations.CreateModel(name='PublishingGrant',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('kind',models.CharField(max_length=12,choices=[(x,x.title()) for x in ('university','faculty','department','class','course')])),('faculty',models.CharField(max_length=120,blank=True)),('level',models.CharField(max_length=40,blank=True)),('expires_at',models.DateTimeField()),('active',models.BooleanField(default=True)),('user',models.ForeignKey(settings.AUTH_USER_MODEL,on_delete=models.CASCADE)),('university',models.ForeignKey('cwic.university',on_delete=models.PROTECT)),('unit',models.ForeignKey('cwic.academicunit',null=True,blank=True,on_delete=models.PROTECT)),('course',models.ForeignKey('cwic.academiccourse',null=True,blank=True,on_delete=models.PROTECT))]),
+      migrations.AddField(model_name='announcement',name='faculty',field=models.CharField(max_length=120,blank=True,default=''),preserve_default=False),
+      migrations.AddField(model_name='announcement',name='course',field=models.ForeignKey('cwic.academiccourse',null=True,blank=True,on_delete=models.PROTECT)),
+    ]

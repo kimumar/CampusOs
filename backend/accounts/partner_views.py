@@ -8,6 +8,8 @@ from django.db.models import Sum
 from django.http import Http404
 from django.shortcuts import redirect, render
 from django.views.decorators.http import require_GET, require_http_methods
+from django.views.decorators.cache import never_cache
+from django.views.decorators.csrf import csrf_protect
 
 from .models import (ReferralPartner, PartnerReferralCode, ReferralAttribution,
                      ReferralReward, SubscriptionPayment)
@@ -28,12 +30,24 @@ def referral_redirect(request, code):
     return redirect(destination)
 
 
+@never_cache
+@csrf_protect
 @require_http_methods(['GET', 'POST'])
 def partner_login(request):
     if request.method == 'POST':
-        email = request.POST.get('email', '').strip().lower()
-        password = request.POST.get('password', '')
+        from .auth_input_r106 import email_value,password_value
+        from .auth_throttles import browser_admit, LoginIPThrottle,password_verified
+        email = email_value(request.POST.get('email'))
+        password = request.POST.get('password')
+        if not email or not password_value(password):
+            return render(request,'accounts/partner_login.html',{'error':'Incorrect credentials.'},status=403)
+        adapter,wait=browser_admit(request,LoginIPThrottle,email=email,password=True)
+        if wait:
+            response=render(request,'accounts/partner_login.html',{'error':'Too many attempts. Please retry later.'},status=429)
+            response['Retry-After']=str(wait)
+            return response
         user = authenticate(request, email=email, password=password)
+        if user:password_verified(adapter)
         if user and user.is_active and (user.is_superuser or ReferralPartner.objects.filter(
                 owner_user=user, active=True).exists()):
             login(request, user)
@@ -61,10 +75,23 @@ def partner_dashboard(request):
     paid = ReferralReward.objects.filter(partner=partner, paid_out=True).aggregate(total=Sum('amount_ngn'))['total'] or 0
     base_link = request.build_absolute_uri('/r/')
     codes = [partner.code] + list(partner.extra_codes.filter(active=True).values_list('code', flat=True))
+    period_totals = [ReferralReward.objects.filter(partner=partner, period_index=i).aggregate(
+        v=Sum("amount_ngn"))["v"] or 0 for i in (1, 2, 3)]
+    unpaid_entries = ReferralReward.objects.filter(partner=partner, paid_out=False).select_related('payment')
+    overdue_count = sum(1 for item in unpaid_entries if item.payout_overdue)
+    from django.conf import settings
+    finance={'earned':earned,'paid':paid,'pending':earned-paid,'receivable':0}
+    if getattr(settings,'CWIC_CANDIDATE_ENABLED',False):
+        from cwic.finance055k import reward_summary
+        entries=ReferralReward.objects.filter(partner=partner)
+        finance=reward_summary(entries)
+        period_totals=[reward_summary(entries.filter(period_index=i))['earned'] for i in (1,2,3)]
     return render(request, 'accounts/partner_dashboard.html', {
         'partner': partner, 'partners': partners if request.user.is_superuser else None,
         'referral_count': referral_count, 'verified_paid': verified_paid,
-        'earned': earned, 'paid': paid, 'pending': earned - paid,
+        'period_one': period_totals[0], 'period_two': period_totals[1], 'period_three': period_totals[2],
+        **finance,
+        'overdue_count': overdue_count,
         'links': [(code, base_link + code + '/') for code in codes],
     })
 

@@ -1,0 +1,7 @@
+from django.conf import settings
+from django.db import migrations,models
+import django.db.models.deletion as d
+
+class Migration(migrations.Migration):
+    dependencies=[('accounts','0040_m15_commercial_collection')]
+    operations=[migrations.CreateModel(name='ScheduledFeatureChangeM11',fields=[('id',models.BigAutoField(auto_created=True,primary_key=True,serialize=False,verbose_name='ID')),('feature',models.CharField(max_length=40)),('university',models.ForeignKey(blank=True,null=True,on_delete=d.PROTECT,to='cwic.university')),('enabled',models.BooleanField()),('expected_marker',models.CharField(max_length=80,blank=True)),('effective_at',models.DateTimeField(db_index=True)),('actor',models.ForeignKey(on_delete=d.PROTECT,related_name='+',to=settings.AUTH_USER_MODEL)),('reason',models.CharField(max_length=240)),('state',models.CharField(max_length=12,default='pending',db_index=True)),('created_at',models.DateTimeField(auto_now_add=True)),('resolved_at',models.DateTimeField(null=True,blank=True))],options={'constraints':[models.CheckConstraint(condition=models.Q(state__in=['pending','applied','cancelled','stale']),name='m11_schedule_state'),models.UniqueConstraint(fields=['feature'],condition=models.Q(university__isnull=True,state='pending'),name='m11_pending_global_once'),models.UniqueConstraint(fields=['feature','university'],condition=models.Q(university__isnull=False,state='pending'),name='m11_pending_scope_once')]})]
