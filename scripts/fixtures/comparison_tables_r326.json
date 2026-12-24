@@ -1,0 +1,12 @@
+[
+ {"q":"table: Criterion | Solar | Wind; Input | Sun | Wind; Output | DC | AC","headers":["Criterion","Solar","Wind"],"rows":[["Input","Sun","Wind"],["Output","DC","AC"]]},
+ {"q":"table: Metric | A | B | C; Score | 12.5 | 20 | 3; Unit | m/s | m/s | m/s","headers":["Metric","A","B","C"],"rows":[["Score","12.5","20","3"],["Unit","m/s","m/s","m/s"]]},
+ {"q":"table: Criterion | A | B; Cost | 3 | 4","denied":true},
+ {"q":"table: Criterion | A | a; Cost | 3 | 4; Speed | High | Low","denied":true},
+ {"q":"table: Criterion | A | B; Cost | 3 | 4; cost | 5 | 6","denied":true},
+ {"q":"table: Criterion | A | B; Cost | 3; Speed | High | Low","denied":true},
+ {"q":"table: Criterion | A | B; Cost | 3 | ; Speed | High | Low","denied":true},
+ {"q":"table: Criterion | A | B; Cost | <img> | 4; Speed | High | Low","denied":true},
+ {"q":"table: Criterion | A | B; Cost | 3 | 4; Speed | High\u202e | Low","denied":true},
+ {"q":"table: Criterion | A | B; Cost | 3 | 4; Speed | High | Low | Extra","denied":true}
+]

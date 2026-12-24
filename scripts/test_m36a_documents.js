@@ -1,0 +1,15 @@
+'use strict';
+const assert=require('node:assert/strict');
+const v=require('../backend/accounts/static/accounts/study_material_r143.js');
+const scope='a'.repeat(64), id='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa';
+let s=v.addDocument({version:1,scope,notes:[]},id,'Lecture.pdf',new TextEncoder().encode('%PDF-1.4\nsynthetic'));
+s=v.classifyDocument(s,id,1,true,'PHY101');s=v.prepareDocument(s,id,2,'Background information. Momentum is the product of mass and velocity in classical mechanics. More context follows.');
+const hit=v.documentGenerationPassage(s,scope,'momentum');assert(hit);assert(v.documentHitCurrent(s,scope,hit));
+for(const delta of [{revision:2},{course_id:'PHY102'},{page:1},{start:-1},{end:9999},{text:'forged'}])assert.equal(v.documentHitCurrent(s,scope,{...hit,...delta}),false);
+assert.equal(v.documentHitCurrent(s,'b'.repeat(64),hit),false);assert.equal(v.documentHitCurrent(v.classifyDocument(s,id,3,false,''),scope,hit),false);assert.equal(v.documentHitCurrent(v.deleteDocument(s,id,3),scope,hit),false);
+console.log('PASS: browser current account, revision, permission, exact source offsets, course and deletion provenance.');
+const chat=require('../backend/accounts/static/accounts/chat_vault_r161.js'), owner='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', cid='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+let state=chat.newChat(chat.empty(owner),cid,'Study',0);const turn={question:'My courses',answer:'Saved local reply',intent:'courses',destination:'courses',premium:false,generated:false,minutes:null,created:1};
+state=chat.append(state,cid,turn,1);assert.equal(chat.requestContext(state,cid,'again'),'courses');
+state=chat.append(state,cid,{...turn,question:'Show my course PHY101',created:2},2);assert.equal(chat.requestContext(state,cid,'again'),null);
+console.log('PASS: scoped prior record question cannot broaden into generic typed repeat.');

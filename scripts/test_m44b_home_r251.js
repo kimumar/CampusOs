@@ -1,0 +1,26 @@
+'use strict';
+const assert=require('node:assert/strict'),{webcrypto}=require('node:crypto'),vm=require('node:vm'),fs=require('node:fs');
+const p=require('../backend/accounts/static/accounts/planning_r156.js');
+(async()=>{
+ const now=new Date('2026-12-13T23:15:00Z'),info={account:'123',epoch:'epoch',witness:'fresh',modes:['mission'],report_allowed:true};
+ const block=id=>({id,title:'Study',start_minute:60,end_minute:90});
+ const state={...p.empty('123'),plans:[{date:'2026-12-13',witness:'fresh',blocks:[block('a')]},{date:'2026-12-14',witness:'old',blocks:[block('b'),block('c')]},{date:'2026-12-15',witness:'fresh',blocks:[block('d')]}],completed:['2026-12-13:a','2026-12-14:b','2026-12-14:b','2026-12-14:orphan','2026-12-15:d']};
+ assert.deepEqual(p.todayProgress(info,state,now),{date:'2026-12-14',total:2,complete:1,stale:true,streak:2,scope:'local_planner_self_reported'});
+ assert.equal(p.todayProgress({...info,report_allowed:false},state,now).streak,null);
+ assert.throws(()=>p.todayProgress({...info,account:'foreign'},state,now));
+ assert.throws(()=>p.todayProgress(info,{...state,plans:[...state.plans,state.plans[1]]},now));
+ const salt=new Uint8Array(16).fill(1),iv=new Uint8Array(12).fill(2),password='test-only-passphrase',key=await p.deriveVault(password,salt,webcrypto);
+ const cipher=await webcrypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:new TextEncoder().encode(p.vaultName(info.account))},key,new TextEncoder().encode(JSON.stringify(state)));
+ const raw=JSON.stringify({version:1,account:info.account,salt:Buffer.from(salt).toString('base64'),iv:Buffer.from(iv).toString('base64'),cipher:Buffer.from(cipher).toString('base64')});
+ assert.deepEqual(await p.openVault(raw,password,info.account,webcrypto),state);
+ await assert.rejects(p.openVault(raw,'incorrect-password',info.account,webcrypto));await assert.rejects(p.openVault(raw,password,'foreign',webcrypto));
+ const nodes=Object.fromEntries(['password','status','completion','streak','lock','unlock'].map(x=>[x,{value:'',textContent:'',hidden:true}])),host={dataset:{account:info.account,epoch:info.epoch,context:'/app/planning/?context=1'},isConnected:true};
+ const callbacks={},document={visibilityState:'visible',getElementById:id=>id==='cw-home-progress-r251'?host:nodes[id.replace('cw-home-plan-','')],addEventListener:(n,f)=>callbacks[n]=f};
+ let requests=0,changed=false;const navigator={onLine:true},window={CWPlanningR156:{...p,todayProgress:(i,s)=>p.todayProgress(i,s,now)},crypto:webcrypto,cwCheckStudyAccessR155:async()=>{},addEventListener:(n,f)=>callbacks[n]=f};
+ vm.runInNewContext(fs.readFileSync('backend/accounts/static/accounts/home_progress_r251.js','utf8'),{window,document,navigator,localStorage:{getItem:k=>{assert.equal(k,p.vaultName(info.account));return raw;},setItem:()=>assert.fail('no writes')},fetch:async(url,opts)=>{assert.equal(url,host.dataset.context);assert.equal(opts.credentials,'same-origin');assert.equal(opts.body,undefined);assert.equal(opts.method,undefined);requests++;return {ok:true,json:async()=>({...info,witness:changed&&requests%2===0?'changed':info.witness})};}});
+ nodes.password.value=password;await nodes.unlock.onclick();assert.equal(requests,2);assert.match(nodes.completion.textContent,/1 of 2/);assert.equal(nodes.streak.hidden,false);
+ callbacks['cw-private-invalidated']();assert.equal(nodes.completion.textContent,'');assert.equal(nodes.streak.hidden,true);
+ changed=true;nodes.password.value=password;await nodes.unlock.onclick();assert.equal(nodes.completion.hidden,true);
+ navigator.onLine=false;nodes.password.value=password;await nodes.unlock.onclick();assert.equal(requests,4);assert.equal(nodes.completion.hidden,true);
+ console.log('M44B R251 Home planner: crypto, Lagos date, duplicate/orphan handling, account scope, stale witness and offline invalidation passed');
+})().catch(e=>{console.error(e);process.exitCode=1;});

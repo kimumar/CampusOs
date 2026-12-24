@@ -1,0 +1,127 @@
+name: campuswalk048
+# Diagnostic stdout/stderr only; database audit and backup evidence are not rotated here.
+x-diagnostic-logging: &diagnostic-logging
+  driver: local
+  options:
+    max-size: '10m'
+    max-file: '3'
+x-app: &app
+  image: ${CW_IMAGE:?Set immutable image tag}
+  env_file: .env.production
+  environment:
+    DJANGO_SETTINGS_MODULE: config.settings_production048
+    CW_DB_HOST: db
+    CW_DB_SSLMODE: disable
+    CW_PRIVATE_DB_NETWORK: '1'
+    CW_TRUSTED_PROXY: '1'
+    CW_STATE_DIR: /srv/state
+    CW_DB_CAPACITY_FILE: /srv/db-capacity/current
+  restart: unless-stopped
+  logging: *diagnostic-logging
+  networks: [private, outbound]
+  depends_on:
+    db: {condition: service_healthy}
+  security_opt: [no-new-privileges:true]
+  volumes:
+    - static:/srv/static
+    - media:/srv/media
+    - state:/srv/state
+    - dbcapacity:/srv/db-capacity:ro
+services:
+  db:
+    logging: *diagnostic-logging
+    image: ${CW_POSTGRES_IMAGE:?Set reviewed PostgreSQL 16 image digest}
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CW_DB_NAME:?Set database name}
+      POSTGRES_USER: ${CW_DB_USER:?Set database user}
+      POSTGRES_PASSWORD: ${CW_DB_PASSWORD:?Set database password}
+      CW_DB_CAPACITY_HOST: db
+      CW_DB_CAPACITY_FILE: /srv/db-capacity/current
+    networks: [private]
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - dbcapacity:/srv/db-capacity
+      - ./db_capacity_r124.sh:/scripts/db_capacity_r124.sh:ro
+    healthcheck:
+      test: [CMD-SHELL, 'sh /scripts/db_capacity_r124.sh >/dev/null 2>&1 || true; pg_isready -U "$${POSTGRES_USER}" -d "$${POSTGRES_DB}"']
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  web:
+    <<: *app
+    healthcheck:
+      test: [CMD, python, -c, 'import os,urllib.request; h=urllib.request.Request("http://127.0.0.1:8000/health048/",headers={"Host":os.environ["CW_API_DOMAIN"],"X-Forwarded-Proto":"https"}); assert urllib.request.urlopen(h,timeout=5).status==200']
+      interval: 30s
+      timeout: 10s
+      retries: 5
+    command: [gunicorn, 'config.wsgi:application', '--bind', '0.0.0.0:8000', '--workers', '2', '--worker-class', 'gthread', '--threads', '4', '--timeout', '150', '--forwarded-allow-ips=*']
+  worker:
+    <<: *app
+    cpus: "0.50"
+    mem_limit: 768m
+    memswap_limit: 768m
+    pids_limit: 64
+    profiles: [recruitment]
+    command: [python, manage.py, gigs_service048]
+    stop_grace_period: 40m
+  autopilot:
+    <<: *app
+    cpus: "0.50"
+    mem_limit: 768m
+    memswap_limit: 768m
+    pids_limit: 64
+    profiles: [intelligence]
+    command: [python, manage.py, cwic_autopilot, --loop]
+    stop_grace_period: 40m
+  supervisor:
+    <<: *app
+    cpus: "0.50"
+    mem_limit: 768m
+    memswap_limit: 768m
+    pids_limit: 64
+    profiles: [intelligence]
+    command: [python, manage.py, cwic_supervise_m08, --loop]
+    stop_grace_period: 1m
+  proxy:
+    logging: *diagnostic-logging
+    image: ${CW_CADDY_IMAGE:?Set reviewed Caddy 2 image digest}
+    restart: unless-stopped
+    environment:
+      CW_API_DOMAIN: ${CW_API_DOMAIN:?Set public API domain}
+    networks: [outbound]
+    ports: ['80:80', '443:443']
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - static:/srv/static:ro
+      - caddydata:/data
+      - caddyconfig:/config
+  backup:
+    logging: *diagnostic-logging
+    image: ${CW_POSTGRES_IMAGE:?Set reviewed PostgreSQL 16 image digest}
+    restart: unless-stopped
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [private]
+    environment:
+      PGHOST: db
+      PGUSER: ${CW_DB_USER:?Set database user}
+      PGPASSWORD: ${CW_DB_PASSWORD:?Set database password}
+      PGDATABASE: ${CW_DB_NAME:?Set database name}
+      PGSSLMODE: disable
+    entrypoint: [/bin/sh, /scripts/snapshot048.sh, loop]
+    volumes:
+      - ./snapshot048.sh:/scripts/snapshot048.sh:ro
+      - backups:/backups
+networks:
+  private: {internal: true}
+  outbound: {}
+volumes:
+  pgdata: {}
+  dbcapacity: {}
+  static: {}
+  media: {}
+  state: {}
+  backups: {}
+  caddydata: {}
+  caddyconfig: {}

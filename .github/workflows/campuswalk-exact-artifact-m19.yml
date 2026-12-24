@@ -1,0 +1,75 @@
+name: Campus Walk Exact Artifact M19
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: Trusted same-repository release artifact run ID
+        required: true
+        type: string
+      artifact_name:
+        description: Artifact containing one reviewed cumulative ZIP
+        required: true
+        type: string
+      archive_sha256:
+        description: Owner-reviewed exact release ZIP SHA-256
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  scan:
+    if: github.event.repository.private && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      EXPECTED: ${{ inputs.archive_sha256 }}
+      REVIEWED: ${{ vars.CW_REVIEWED_ARCHIVE_SHA256 }}
+      ZAP_IMAGE: ${{ vars.CW_REVIEWED_ZAP_IMAGE }}
+      RUN_ID: ${{ inputs.run_id }}
+      ARTIFACT_NAME: ${{ inputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch exact owner-reviewed artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$EXPECTED" =~ ^[a-f0-9]{64}$ && "$EXPECTED" == "$REVIEWED" ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ && "$ARTIFACT_NAME" =~ ^[a-zA-Z0-9._-]+$ ]]
+          mkdir "$RUNNER_TEMP/cw-download"
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$ARTIFACT_NAME" --dir "$RUNNER_TEMP/cw-download"
+          unset GH_TOKEN
+          mapfile -d '' entries < <(find "$RUNNER_TEMP/cw-download" -mindepth 1 -maxdepth 1 -print0)
+          [[ ${#entries[@]} == 1 && -f "${entries[0]}" && ! -L "${entries[0]}" && "${entries[0]}" == *.zip ]]
+          mv "${entries[0]}" "$RUNNER_TEMP/cw-release.zip"
+          python -B scripts/exact_artifact_m19_r28.py "$RUNNER_TEMP/cw-release.zip" "$RUNNER_TEMP/cw-candidate" "$EXPECTED" --extract
+      - name: Verify reviewed dependency lock and install without live credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/cw-candidate"
+          python -B scripts/check_m01_package.py .
+          python -B scripts/dependency_lock_m08.py backend/requirements.txt backend/requirements-linux-x86_64.lock --check-versions
+          python -m venv "$RUNNER_TEMP/cw-venv"
+          "$RUNNER_TEMP/cw-venv/bin/python" -m pip install --require-hashes --only-binary=:all: -r backend/requirements-linux-x86_64.lock
+          "$RUNNER_TEMP/cw-venv/bin/python" -m pip check
+      - name: Exact artifact synthetic scanner acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/cw-venv/bin/python" -B "$RUNNER_TEMP/cw-candidate/scripts/m19_acceptance_r18.py" --package "$RUNNER_TEMP/cw-candidate" --archive "$RUNNER_TEMP/cw-release.zip" --sha256 "$EXPECTED" --git-root "$GITHUB_WORKSPACE" --evidence "$RUNNER_TEMP/cw-m19-evidence" --zap-image "$ZAP_IMAGE"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campuswalk-exact-m19-${{ github.run_id }}
+          path: ${{ runner.temp }}/cw-m19-evidence/
+          retention-days: 3
+          if-no-files-found: warn

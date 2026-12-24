@@ -1,0 +1,337 @@
+[
+  {
+    "q": "equation: y=x^2",
+    "status": "ok",
+    "equation": "y = x²"
+  },
+  {
+    "q": "equation: E=m*c^2",
+    "status": "ok",
+    "equation": "E = m × c²"
+  },
+  {
+    "q": "equation: y=\\frac{x^{2}}{2}",
+    "status": "ok",
+    "equation": "y = ((x²) ÷ (2))"
+  },
+  {
+    "q": "equation: \\sqrt{4}=2",
+    "status": "ok",
+    "equation": "√(4) = 2"
+  },
+  {
+    "q": "equation: y=x^2^3",
+    "status": "ok",
+    "equation": "y = x^2^3"
+  },
+  {
+    "q": "equation: y=x^2e-3",
+    "status": "ok",
+    "equation": "y = x^2e−3"
+  },
+  {
+    "q": "plot: y=x^2; x=-2..2; y=0..5",
+    "status": "ok",
+    "points": 81,
+    "join": true,
+    "samples": [
+      [
+        0,
+        -2,
+        4
+      ],
+      [
+        40,
+        0,
+        0
+      ],
+      [
+        80,
+        2,
+        4
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=1/x; x=-2..2; y=-5..5",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        0,
+        -2,
+        -0.5
+      ],
+      [
+        40,
+        0,
+        null
+      ],
+      [
+        80,
+        2,
+        0.5
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=1/(x-0.03); x=-2..2; y=-10..10",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        40,
+        0,
+        -33.333333333333336
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=sqrt(x); x=-2..2; y=0..5",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        0,
+        -2,
+        null
+      ],
+      [
+        40,
+        0,
+        0
+      ],
+      [
+        80,
+        2,
+        1.4142135623730951
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=ln(x); x=-1..1; y=-5..2",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        40,
+        0,
+        null
+      ],
+      [
+        80,
+        1,
+        0
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=tan(x); x=-3.141592653589793..3.141592653589793; y=-5..5",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        20,
+        -1.5707963267948966,
+        null
+      ],
+      [
+        60,
+        1.5707963267948966,
+        null
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=floor(x); x=-2..2; y=-3..3",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        0,
+        -2,
+        -2
+      ],
+      [
+        80,
+        2,
+        2
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=x^(-1); x=-2..2; y=-5..5",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        40,
+        0,
+        null
+      ]
+    ]
+  },
+  {
+    "q": "plot: y=\\frac{1}{x}; x=-2..2; y=-5..5; xunit=s; yunit=m/s",
+    "status": "ok",
+    "join": false,
+    "labels": [
+      "x (s)",
+      "y (m/s)"
+    ]
+  },
+  {
+    "q": "plot: y=1e3*x; x=-2..2; y=-2000..2000",
+    "status": "ok",
+    "join": false,
+    "samples": [
+      [
+        0,
+        -2,
+        -2000
+      ],
+      [
+        80,
+        2,
+        2000
+      ]
+    ]
+  },
+  {
+    "q": "chart: 2+3,8/2,-1,0",
+    "status": "ok",
+    "values": [
+      5,
+      4,
+      -1,
+      0
+    ],
+    "labels": [
+      "Item",
+      "1",
+      "2",
+      "3",
+      "4"
+    ]
+  },
+  {
+    "q": "chart: 0,0",
+    "status": "ok",
+    "values": [
+      0,
+      0
+    ]
+  },
+  {
+    "q": "chart: -3,-1",
+    "status": "ok",
+    "values": [
+      -3,
+      -1
+    ]
+  },
+  {
+    "q": "equation: y=",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: x==1",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: <script>alert(1)</script>",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: \\href{https://example.com}{x}",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: \\includegraphics{a}",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: \\frac{1}{}",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: x^(2",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: x+foo(2)",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: 1/0",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: x+1; alert(1)",
+    "status": "unsupported"
+  },
+  {
+    "q": "equation: x+111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=1..1; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=2..-2; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=0..2; y=2..0",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=NaN..2; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=0..1e300; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=0..2; y=10..20",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=sqrt(-1); x=0..2; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=unknown(x); x=0..2; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=0..2; y=0..2; xunit=<svg>",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=0..2; y=0..2; yunit=https://x",
+    "status": "unsupported"
+  },
+  {
+    "q": "plot: y=x; x=9999.99..10000; y=0..2",
+    "status": "unsupported"
+  },
+  {
+    "q": "chart: 2,1/0",
+    "status": "unsupported"
+  },
+  {
+    "q": "chart: x,2",
+    "status": "unsupported"
+  },
+  {
+    "q": "chart: 1,,2",
+    "status": "unsupported"
+  },
+  {
+    "q": "chart: 1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "status": "unsupported"
+  }
+]

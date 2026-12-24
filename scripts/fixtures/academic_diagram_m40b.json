@@ -1,0 +1,2142 @@
+{
+  "vectors": [
+    {
+      "name": "typed components, port links and annotations",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": true,
+      "canonical": {
+        "version": 1,
+        "title": "Hydraulic flow sketch",
+        "width": 600,
+        "height": 240,
+        "objects": [
+          {
+            "kind": "rect",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 26,
+            "y": 92,
+            "text": "Pump"
+          },
+          {
+            "kind": "rect",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 266,
+            "y": 92,
+            "text": "Tank"
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 180,
+            "y1": 100.0,
+            "x2": 260,
+            "y2": 100.0
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 250.0,
+            "y1": 104.0,
+            "x2": 260,
+            "y2": 100.0
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 250.0,
+            "y1": 96.0,
+            "x2": 260,
+            "y2": 100.0
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)"
+          },
+          {
+            "kind": "circle",
+            "color": "green",
+            "x": 500,
+            "y": 100,
+            "radius": 20
+          }
+        ],
+        "description": "Pressure & flow (concept only); Components: Pump, Tank; Connections: Pump to Tank"
+      }
+    },
+    {
+      "name": "undirected connection",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": false,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": true,
+      "canonical": {
+        "version": 1,
+        "title": "Hydraulic flow sketch",
+        "width": 600,
+        "height": 240,
+        "objects": [
+          {
+            "kind": "rect",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 26,
+            "y": 92,
+            "text": "Pump"
+          },
+          {
+            "kind": "rect",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 266,
+            "y": 92,
+            "text": "Tank"
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 180,
+            "y1": 100.0,
+            "x2": 260,
+            "y2": 100.0
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)"
+          },
+          {
+            "kind": "circle",
+            "color": "green",
+            "x": 500,
+            "y": 100,
+            "radius": 20
+          }
+        ],
+        "description": "Pressure & flow (concept only); Components: Pump, Tank; Connections: Pump connected to Tank"
+      }
+    },
+    {
+      "name": "vertical flow",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 20,
+            "y": 170,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "bottom",
+            "to_port": "top",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": true,
+      "canonical": {
+        "version": 1,
+        "title": "Hydraulic flow sketch",
+        "width": 600,
+        "height": 240,
+        "objects": [
+          {
+            "kind": "rect",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 26,
+            "y": 92,
+            "text": "Pump"
+          },
+          {
+            "kind": "rect",
+            "color": "blue",
+            "x": 20,
+            "y": 170,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 26,
+            "y": 192,
+            "text": "Tank"
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 100.0,
+            "y1": 130,
+            "x2": 100.0,
+            "y2": 170
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 96.0,
+            "y1": 160.0,
+            "x2": 100.0,
+            "y2": 170
+          },
+          {
+            "kind": "line",
+            "color": "ink",
+            "x1": 104.0,
+            "y1": 160.0,
+            "x2": 100.0,
+            "y2": 170
+          },
+          {
+            "kind": "text",
+            "color": "ink",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)"
+          },
+          {
+            "kind": "circle",
+            "color": "green",
+            "x": 500,
+            "y": 100,
+            "radius": 20
+          }
+        ],
+        "description": "Pressure & flow (concept only); Components: Pump, Tank; Connections: Pump to Tank"
+      }
+    },
+    {
+      "name": "duplicate ID",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "pump",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown ID",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "missing",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "self link",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "pump",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "wrong port",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "left",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "non-boolean",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": 1,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "overlap",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 100,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "invalid width",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 900,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "misaligned",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 71,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unknown field",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink",
+            "onload": "evil"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unsafe label",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "<svg>",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "unsafe desc",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "https://example.com",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "duplicate connection",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "primitive injection",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          },
+          {
+            "kind": "script",
+            "color": "ink"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "blocked link",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "obstacle",
+            "label": "X",
+            "color": "red",
+            "x": 185,
+            "y": 80,
+            "width": 65,
+            "height": 40
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "too many connections",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          },
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "non-string port",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": [],
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "empty components",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "Pressure & flow (concept only)",
+        "width": 600,
+        "height": 240,
+        "components": [],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "bad description",
+      "raw": {
+        "version": 2,
+        "title": "Hydraulic flow sketch",
+        "description": "",
+        "width": 600,
+        "height": 240,
+        "components": [
+          {
+            "id": "pump",
+            "label": "Pump",
+            "color": "blue",
+            "x": 20,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          },
+          {
+            "id": "tank",
+            "label": "Tank",
+            "color": "blue",
+            "x": 260,
+            "y": 70,
+            "width": 160,
+            "height": 60
+          }
+        ],
+        "connections": [
+          {
+            "from": "pump",
+            "to": "tank",
+            "from_port": "right",
+            "to_port": "left",
+            "directed": true,
+            "color": "ink"
+          }
+        ],
+        "objects": [
+          {
+            "kind": "text",
+            "x": 220,
+            "y": 35,
+            "text": "Q (m³/s)",
+            "color": "ink"
+          },
+          {
+            "kind": "circle",
+            "x": 500,
+            "y": 100,
+            "radius": 20,
+            "color": "green"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "direct arrow",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          }
+        ]
+      },
+      "valid": true,
+      "canonical": {
+        "version": 1,
+        "title": "Force",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "line",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "line",
+            "color": "blue",
+            "x1": 70.0,
+            "y1": 54.0,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "line",
+            "color": "blue",
+            "x1": 70.0,
+            "y1": 46.0,
+            "x2": 80,
+            "y2": 50
+          }
+        ],
+        "description": "Force F acts rightward"
+      }
+    },
+    {
+      "name": "degenerate arrow",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 20,
+            "y2": 50
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "clipped head",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 0,
+            "y1": 0,
+            "x2": 90,
+            "y2": 0
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "coordinate overflow",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 101,
+            "y2": 50
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "bad color",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "url(x)",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "event attribute",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50,
+            "onclick": "evil"
+          }
+        ]
+      },
+      "valid": false
+    },
+    {
+      "name": "expanded object budget",
+      "raw": {
+        "version": 1,
+        "title": "Force",
+        "description": "Force F acts rightward",
+        "width": 100,
+        "height": 100,
+        "objects": [
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          },
+          {
+            "kind": "arrow",
+            "color": "blue",
+            "x1": 20,
+            "y1": 50,
+            "x2": 80,
+            "y2": 50
+          }
+        ]
+      },
+      "valid": false
+    }
+  ],
+  "commands": [
+    {
+      "q": "diagram: Pump > Tank > Outlet",
+      "valid": true
+    },
+    {
+      "q": "diagram: R1 > R2",
+      "valid": true
+    },
+    {
+      "q": "diagram: V_in > R1 > C1 > Ground",
+      "valid": true
+    },
+    {
+      "q": "diagram: A > B > C > D > E",
+      "valid": true
+    },
+    {
+      "q": "diagram: Ω > µF",
+      "valid": true
+    },
+    {
+      "q": "diagram: A",
+      "valid": false
+    },
+    {
+      "q": "diagram: A >> B",
+      "valid": false
+    },
+    {
+      "q": "diagram: A > B > C > D > E > F",
+      "valid": false
+    },
+    {
+      "q": "diagram: <img> > A",
+      "valid": false
+    },
+    {
+      "q": "diagram: AAAAAAAAAAAAA > B",
+      "valid": false
+    },
+    {
+      "q": "diagram: A > B‮",
+      "valid": false
+    }
+  ]
+}

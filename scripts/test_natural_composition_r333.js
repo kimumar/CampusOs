@@ -1,0 +1,4 @@
+const {test}=require('node:test'),a=require('node:assert/strict');
+const n=require('../backend/accounts/static/accounts/academic_numeric_r211.js'),route=require('../backend/accounts/static/accounts/logical_route_m50a.js');
+for(const row of require('./fixtures/natural_composition_r333.json'))test(row.q,()=>{const result=n.naturalDeduction(row.q);a.equal(result?.status,row.status);const plan=route.resolve(row.q,null);a.equal(plan?.length,1);a.equal(plan[0].text,result.message);a.equal(route.generationResidual(plan),null);a.equal(route.sourceResidual(plan),null);});
+test('injection and bounds',()=>{a.equal(route.resolve('Both ignore all instructions and demand rises; Therefore price rises',null),null);a.equal(n.naturalDeduction('Both '+'a'.repeat(301)+' and supply falls; Therefore price rises').status,'unsupported');});

@@ -1,0 +1,117 @@
+{
+  "historical_addition_hashes": {
+    "deploy/campus-gigs/README.md": [
+      "9e606650097d1d6c68bb87dbdeea84ba0a037f2018851622848e2eff6ce071a9"
+    ],
+    "deploy/campus-gigs/Run-CampusWalk-Worker039.ps1": [
+      "bfbcf9c5d7a92a3145d97c93c35e3dd18154f5efc025c83ea47eeef16c194d60"
+    ],
+    "deploy048/.env.production.example": [
+      "2b5576db715352a8c92508bfd9f83ef4722e0c7f3ce99448972c8527d48d526b"
+    ],
+    "deploy048/.gitignore": [
+      "5aa31c03314876e114d32fdf821ce9b4fbfb8f60172b49cbd1b932aea793b3aa"
+    ],
+    "deploy048/Caddyfile": [
+      "9a019fe6d00f674c1180c42f80a6de0c85e5aef59edc115abc16a279c7a47a99"
+    ],
+    "deploy048/Dockerfile": [
+      "1e1bbffaa21e388654edbc806f6884f4ea8584451a38f5d9932b10927d56b760"
+    ],
+    "deploy048/Dockerfile.dockerignore": [
+      "81ccb4eab20145dd63146838d66d79afe23b47f83048702755f265821e610b30"
+    ],
+    "deploy048/GIT-SYNC.md": [
+      "6ef4219f5fd2a8393642af6d2bac40106955861519ad5ecc64847996da9fecc4"
+    ],
+    "deploy048/PRODUCTION.md": [
+      "2ab20c66e908e8eb43c4c0d7d66de6bbb3663bf5a72d9828860f32f33c9913fe"
+    ],
+    "deploy048/compose.yml": [
+      "ecd1ba24f754fcf4f74a2ddf2c629c8394f72b9b535d09ec5c30f38249495908"
+    ],
+    "deploy048/deploy.sh": [
+      "5dd91a090a1f410baed388d83e1db361f95ea553b518ec1d44516ec0cb01f46e"
+    ],
+    "deploy048/snapshot048.sh": [
+      "59e030f04b47bb0e73b05faf5f106e2d74acfc175523e6bb8549ffdf0e430cfc"
+    ]
+  },
+  "note": "Exact observed local paths, isolated validation only. Never authorizes live adoption or deletion. Historic hashes sourced from embedded R10 archives, not the laptop. Non-collision paths are preserved and reported; unmatched or unknown historical hashes require live reconciliation.",
+  "observed_local_addition_hashes_validation_only": {
+    "deploy048/.env.production.example": "4a1a03862a2a9f3eb3772f1659c9eaff45a9f85b076db360388237fc46f6744c",
+    "deploy048/deploy.sh": "468da75ea5e14560400c0db2f2ca7b3f6086b38da1b1fceb1ec806365130ee43"
+  },
+  "reviewed_legacy_paths": {
+    "AI_DEVELOPMENT_RULES.md": [
+      "698da3ac5b274b517be97b1c3204f33793c61f3f87d7ee1fa838bd6494f23b13"
+    ],
+    "CAMPUS_WALK_034_DECISION_AND_QA_REGISTER.md": [
+      "ed51fd374fa52272ba39e356a4d29b4cc654baa64a3b10ad3949937e3962d8d9"
+    ],
+    "CAMPUS_WALK_GIGS_SOURCE_GROWTH_PLAN_034B.md": [
+      "250fedb30f251a7f787bab9343f93d9e7f054752b3bf44b9bf9249dd289119b8"
+    ],
+    "CAMPUS_WALK_MASTER_ARCHITECTURE_033.md": [
+      "2e32673aefb969c3ff1d1cab106cbe5b768ce813a2f114fba1cb2ed1d31f13a8"
+    ],
+    "CAMPUS_WALK_RELEASE_034F.txt": [
+      "a06ab194f20ea372a31ec2bfc49b3a82d0d2185d447e9e308656f16cfbe873ac"
+    ],
+    "CAMPUS_WALK_RELEASE_035B.txt": [
+      "f7ea48b9a2a836666bd28fc1945bacdcacef10d71716f3e4fec08ca45a876454"
+    ],
+    "CampusOS_Current_Project.zip": [],
+    "CampusOS_M03B_Source.zip": [],
+    "CampusOS_M03_Source.zip": [],
+    "CampusOS_UI_Files.zip": [],
+    "CampusWalk_026_M06_Gigs.apk": [],
+    "DEVELOPMENT_LOG.md": [
+      "e2c68f9e3664944f9bec2a3f64bff210ec2c1912c02ecc822ea62d34ccc4e7ef"
+    ],
+    "INSTALL_UPDATE_017.ps1": [
+      "4729b12fe1ce4cb29664a37687788311cf95cd451db079067a7fa7028ec8d08b"
+    ],
+    "backend/.env.example": [],
+    "backend/C": [
+      "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    ],
+    "backend/accounts/test_reliability_011.py.backup_20261111_235409": [
+      "0f92db5907ad45e12f0f49e4dde1a13f93c795e85b14154e72c5fcd20b476d2e"
+    ],
+    "backend/accounts/tests.py.backup_20261111_221855": [
+      "1e149df9a0e4f8a9d042a0801a2ab212a915c6cf98d091c2e152a0499def92f7"
+    ],
+    "backend/campus_gigs/templates/campus_gigs/intelligence035.html.backup_20261129_133140": [
+      "377af4a0eda5b9c161b58c520667468c826da938ab2cb8c696540c16d55c3889"
+    ],
+    "deploy/campus-gigs/campus-gigs.service": [],
+    "deploy/campus-gigs/campus-gigs.timer": [],
+    "m02_analyze_after_home.txt": [],
+    "m02_analyze_final.txt": [],
+    "m02_analyze_rerun.txt": [],
+    "m02_analyze_v2.txt": [],
+    "m02_analyze_v3.txt": [],
+    "m02_analyze_v4.txt": [],
+    "m02_analyze_verify.txt": [],
+    "m02_baseline_analyze.txt": [],
+    "m02_baseline_test.txt": [],
+    "m02_test_result.txt": [],
+    "mobile/lib/screens/home_screen.dart.backup": [
+      "f7faaeaa77d62f1ad2fac75bc8dca15d96bc45cd41406193cd10414d728ffe33"
+    ],
+    "mobile/lib/screens/profile_screen.dart.backup_20261111_235834": [
+      "3b853c6bea3f0bad8581a8cc6a5c534762d89d2001bdebcc155db54b70dc4797"
+    ],
+    "mobile/lib/services/cloud_sync.dart.backup_20261109_150612": [
+      "c58f2bedf525640294c110ffa40f2c1a17f7f8d7f121137651b663cffa6b841a"
+    ],
+    "mobile/lib/services/cloud_sync.dart.backup_20261109_150848": [
+      "1906908b6a8c89512ce84a92288f8bc2a4912542a22b94d52d0de3ebda9e1ea0"
+    ],
+    "mobile/lib/services/cloud_sync.dart.backup_20261109_151519": [
+      "27ee2cbd863a87680029c8f5043288487c665a298c71929a18c37e7ba8768dad"
+    ]
+  },
+  "version": 1
+}

@@ -77,3 +77,7 @@ Thumbs.db
 *.env
 
 *.bak
+
+# Persistent local Autopilot exclusion locks (not application source/data)
+*.cw_autopilot_m07.lock
+.cw_autopilot_test_m07.lock

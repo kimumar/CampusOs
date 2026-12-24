@@ -1,0 +1,62 @@
+[
+  {
+    "q": "If both demand rises and supply falls, then price rises; demand rises; supply falls; Therefore price rises",
+    "status": "entailed"
+  },
+  {
+    "q": "If both demand rises and supply falls, then price rises; demand rises; Therefore price rises",
+    "status": "underdetermined"
+  },
+  {
+    "q": "Both demand rises and supply falls; Therefore supply falls",
+    "status": "entailed"
+  },
+  {
+    "q": "Neither demand rises nor supply falls; Therefore it is not the case that supply falls",
+    "status": "entailed"
+  },
+  {
+    "q": "Either demand rises or supply falls but not both; demand rises; Therefore it is not the case that supply falls",
+    "status": "entailed"
+  },
+  {
+    "q": "Either demand rises or supply falls but not both; demand rises; supply falls; Therefore price rises",
+    "status": "conflict"
+  },
+  {
+    "q": "Payment clears only if funds settle; payment clears; Therefore funds settle",
+    "status": "entailed"
+  },
+  {
+    "q": "Payment clears only if funds settle; funds settle; Therefore payment clears",
+    "status": "underdetermined"
+  },
+  {
+    "q": "Course opens if and only if approval arrives; approval arrives; Therefore course opens",
+    "status": "entailed"
+  },
+  {
+    "q": "Course opens if and only if approval arrives; It is not the case that approval arrives; Therefore it is not the case that course opens",
+    "status": "entailed"
+  },
+  {
+    "q": "If demand rises, then both price rises and output rises; demand rises; Therefore output rises",
+    "status": "entailed"
+  },
+  {
+    "q": "If either demand rises or supply falls, then price rises; supply falls; Therefore price rises",
+    "status": "entailed"
+  },
+  {
+    "q": "If both demand rises and supply falls or output falls, then price rises; demand rises; Therefore price rises",
+    "status": "unsupported"
+  },
+  {
+    "q": "Both demand rises and supply falls and output falls; Therefore price rises",
+    "status": "unsupported"
+  },
+  {
+    "q": "If demand rises, then price rises; demand rises; Therefore both price rises and supply falls",
+    "status": "underdetermined"
+  }
+]

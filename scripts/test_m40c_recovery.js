@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict'),r=require('../backend/accounts/static/accounts/revision_r146.js');
+const owner='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',now=Date.parse('2026-12-13T12:00:00Z'),D=86400000,allowed=new Set(['c1']);
+const v=r.empty(owner),attempt=(id,days,correct,course='c1')=>({id,created_at:new Date(now-days*D).toISOString(),total:3,correct,results:[0,1,2].map((i)=>({question_id:'q'+i,course_id:course,topic:'Mechanics',question:'Question '+i,options:['a','b','c','d'],correct_index:0,chosen_index:i<correct?0:1,correct:i<correct}))});
+v.boxes.campus_academic_m02_v1[owner+'::m02::practice']={attempts:[attempt('a',10,3),attempt('b',2,1),attempt('c',1,0,'c2'),attempt('old',20,0)],shared_attempts:[]};
+const ctx={account:owner,modes:['assistant'],course:[{id:'c1',revision:1,payload:{code:'PHY 101',title:'Physics'}}],task:[]};
+const before=JSON.stringify(v);assert.deepEqual(r.recoveryComparisons(v,owner,now,14,allowed).get('c1'),{pairs:3,earlier_correct:3,recent_correct:1});assert.equal(r.recoveryComparisons(v,owner,now,7,allowed).size,0);assert.equal(r.recoveryComparisons(v,owner,now,14,new Set()).size,0);
+const answer=r.recoveryReview('Review my academic recovery for PHY 101',owner,ctx,v,now,14,allowed);assert.match(answer,/performance declined/);assert.match(answer,/Not official grades/);assert.match(answer,/Quick Study/);assert.match(answer,/Nothing was changed/);assert.equal(JSON.stringify(v),before);
+assert.match(r.recoveryReview('Review my academic recovery for MAT 101',owner,ctx,v,now,14,allowed),/exact course/);assert.match(r.recoveryReview('I failed my exam',owner,ctx,v,now,14,allowed),/exact course/);assert.match(r.recoveryReview('Review my academic recovery',owner,ctx,null,now,0,new Set()),/learning evidence unavailable/);assert.throws(()=>r.recoveryReview('Review my academic recovery','other',ctx,v,now,14,allowed));
+const changed=structuredClone(v);changed.boxes.campus_academic_m02_v1[owner+'::m02::practice'].attempts[1].results[0].options[0]='different';assert.equal(r.recoveryComparisons(changed,owner,now,14,allowed).get('c1').pairs,2);
+console.log('PASS: local recovery evidence, comparable questions, recency, scope, missing data, safe recommendations, no mutation.');

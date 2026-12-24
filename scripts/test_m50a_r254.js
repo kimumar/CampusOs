@@ -1,0 +1,13 @@
+'use strict';
+const assert=require('node:assert/strict'),r=require('../backend/accounts/static/accounts/logical_route_m50a.js'),ev=require('../backend/accounts/static/accounts/academic_numeric_r211.js');
+const calc=q=>r.numeric(r.plan(q,null),ev);
+assert.match(calc('calculate 2+2 and calculate result * 4 and calculate result - 1'),/16[\s\S]*15/);
+for(const q of ['calculate result * 2','calculate 3/2 and calculate result * 2','calculate 2 and calculate result / 0','calculate 2 and calculate result / 3','calculate 1000000000 and calculate result * 10','if 1 < 2 then calculate 2 and calculate result * 3'])assert.equal(calc(q),null,q);
+assert.equal(r.plan('show my coursess',null)[0].intent,'courses');
+assert.equal(r.plan('show tasks for that course',{question:'show my courses for PHY 101',generated:false,premium:false})[0].question,'show my tasks for PHY 101');
+const p=r.plan('make it 45 minutes',{question:'plan my study for tomorrow for 60 minutes from 18:00 to 20:00',generated:false,premium:false})[0];assert.equal(p.minutes,45);assert.equal(p.start,1080);assert.equal(p.end,1200);
+assert.equal(r.plan('find in my notes: entropy',null)[0].topic,'entropy');
+const row=(id,payload)=>({id,revision:1,payload});const context={course:[row('a',{code:'PHY 101',title:'Physics'}),row('b',{code:'MTH 101',title:'Math'})],task:[row('t1',{course_id:'a',title:'Physics assignment',done:false}),row('t2',{course_id:'b',title:'Math assignment',done:true})],lecture:[]};
+const text=r.records(r.plan('show my tasks for PHY101',null)[0],context);assert.match(text,/Physics assignment/);assert.doesNotMatch(text,/Math assignment/);assert.match(r.records(r.plan('show my tasks for PHY102',null)[0],context),/missing or ambiguous/);
+assert.equal(r.resolve('plan my study for tomorrow',null)[0].kind,'clarify');assert.equal(r.resolve('45 minutes',{question:'plan my study for tomorrow',intent:'autopilot',generated:false,premium:false})[0].minutes,45);assert.equal(r.resolve('45 minutes',{question:'plan my study for tomorrow',intent:'autopilot',generated:true,premium:false}),null);
+console.log('PASS M50A dependent arithmetic, bounded fuzzy labels, contextual references, explicit study windows, document lookup, scoped record projection');

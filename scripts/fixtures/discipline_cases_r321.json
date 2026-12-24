@@ -1,0 +1,178 @@
+[
+  {
+    "q": "academic case: politics-majority; seats=109, yes=55, threshold=50",
+    "status": "ok",
+    "expected": "Required votes: 55"
+  },
+  {
+    "q": "academic case: politics-majority; seats=0, yes=0, threshold=50",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: politics-majority; seats=109, yes=55, threshold=50, seats=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: ir-game; cc_a=3, cc_b=3, cd_a=0, cd_b=5, dc_a=5, dc_b=0, dd_a=1, dd_b=1",
+    "status": "ok",
+    "expected": "Pure Nash equilibria: D/D"
+  },
+  {
+    "q": "academic case: ir-game; cc_a=3, cc_b=3, cd_a=0, cd_b=5, dc_a=5, dc_b=0, dd_a=1, dd_b=1, cc_a=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: history-witness; event=1960, first=1961, second=1970, independent=1, agreement=1",
+    "status": "ok",
+    "expected": "First account lag: 1 years; second account lag: 10 years"
+  },
+  {
+    "q": "academic case: history-witness; event=1960, first=1959, second=1970, independent=1, agreement=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: history-witness; event=1960, first=1961, second=1970, independent=1, agreement=1, event=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: philosophy-definition; both=4, criterion_only=2, concept_only=1, neither=3",
+    "status": "ok",
+    "expected": "Counterexamples to necessity: 1; counterexamples to sufficiency: 2"
+  },
+  {
+    "q": "academic case: philosophy-definition; both=0, criterion_only=0, concept_only=0, neither=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: philosophy-definition; both=4, criterion_only=2, concept_only=1, neither=3, both=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: ethics-welfare; a1=10, a2=0, b1=4, b2=4",
+    "status": "ok",
+    "expected": "Total-welfare comparison: A (A=10, B=8); maximin comparison: B"
+  },
+  {
+    "q": "academic case: ethics-welfare; a1=10, a2=0, b1=4, b2=4, a1=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: sociology-strata; a1=9, n1=10, b1=80, m1=100, a2=20, n2=100, b2=1, m2=10",
+    "status": "ok",
+    "expected": "Both strata reverse the pooled association"
+  },
+  {
+    "q": "academic case: sociology-strata; a1=9, n1=0, b1=80, m1=100, a2=20, n2=100, b2=1, m2=10",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: sociology-strata; a1=9, n1=10, b1=80, m1=100, a2=20, n2=100, b2=1, m2=10, a1=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: psychology-trial; treatment=30, nt=50, control=10, nc=50, randomized=1",
+    "status": "ok",
+    "expected": "difference: 40 percentage points"
+  },
+  {
+    "q": "academic case: psychology-trial; treatment=51, nt=50, control=10, nc=50, randomized=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: psychology-trial; treatment=30, nt=50, control=10, nc=50, randomized=1, treatment=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: administration-capacity; backlog=100, arrivals=25, staff=4, rate=10, days=3",
+    "status": "ok",
+    "expected": "projected final backlog: 55"
+  },
+  {
+    "q": "academic case: administration-capacity; backlog=100, arrivals=25, staff=4, rate=10, days=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: administration-capacity; backlog=100, arrivals=25, staff=4, rate=10, days=3, backlog=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: law-elements; element1=1, element2=-1, exception=0",
+    "status": "ok",
+    "expected": "insufficient facts"
+  },
+  {
+    "q": "academic case: law-elements; element1=1, element2=2, exception=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: law-elements; element1=1, element2=-1, exception=0, element1=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: religion-comparison; a_yes=3, a_total=4, b_yes=2, b_total=8",
+    "status": "ok",
+    "expected": "difference: 50 percentage points"
+  },
+  {
+    "q": "academic case: religion-comparison; a_yes=3, a_total=0, b_yes=2, b_total=8",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: religion-comparison; a_yes=3, a_total=4, b_yes=2, b_total=8, a_yes=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: geography-density; population_a=1000, area_a=10, population_b=2000, area_b=50",
+    "status": "ok",
+    "expected": "combined density: 50 people/km\u00b2"
+  },
+  {
+    "q": "academic case: geography-density; population_a=1000, area_a=0, population_b=2000, area_b=50",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: geography-density; population_a=1000, area_a=10, population_b=2000, area_b=50, population_a=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: agriculture-water; crop_mm=50, rain_mm=15, soil_mm=10, hectares=2, efficiency=50",
+    "status": "ok",
+    "expected": "gross irrigation volume: 1000 m\u00b3"
+  },
+  {
+    "q": "academic case: agriculture-water; crop_mm=50, rain_mm=15, soil_mm=10, hectares=2, efficiency=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: agriculture-water; crop_mm=50, rain_mm=15, soil_mm=10, hectares=2, efficiency=50, crop_mm=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: ir-game; cc_a=1, cc_b=-1, cd_a=-1, cd_b=1, dc_a=-1, dc_b=1, dd_a=1, dd_b=-1",
+    "status": "ok",
+    "expected": "Pure Nash equilibria: none"
+  },
+  {
+    "q": "academic case: law-elements; element1=1, element2=1, exception=1",
+    "status": "ok",
+    "expected": "rule does not apply"
+  },
+  {
+    "q": "academic case: law-elements; element1=1, element2=1, exception=0",
+    "status": "ok",
+    "expected": "rule applies under the stipulated facts"
+  },
+  {
+    "q": "academic case: psychology-trial; treatment=1, nt=10, control=0, nc=10, randomized=0",
+    "status": "ok",
+    "expected": "undefined (zero control risk)"
+  },
+  {
+    "q": "academic case: unknown; x=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "academic case: agriculture-water; crop_mm=1e20, rain_mm=0, soil_mm=0, hectares=1, efficiency=100",
+    "status": "unsupported"
+  }
+]

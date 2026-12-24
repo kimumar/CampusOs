@@ -1,0 +1,384 @@
+{
+  "schema": 1,
+  "synthetic_workloads_only": true,
+  "trials": [
+    {
+      "id": "student_review-android-low-end-logical-1-1",
+      "kind": "student_review",
+      "environment": "android-low-end",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "logical",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-android-low-end-logical-1-2",
+      "kind": "student_review",
+      "environment": "android-low-end",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "logical",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-android-low-end-logical-1-3",
+      "kind": "student_review",
+      "environment": "android-low-end",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "logical",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-android-low-end-combined-1-1",
+      "kind": "student_review",
+      "environment": "android-low-end",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "combined",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-android-low-end-combined-1-2",
+      "kind": "student_review",
+      "environment": "android-low-end",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "combined",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-android-low-end-combined-1-3",
+      "kind": "student_review",
+      "environment": "android-low-end",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "combined",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "device-android-low-end-logical-1-1",
+      "kind": "device",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "elapsed monotonic ms, proportional set size, frame timing",
+      "load": 1
+    },
+    {
+      "id": "device-android-low-end-logical-1-2",
+      "kind": "device",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "elapsed monotonic ms, proportional set size, frame timing",
+      "load": 1
+    },
+    {
+      "id": "device-android-low-end-logical-1-3",
+      "kind": "device",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "elapsed monotonic ms, proportional set size, frame timing",
+      "load": 1
+    },
+    {
+      "id": "storage-android-low-end-logical-1-1",
+      "kind": "storage",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated fixture app data bytes before and after",
+      "load": 1
+    },
+    {
+      "id": "storage-android-low-end-logical-1-2",
+      "kind": "storage",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated fixture app data bytes before and after",
+      "load": 1
+    },
+    {
+      "id": "storage-android-low-end-logical-1-3",
+      "kind": "storage",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated fixture app data bytes before and after",
+      "load": 1
+    },
+    {
+      "id": "network-android-low-end-logical-1-1",
+      "kind": "network",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated app UID or browser request byte counters",
+      "load": 1
+    },
+    {
+      "id": "network-android-low-end-logical-1-2",
+      "kind": "network",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated app UID or browser request byte counters",
+      "load": 1
+    },
+    {
+      "id": "network-android-low-end-logical-1-3",
+      "kind": "network",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated app UID or browser request byte counters",
+      "load": 1
+    },
+    {
+      "id": "student_review-pwa-representative-logical-1-1",
+      "kind": "student_review",
+      "environment": "pwa-representative",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "logical",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-pwa-representative-logical-1-2",
+      "kind": "student_review",
+      "environment": "pwa-representative",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "logical",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-pwa-representative-logical-1-3",
+      "kind": "student_review",
+      "environment": "pwa-representative",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "logical",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-pwa-representative-combined-1-1",
+      "kind": "student_review",
+      "environment": "pwa-representative",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "combined",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-pwa-representative-combined-1-2",
+      "kind": "student_review",
+      "environment": "pwa-representative",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "combined",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "student_review-pwa-representative-combined-1-3",
+      "kind": "student_review",
+      "environment": "pwa-representative",
+      "workload": "preregistered blinded synthetic academic interaction review",
+      "arm": "combined",
+      "instrument": "independent five-item 1\u20135 rubric",
+      "load": 1
+    },
+    {
+      "id": "device-pwa-representative-logical-1-1",
+      "kind": "device",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "elapsed monotonic ms, proportional set size, frame timing",
+      "load": 1
+    },
+    {
+      "id": "device-pwa-representative-logical-1-2",
+      "kind": "device",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "elapsed monotonic ms, proportional set size, frame timing",
+      "load": 1
+    },
+    {
+      "id": "device-pwa-representative-logical-1-3",
+      "kind": "device",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "elapsed monotonic ms, proportional set size, frame timing",
+      "load": 1
+    },
+    {
+      "id": "storage-pwa-representative-logical-1-1",
+      "kind": "storage",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated fixture app data bytes before and after",
+      "load": 1
+    },
+    {
+      "id": "storage-pwa-representative-logical-1-2",
+      "kind": "storage",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated fixture app data bytes before and after",
+      "load": 1
+    },
+    {
+      "id": "storage-pwa-representative-logical-1-3",
+      "kind": "storage",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated fixture app data bytes before and after",
+      "load": 1
+    },
+    {
+      "id": "network-pwa-representative-logical-1-1",
+      "kind": "network",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated app UID or browser request byte counters",
+      "load": 1
+    },
+    {
+      "id": "network-pwa-representative-logical-1-2",
+      "kind": "network",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated app UID or browser request byte counters",
+      "load": 1
+    },
+    {
+      "id": "network-pwa-representative-logical-1-3",
+      "kind": "network",
+      "environment": "pwa-representative",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "isolated app UID or browser request byte counters",
+      "load": 1
+    },
+    {
+      "id": "scale-isolated-backend-logical-10-1",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 10
+    },
+    {
+      "id": "scale-isolated-backend-logical-10-2",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 10
+    },
+    {
+      "id": "scale-isolated-backend-logical-10-3",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 10
+    },
+    {
+      "id": "scale-isolated-backend-logical-50-1",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 50
+    },
+    {
+      "id": "scale-isolated-backend-logical-50-2",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 50
+    },
+    {
+      "id": "scale-isolated-backend-logical-50-3",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 50
+    },
+    {
+      "id": "scale-isolated-backend-logical-100-1",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 100
+    },
+    {
+      "id": "scale-isolated-backend-logical-100-2",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 100
+    },
+    {
+      "id": "scale-isolated-backend-logical-100-3",
+      "kind": "scale",
+      "environment": "isolated-backend",
+      "workload": "fixed synthetic deterministic request batch",
+      "arm": "logical",
+      "instrument": "arrival/completion/error/rejection trace and latency histogram samples",
+      "load": 100
+    },
+    {
+      "id": "battery-android-low-end-logical-1-1",
+      "kind": "battery",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "unplugged device charge counter microamp-hours",
+      "load": 1
+    },
+    {
+      "id": "battery-android-low-end-logical-1-2",
+      "kind": "battery",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "unplugged device charge counter microamp-hours",
+      "load": 1
+    },
+    {
+      "id": "battery-android-low-end-logical-1-3",
+      "kind": "battery",
+      "environment": "android-low-end",
+      "workload": "fixed synthetic local academic workflows",
+      "arm": "logical",
+      "instrument": "unplugged device charge counter microamp-hours",
+      "load": 1
+    }
+  ]
+}

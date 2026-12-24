@@ -1,0 +1,98 @@
+name: Campus Walk Reliability M19
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: campuswalk-m19-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Scan complete available Git history and current tree (redacted)
+        shell: bash
+        run: |
+          set -euo pipefail
+          image=ghcr.io/gitleaks/gitleaks:v8.30.1@sha256:b109bc5f8f76a38196a3e413704fc5b9e3c32360bce4e4b603bd6f45b3721dbb
+          docker pull "$image"
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$image" git --log-opts=--all --config /repo/.gitleaks.toml --redact=100 --no-banner /repo
+          docker run --rm --network none --user "$(id -u):$(id -g)" -v "$PWD:/repo:ro" "$image" dir --config /repo/.gitleaks.toml --redact=100 --no-banner /repo
+  isolated-backend:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CW_REVIEWED_ZAP_IMAGE: ${{ vars.CW_REVIEWED_ZAP_IMAGE }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Verify required reviewed ZAP pin
+        run: python -c 'import os,sys; sys.path.insert(0,"scripts"); from m19_acceptance_r18 import pinned_zap; pinned_zap(os.environ["CW_REVIEWED_ZAP_IMAGE"])'
+      - name: Install locked dependencies
+        working-directory: backend
+        run: |
+          python ../scripts/dependency_lock_m08.py requirements.txt requirements-linux-x86_64.lock --check-versions
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-linux-x86_64.lock
+          python -m pip check
+      - name: Synthetic fixture, regression and scanner acceptance
+        shell: bash
+        run: |
+          set -euo pipefail
+          scratch=$(mktemp -d)
+          trap 'if [ -n "${server:-}" ]; then kill "$server" 2>/dev/null || true; fi; rm -rf "$scratch"' EXIT
+          # env -i means repository or runner credentials cannot reach Django.
+          clean=(env -i PATH="$PATH" HOME="$scratch" DJANGO_DEBUG=1 DJANGO_SECRET_KEY=synthetic-m19-ci-only DJANGO_ALLOWED_HOSTS=127.0.0.1,localhost DATABASE_URL="sqlite:///$scratch/fixture.sqlite3" EMAIL_BACKEND=django.core.mail.backends.locmem.EmailBackend CWIC_CANDIDATE_ENABLED=1 CW_TRUST_ENABLED=0 DJANGO_SETTINGS_MODULE=config.settings CW_STATE_DIR="$scratch/state" CW_MEDIA_ROOT="$scratch/media" CW_STATIC_ROOT="$scratch/static" PYTHONDONTWRITEBYTECODE=1)
+          cd backend
+          "${clean[@]}" python manage.py check
+          "${clean[@]}" python manage.py migrate --noinput
+          "${clean[@]}" python manage.py test accounts.test_reliability_m19 accounts.test_sponsor_invoice_r14_runtime accounts.test_m15_m19_r38_runtime --verbosity 2
+          "${clean[@]}" python -c 'import sys,runpy; sys.path.insert(0,"."); runpy.run_path("../scripts/m19/seed_fixture.py",run_name="__main__")' "$scratch"
+          "${clean[@]}" python manage.py runserver 127.0.0.1:18765 --noreload > "$scratch/server.log" 2>&1 &
+          server=$!
+          for i in {1..60}; do if curl -fsS http://127.0.0.1:18765/health/ >/dev/null; then break; fi; sleep 1; done
+          curl -fsS http://127.0.0.1:18765/health/ >/dev/null
+          cd ..
+          # Local-only tools; no cloud runs or arbitrary target input.
+          docker run --rm --network host -e K6_NO_USAGE_REPORT=true --user "$(id -u):$(id -g)" -v "$scratch/tokens.json:/fixtures/tokens.json:ro" -v "$PWD/scripts/m19:/suite:ro" ghcr.io/grafana/k6:1.5.0-with-browser@sha256:fa2d06eee516aa1b4ce125f71e19a655c1a0b29c9b1f1f2ea683b26ed504a82c run /suite/backend_smoke.js
+          # No mutable tag fallback. Review the digest with the manual review workflow.
+          python -c 'import sys; sys.path.insert(0,"scripts"); from m19_acceptance_r18 import pinned_zap; pinned_zap(sys.argv[1])' "$CW_REVIEWED_ZAP_IMAGE"
+          docker pull "$CW_REVIEWED_ZAP_IMAGE"
+          docker run --rm --network host "$CW_REVIEWED_ZAP_IMAGE" zap-baseline.py -t http://127.0.0.1:18765 -m 1 -T 5
+
+  commit-evidence:
+    if: always()
+    needs: [gitleaks, isolated-backend]
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GITLEAKS_RESULT: ${{ needs.gitleaks.result }}
+      ISOLATED_BACKEND_RESULT: ${{ needs.isolated-backend.result }}
+    steps:
+      - name: Produce allowlisted commit-level CI summary
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json,os
+          result={"schema":1,"scope":"commit_ci_only","commit":os.environ["GITHUB_SHA"],"run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],"gitleaks":os.environ["GITLEAKS_RESULT"],"isolated_backend":os.environ["ISOLATED_BACKEND_RESULT"],"installation_authorized":False,"production_authorized":False}
+          with open("m19-commit-summary.json","w") as f:json.dump(result,f,indent=2)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: m19-commit-summary
+          path: m19-commit-summary.json
+          retention-days: 3
+          if-no-files-found: error
+      - name: Require successful CI dependencies
+        run: test "$GITLEAKS_RESULT" = success && test "$ISOLATED_BACKEND_RESULT" = success

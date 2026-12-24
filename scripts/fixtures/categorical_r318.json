@@ -1,0 +1,17 @@
+[
+{"q":"All mammals are animals; All whales are mammals; Therefore all whales are animals.","status":"entailed"},
+{"q":"No mammals are reptiles. Some whales are mammals. Therefore some whales are not reptiles.","status":"entailed"},
+{"q":"All mammals are animals; Therefore some mammals are animals.","status":"underdetermined"},
+{"q":"All mammals are animals; Some mammals are animals; Therefore no mammals are animals.","status":"opposed"},
+{"q":"All mammals are animals; No mammals are animals; Some mammals are animals; Therefore all mammals are animals.","status":"conflict"},
+{"q":"Some animals are mammals; Some animals are birds; Therefore some mammals are birds.","status":"underdetermined"},
+{"q":"Some citizens are not voters; All students are voters; Therefore some citizens are not students.","status":"entailed"},
+{"q":"No acids are bases; Some solutions are acids; Therefore some solutions are bases.","status":"underdetermined"},
+{"q":"All metals are conductors; Therefore all conductors are metals.","status":"underdetermined"},
+{"q":"No squares are circles; Therefore no circles are squares.","status":"entailed"},
+{"q":"Some animals are mammals; Therefore some mammals are animals.","status":"entailed"},
+{"q":"All birds are animals; All birds are not mammals; Therefore no birds are mammals.","status":"unsupported"},
+{"q":"All citizens are taxpayers or students; Therefore all citizens are taxpayers.","status":"unsupported"},
+{"q":"syllogism: Some dogs are animals; Therefore some dogs are not animals.","status":"underdetermined"},
+{"q":"All a are b; All b are c; All c are d; All d are e; All e are f; All f are g; All g are h; All h are i; Therefore all a are i.","status":"unsupported"}
+]

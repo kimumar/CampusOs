@@ -1,0 +1,196 @@
+[
+  {
+    "q": "logic: a -> b; a; c; therefore b",
+    "status": "entailed",
+    "core": [
+      1,
+      2
+    ],
+    "essential": [
+      1,
+      2
+    ],
+    "follow": "What if premise 2 were false?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "logic: a; !a; b; therefore c",
+    "status": "conflict",
+    "core": [
+      1,
+      2
+    ],
+    "essential": [
+      1,
+      2
+    ],
+    "follow": "What if premise 2 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "logic: a; a; therefore a",
+    "status": "entailed",
+    "core": [
+      2
+    ],
+    "essential": [],
+    "follow": "What if premise 1 were false?",
+    "hypothetical": "conflict"
+  },
+  {
+    "q": "logic: !a; b; therefore a",
+    "status": "opposed",
+    "core": [
+      1
+    ],
+    "essential": [
+      1
+    ],
+    "follow": "What if premise 1 were false?",
+    "hypothetical": "entailed"
+  },
+  {
+    "q": "logic: a; therefore b | !b",
+    "status": "entailed",
+    "core": [],
+    "essential": [],
+    "follow": "What if premise 1 is removed?",
+    "hypothetical": "entailed"
+  },
+  {
+    "q": "logic: a; therefore b",
+    "status": "underdetermined",
+    "core": null,
+    "essential": [],
+    "follow": "What if premise 1 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "Given that if pressure rises, then volume falls. Pressure rises. Can we conclude that volume falls?",
+    "status": "entailed",
+    "core": [
+      1,
+      2
+    ],
+    "essential": [
+      1,
+      2
+    ],
+    "follow": "What if premise 2 were false?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "If demand rises, then price rises; price rises; Does it follow that demand rises?",
+    "status": "underdetermined",
+    "core": null,
+    "essential": [],
+    "follow": "What if premise 2 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "Both demand rises and supply falls; Is it necessarily true that supply falls?",
+    "status": "entailed",
+    "core": [
+      1
+    ],
+    "essential": [
+      1
+    ],
+    "follow": "What if premise 1 were false?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "Either demand rises or supply falls but not both; demand rises; supply falls; Does it follow that price rises?",
+    "status": "conflict",
+    "core": [
+      1,
+      2,
+      3
+    ],
+    "essential": [
+      1,
+      2,
+      3
+    ],
+    "follow": "What if premise 1 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "If both demand rises and supply falls or output rises, then price rises; Can we conclude that price rises?",
+    "status": "unsupported"
+  },
+  {
+    "q": "If every student studies, then grades improve; Does it follow that grades improve?",
+    "status": "unsupported"
+  },
+  {
+    "q": "Price rises if demand rises; demand rises; Does it follow that price rises?",
+    "status": "entailed",
+    "core": [
+      1,
+      2
+    ],
+    "essential": [
+      1,
+      2
+    ],
+    "follow": "What if premise 2 were false?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "Course opens provided that approval arrives; course opens; Can we conclude that approval arrives?",
+    "status": "underdetermined",
+    "core": null,
+    "essential": [],
+    "follow": "What if premise 2 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "Output rises as long as inputs increase; inputs increase; Therefore output rises",
+    "status": "entailed",
+    "core": [
+      1,
+      2
+    ],
+    "essential": [
+      1,
+      2
+    ],
+    "follow": "What if premise 1 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "It is false that both demand rises and supply falls; demand rises; Therefore it is not true that supply falls",
+    "status": "entailed",
+    "core": [
+      1,
+      2
+    ],
+    "essential": [
+      1,
+      2
+    ],
+    "follow": "What if premise 1 is removed?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "It isn't the case that either demand rises or supply falls; Therefore it is false that demand rises",
+    "status": "entailed",
+    "core": [
+      1
+    ],
+    "essential": [
+      1
+    ],
+    "follow": "What if premise 1 were false?",
+    "hypothetical": "underdetermined"
+  },
+  {
+    "q": "It is false that price rises if demand rises; Therefore price rises",
+    "status": "unsupported"
+  },
+  {
+    "q": "If demand rises, then price rises provided that supply falls; Therefore price rises",
+    "status": "unsupported"
+  }
+]

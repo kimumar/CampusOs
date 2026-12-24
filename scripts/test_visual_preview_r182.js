@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {validate,render}=require('../backend/accounts/static/accounts/visual_preview_r182.js');
+const base={version:1,title:'Cell structure',width:100,height:100,objects:[{kind:'circle',color:'ink',x:50,y:50,radius:25},{kind:'text',color:'blue',x:10,y:15,text:'Nucleus & membrane'}]};
+assert.deepEqual(validate(base),base);
+const doc={createElementNS(ns,name){assert.equal(ns,'http://www.w3.org/2000/svg');return {name,attrs:{},children:[],setAttribute(k,v){this.attrs[k]=v;},append(child){this.children.push(child);}};}};
+const svg=render(base,doc);assert.equal(svg.name,'svg');assert.equal(svg.children[3].textContent,'Nucleus & membrane');assert.equal(svg.children[2].attrs.cx,'50');
+for(const o of [{kind:'script',color:'ink'},{...base.objects[0],onload:'alert(1)'},{...base.objects[0],x:NaN},{...base.objects[0],x:1},{...base.objects[1],text:'<script>'},{...base.objects[1],text:'https://example.com'},{...base.objects[1],color:'__proto__'}])assert.throws(()=>validate({...base,objects:[o]}));
+assert.throws(()=>validate({...base,width:9000}));assert.throws(()=>validate({...base,objects:Array(129).fill(base.objects[0])}));
+console.log('Visual preview: valid typed DOM and unsafe input rejection passed.');

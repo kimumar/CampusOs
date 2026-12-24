@@ -1,0 +1,28 @@
+'use strict';
+const assert=require('node:assert/strict'), c=require('node:crypto').webcrypto;
+const v=require('../backend/accounts/static/accounts/study_material_r143.js');
+const scope='a'.repeat(64), id='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', id2='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+(async()=>{
+ const empty={version:1,scope,notes:[]}, bytes=new TextEncoder().encode('%PDF-1.4\nsynthetic');
+ let s=v.addDocument(empty,id,'Lecture.pdf',bytes);assert.equal(s.documents[0].academic,false);assert.equal(v.addDocument(s,id2,'duplicate.pdf',bytes),s);assert.deepEqual(v.documentExcerpts(s,scope,'momentum'),[]);assert.throws(()=>v.prepareDocument(s,id,1,'Momentum'));
+ s=v.classifyDocument(s,id,1,true,'PHY101');assert.throws(()=>v.prepareDocument(s,id,1,'Momentum'));
+ const text='Background '.repeat(35)+'Momentum equals mass times velocity. Momentum is conserved in an isolated system.';
+ s=v.prepareDocument(s,id,2,text);assert(v.readyDocument(s.documents[0]));const hits=v.documentExcerpts(s,scope,'momentum',{course:'PHY101'});assert(hits.length);assert(hits[0].text.includes('Momentum'));assert.equal(hits[0].text,text.slice(hits[0].start,hits[0].end));assert(hits[0].text.length<=240);assert.deepEqual(v.documentExcerpts(s,scope,'momentum',{course:'PHY102'}),[]);assert.throws(()=>v.documentExcerpts(s,'b'.repeat(64),'momentum'));assert.deepEqual(v.documentExcerpts(s,scope,'nonexistent'),[]);
+ const damaged=structuredClone(s);damaged.documents[0].index.chunks[0].end=999999;assert.deepEqual(v.documentExcerpts(damaged,scope,'momentum'),[]);const rebuilt=v.prepareDocument(damaged,id,3,text);assert(v.readyDocument(rebuilt.documents[0]));
+ const salt=c.getRandomValues(new Uint8Array(16)),password='synthetic private passphrase',key=await v.derive(password,salt,c),sealed=await v.seal(s,scope,key,salt,c);assert(!sealed.includes('Momentum'));assert.deepEqual((await v.open(sealed,scope,password,c)).data,s);await assert.rejects(()=>v.open(sealed,'b'.repeat(64),password,c));
+ const backup=v.notesOnly(s);assert(!JSON.stringify(backup).includes('Momentum'));assert(!('documents' in backup));assert.deepEqual(v.restoreNotes(s,backup).documents,s.documents);assert.throws(()=>v.restoreNotes(s,s));
+ s=v.classifyDocument(s,id,3,false,'PHY101');assert.equal(s.documents[0].text,'');assert.equal(s.documents[0].index,null);assert.deepEqual(v.documentExcerpts(s,scope,'momentum'),[]);assert.throws(()=>v.deleteDocument(s,id,3));s=v.deleteDocument(s,id,4);assert.equal(s.documents.length,0);
+ assert.throws(()=>v.addDocument(empty,id,'large',new Uint8Array(v.MAX_DOCUMENT+1)));assert.throws(()=>v.addDocument(empty,id,'bad',new Uint8Array(100)));const png=new Uint8Array(24);png.set([137,80,78,71,13,10,26,10]);png.set([73,72,68,82],12);const view=new DataView(png.buffer);view.setUint32(16,100);view.setUint32(20,100);assert.equal(v.addDocument(empty,id,'image.png',png).documents[0].kind,'png');view.setUint32(16,100000);assert.throws(()=>v.addDocument(empty,id,'huge.png',png));
+ console.log('PASS: local documents default deny, deduplication, revision checks, bounded indexed retrieval, provenance, course/account isolation, corruption and rebuild, encrypted vault, backup exclusion, revoke/delete, image and size limits.');
+})().catch(e=>{console.error(e);process.exitCode=1;});
+// Exercise the actual temporary recall consumer with simulated DOM and scope GET.
+const vm=require('node:vm'),fs=require('node:fs');
+(async()=>{
+ const map=new Map(),listeners={},winEvents={};const el=id=>{if(!map.has(id))map.set(id,{value:'',textContent:'',hidden:false,isConnected:true,dataset:{},addEventListener(k,f){listeners[id+':'+k]=f;}});return map.get(id);};
+ const doc={getElementById:el,visibilityState:'visible',addEventListener(){}};el('cw-r-document-panel').dataset.scopeUrl='/scope';el('cw-revision').dataset={owner:'owner',expiry:String(Date.now()/1000+600)};
+ const key='cw.notes.r143.'+scope;let raw='encrypted',valid=true,requests=[];let data=v.addDocument({version:1,scope,notes:[]},id,'Physics.pdf',new TextEncoder().encode('%PDF-1.4\nsource'));data=v.classifyDocument(data,id,1,true,'');data=v.prepareDocument(data,id,2,'Momentum equals mass times velocity.');
+ const window={CWNotesR162:{open:async()=>({data}),documentExcerpts:v.documentExcerpts},cwCheckStudyAccessR155:async()=>{},addEventListener(k,f){winEvents[k]=f;},setTimeout(){}};
+ vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../backend/accounts/static/accounts/revision_document_r214.js'),'utf8'),{window,document:doc,navigator:{onLine:true},crypto:c,localStorage:{getItem(k){return k===key?raw:null;}},fetch:async(url,opt)=>{requests.push([url,opt]);return {ok:valid,json:async()=>({account:'owner',scope,course_ids:[]})};},Date,Error});
+ const click=id=>listeners['cw-r-document-'+id+':click']();const input=()=>{el('cw-r-document-topic').value='momentum';el('cw-r-document-password').value='passphrase';};const settle=()=>new Promise(r=>setTimeout(r,10));
+ input();click('find');await settle();assert.match(el('cw-r-document-prompt').textContent,/Recall from memory/);await click('reveal');assert.match(el('cw-r-document-reference').textContent,/Momentum equals/);raw='changed';winEvents.storage({key});assert.equal(el('cw-r-document-reference').textContent,'');input();click('find');await settle();valid=false;await click('reveal');assert.equal(el('cw-r-document-reference').textContent,'');assert(requests.every(([url,opt])=>url==='/scope'&&!opt.body&&!opt.method));console.log('PASS: actual temporary Smart Recall consumer: scope GET only, local source reveal, storage invalidation and denied fresh access.');
+})().catch(e=>{console.error(e);process.exitCode=1;});

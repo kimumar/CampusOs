@@ -1,0 +1,1854 @@
+[
+  {
+    "name": "safe math glyphs and XML escaped ampersand",
+    "valid": true,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "script",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "script",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "handler",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2",
+          "onload": "alert(1)"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "url",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "https://example.test"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "markup",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "<svg>"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "palette",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "url(test)",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "foreign object",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "foreignObject",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "boolean coordinate",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": true,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "outside",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 101,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "extra key",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2",
+          "href": "test"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "prototype key",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2",
+          "__proto__": {
+            "kind": "line"
+          }
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+0",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u0000Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+AD",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u00adY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+600",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u0600Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+61C",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u061cY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+180E",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u180eY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+2028",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u2028Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+2029",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u2029Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+202E",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u202eY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+2064",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u2064Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+2067",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\u2067Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+FFF9",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ufff9Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+110BD",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ud804\udcbdY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+1343F",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ud80d\udc3fY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+1BCA0",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ud82f\udca0Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+1D173",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ud834\udd73Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+E0001",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\udb40\udc01Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+E007F",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\udb40\udc7fY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+FDD0",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ufdd0Y"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+FFFF",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\uffffY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsafe unicode U+1FFFE",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "X\ud83f\udffeY"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "unknown field",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ],
+      "script": "run"
+    }
+  },
+  {
+    "name": "invalid size",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 2049,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  },
+  {
+    "name": "raw svg",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": "<svg/>"
+    }
+  },
+  {
+    "name": "objects cap",
+    "valid": false,
+    "spec": {
+      "version": 1,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        }
+      ]
+    }
+  },
+  {
+    "name": "unsupported version",
+    "valid": false,
+    "spec": {
+      "version": 3,
+      "title": "Mass & force",
+      "width": 100,
+      "height": 100,
+      "description": "Example only",
+      "objects": [
+        {
+          "kind": "text",
+          "color": "ink",
+          "x": 10,
+          "y": 20,
+          "text": "\ud835\udc65\u00b2 + \u03b1 & \u03b2"
+        },
+        {
+          "kind": "circle",
+          "color": "blue",
+          "x": 50,
+          "y": 50,
+          "radius": 20
+        }
+      ]
+    }
+  }
+]

@@ -1,0 +1,498 @@
+[
+  {
+    "q": "solve 2*x+3=7",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      2
+    ]
+  },
+  {
+    "q": "solve 2x + 3 = x + 8",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      5
+    ]
+  },
+  {
+    "q": "solve -x = 2",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      -2
+    ]
+  },
+  {
+    "q": "solve x^2-5*x+6=0",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      2,
+      3
+    ]
+  },
+  {
+    "q": "solve x\u00b2=9",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      -3,
+      3
+    ]
+  },
+  {
+    "q": "solve x^2+2*x+1=0",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      -1
+    ]
+  },
+  {
+    "q": "solve x^2-x=0",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      0,
+      1
+    ]
+  },
+  {
+    "q": "solve 0.5x=1",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      2
+    ]
+  },
+  {
+    "q": "solve x^2+1000000000000*x+1=0",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      -1000000000000.0,
+      -1e-12
+    ]
+  },
+  {
+    "q": "solve 2x^0+x=4",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      2
+    ]
+  },
+  {
+    "q": "solve X=2",
+    "status": "ok",
+    "kind": "roots",
+    "values": [
+      2
+    ]
+  },
+  {
+    "q": "solve x^2+1=0",
+    "status": "no_real"
+  },
+  {
+    "q": "solve 2x=2x+1",
+    "status": "no_real"
+  },
+  {
+    "q": "solve 2x=2x",
+    "status": "all_real"
+  },
+  {
+    "q": "solve 0=0",
+    "status": "all_real"
+  },
+  {
+    "q": "simplify 3*x+2*x-4+2",
+    "status": "ok",
+    "kind": "polynomial",
+    "values": [
+      -2,
+      5,
+      0
+    ]
+  },
+  {
+    "q": "simplify 3x^2-x^2+x-x",
+    "status": "ok",
+    "kind": "polynomial",
+    "values": [
+      0,
+      0,
+      2
+    ]
+  },
+  {
+    "q": "simplify x-x",
+    "status": "ok",
+    "kind": "polynomial",
+    "values": [
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "q": "simplify 1000000000000x+0.00001x-1000000000000x",
+    "status": "ok",
+    "kind": "polynomial",
+    "values": [
+      0,
+      1e-05,
+      0
+    ]
+  },
+  {
+    "q": "mean of 1,2,3",
+    "status": "ok",
+    "kind": "mean",
+    "value": 2
+  },
+  {
+    "q": "median of 4,2,3,1",
+    "status": "ok",
+    "kind": "median",
+    "value": 2.5
+  },
+  {
+    "q": "median of -4,0,9",
+    "status": "ok",
+    "kind": "median",
+    "value": 0
+  },
+  {
+    "q": "mode of 3,2,3,2,1",
+    "status": "ok",
+    "kind": "modes",
+    "values": [
+      2,
+      3
+    ]
+  },
+  {
+    "q": "mode of 1,2,3",
+    "status": "ok",
+    "kind": "modes",
+    "values": []
+  },
+  {
+    "q": "mode of 2,2,2",
+    "status": "ok",
+    "kind": "modes",
+    "values": [
+      2
+    ]
+  },
+  {
+    "q": "sum of -1000000000000,0.00001,1000000000000",
+    "status": "ok",
+    "kind": "sum",
+    "value": 1e-05
+  },
+  {
+    "q": "range of -5,4,2",
+    "status": "ok",
+    "kind": "range",
+    "value": 9
+  },
+  {
+    "q": "sample variance of [1,2,3]",
+    "status": "ok",
+    "kind": "sample variance",
+    "value": 1
+  },
+  {
+    "q": "population variance of 1,2,3",
+    "status": "ok",
+    "kind": "population variance",
+    "value": 0.6666666666666666
+  },
+  {
+    "q": "sample standard deviation of 1,2,3",
+    "status": "ok",
+    "kind": "sample standard deviation",
+    "value": 1
+  },
+  {
+    "q": "population standard deviation of 2,4",
+    "status": "ok",
+    "kind": "population standard deviation",
+    "value": 1
+  },
+  {
+    "q": "population variance of 3",
+    "status": "ok",
+    "kind": "population variance",
+    "value": 0
+  },
+  {
+    "q": "mean of 1e2, -2.5e1",
+    "status": "ok",
+    "kind": "mean",
+    "value": 37.5
+  },
+  {
+    "q": "mean of 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "status": "ok",
+    "kind": "mean",
+    "value": 1
+  },
+  {
+    "q": "matrix add [[1,2],[3,4]] by [[2,3],[4,5]]",
+    "status": "ok",
+    "kind": "matrix",
+    "values": [
+      [
+        3,
+        5
+      ],
+      [
+        7,
+        9
+      ]
+    ]
+  },
+  {
+    "q": "matrix subtract [[1,2]] by [[3,4]]",
+    "status": "ok",
+    "kind": "matrix",
+    "values": [
+      [
+        -2,
+        -2
+      ]
+    ]
+  },
+  {
+    "q": "matrix multiply [[1,2],[3,4]] by [[2],[1]]",
+    "status": "ok",
+    "kind": "matrix",
+    "values": [
+      [
+        4
+      ],
+      [
+        10
+      ]
+    ]
+  },
+  {
+    "q": "matrix multiply [[1,2,3]] by [[1,2],[3,4],[5,6]]",
+    "status": "ok",
+    "kind": "matrix",
+    "values": [
+      [
+        22,
+        28
+      ]
+    ]
+  },
+  {
+    "q": "matrix transpose [[1,2,3],[4,5,6]]",
+    "status": "ok",
+    "kind": "matrix",
+    "values": [
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ]
+  },
+  {
+    "q": "matrix determinant [[1,2],[3,4]]",
+    "status": "ok",
+    "kind": "determinant",
+    "value": -2
+  },
+  {
+    "q": "matrix determinant [[6,1,1],[4,-2,5],[2,8,7]]",
+    "status": "ok",
+    "kind": "determinant",
+    "value": -306
+  },
+  {
+    "q": "matrix determinant [[2,4],[1,2]]",
+    "status": "ok",
+    "kind": "determinant",
+    "value": 0
+  },
+  {
+    "q": "matrix determinant [[5]]",
+    "status": "ok",
+    "kind": "determinant",
+    "value": 5
+  },
+  {
+    "q": "solve x^3=8",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve x/2=4",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve 2x+3",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve x=1=2",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve x+",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve 2 3x=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve x+(2)=3",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve 1e5x=2",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve 1000000000001x=2",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve x^2-2*x+1.000000000000001=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "simplify x+alert(1)",
+    "status": "unsupported"
+  },
+  {
+    "q": "simplify x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x+x",
+    "status": "unsupported"
+  },
+  {
+    "q": "sample variance of 1",
+    "status": "unsupported"
+  },
+  {
+    "q": "mean of []",
+    "status": "unsupported"
+  },
+  {
+    "q": "mean of 1,",
+    "status": "unsupported"
+  },
+  {
+    "q": "mean of 1,NaN",
+    "status": "unsupported"
+  },
+  {
+    "q": "mean of 1e999",
+    "status": "unsupported"
+  },
+  {
+    "q": "mean of 1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix add [[1]] by [[2,3]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix multiply [[1,2]] by [[3,4]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix determinant [[1,2]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[1],[2,3]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[true]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[\"2\"]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[1,2,3,4]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[1],[2],[3],[4]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix determinant [[]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix multiply [[1]] by [[1]] by [[1]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[1e999]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[1000000000001]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix transpose [[1111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111111]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "Show my courses",
+    "status": null
+  },
+  {
+    "q": "Explain photosynthesis",
+    "status": null
+  },
+  {
+    "q": "mean of life",
+    "status": null
+  },
+  {
+    "q": "solve differential equation",
+    "status": null
+  },
+  {
+    "q": "matrix theory",
+    "status": null
+  },
+  {
+    "q": "mean of 1e-999,2",
+    "status": "unsupported"
+  },
+  {
+    "q": "mean of 1e-13,2",
+    "status": "unsupported"
+  },
+  {
+    "q": "matrix determinant [[1e-999]]",
+    "status": "unsupported"
+  },
+  {
+    "q": "solve 0.0000000000001x=1",
+    "status": "unsupported"
+  }
+]

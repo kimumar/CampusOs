@@ -1,0 +1,141 @@
+name: Campus Walk CI (056.12A)
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      build_apk:
+        description: "Explicitly request Android APK"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: campuswalk-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Django / PostgreSQL
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: campus_ci
+          POSTGRES_PASSWORD: campus_ci_only
+          POSTGRES_DB: campus_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U campus_ci -d campus_ci"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DJANGO_DEBUG: '1'
+      DJANGO_SECRET_KEY: github-ci-ephemeral-not-for-production-only
+      DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+      DATABASE_URL: postgresql://campus_ci:campus_ci_only@127.0.0.1:5432/campus_ci
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+      - name: Install dependencies
+        run: |
+          python ../scripts/dependency_lock_m08.py requirements.txt requirements-linux-x86_64.lock --check-versions
+          python -m pip install --require-hashes --only-binary=:all: -r requirements-linux-x86_64.lock
+          python -m pip check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Portable AI, financial and security regression gate
+        run: python -B ../scripts/run_portable_acceptance_r343.py
+      - name: Django system checks
+        run: python manage.py check
+      - name: Verify migrations have no model changes pending
+        run: python manage.py makemigrations --check --dry-run
+      - name: Migrate temporary test database
+        run: python manage.py migrate --noinput
+      - name: Run Django tests
+        run: python manage.py test --verbosity 2
+      - name: Synthetic PostgreSQL transfer acceptance (disposable database)
+        env:
+          CW_REHEARSAL_POSTGRES_URL: postgresql://campus_ci:campus_ci_only@127.0.0.1:5432/cw_rehearsal_ci_fixture
+        run: |
+          python -c "import os,psycopg; c=psycopg.connect(os.environ['DATABASE_URL'],autocommit=True); c.execute('CREATE DATABASE cw_rehearsal_ci_fixture'); c.close()"
+          python -B ../scripts/postgres_transfer_ci_m08.py
+
+  flutter:
+    name: Flutter analysis / tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+      - name: Install dependencies
+        run: |
+          flutter pub get --enforce-lockfile
+          python ../scripts/flutter_lock_m08.py pubspec.lock
+          git diff --exit-code -- pubspec.lock
+      - name: Whole Dart source preflight
+        run: python ../scripts/dart_source_audit_r91.py .
+      - name: Parse all application and test Dart files (no writes)
+        run: dart format --output=none lib test
+      - name: Static analysis
+        run: flutter analyze --no-pub
+      - name: Flutter tests
+        run: flutter test --no-pub
+
+  android-debug:
+    needs: flutter
+    name: Android unsigned debug build (manual)
+    if: github.event_name == 'workflow_dispatch' && inputs.build_apk == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: true
+      - name: Configure Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: |
+          flutter pub get --enforce-lockfile
+          python ../scripts/flutter_lock_m08.py pubspec.lock
+          git diff --exit-code -- pubspec.lock
+      - name: Build debug APK (not distributable release)
+        run: flutter build apk --debug --no-pub
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: campuswalk-05612a-debug-apk
+          path: mobile/build/app/outputs/flutter-apk/app-debug.apk
+          retention-days: 3

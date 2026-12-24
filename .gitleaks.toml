@@ -1,0 +1,14 @@
+title = "Campus Walk secret protection"
+[extend]
+useDefault = true
+[[rules]]
+id = "campuswalk-paystack-secret"
+description = "Paystack secret key"
+regex = '''\bsk_(?:live|test)_[A-Za-z0-9]{20,}\b'''
+keywords = ["sk_live_", "sk_test_"]
+[[rules]]
+id = "campuswalk-explicit-secret"
+description = "Explicit Campus Walk credential assignment"
+regex = '''(?i)\b(?:DJANGO_SECRET_KEY|CW_GOOGLE_RTDN_ENCRYPTION_KEY|PAYSTACK_SECRET_KEY|CW_TRUST_PRIVATE_KEY|KEYSTORE_PASSWORD)\b[\s"']*[:=][\s"']+([A-Za-z0-9+/=_-]{24,})'''
+secretGroup = 1
+keywords = ["DJANGO_SECRET_KEY", "CW_GOOGLE_RTDN_ENCRYPTION_KEY", "PAYSTACK_SECRET_KEY", "CW_TRUST_PRIVATE_KEY", "KEYSTORE_PASSWORD"]

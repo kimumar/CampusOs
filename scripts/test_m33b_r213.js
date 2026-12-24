@@ -1,0 +1,11 @@
+'use strict';
+const assert=require('node:assert/strict');
+const v=require('../backend/accounts/static/accounts/chat_vault_r161.js');
+const a='aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa',b='bbbbbbbb-bbbb-bbbb-bbbb-bbbbbbbbbbbb';
+let s=v.newChat(v.empty(a),b,'Mechanics',1);
+const t={question:'Momentum revision',answer:'Momentum equals mass times velocity.',intent:null,destination:null,premium:false,generated:true,minutes:null,created:2};
+s=v.append(s,b,t,2);s=v.append(s,b,{...t,generated:false,intent:'financial_subscription',question:'Momentum payment secret',answer:'secret'},3);s=v.append(s,b,{...t,generated:false,intent:'gigs',premium:true,answer:v.CAREER_PLACEHOLDER},4);
+const notes=[{title:'Lecture 1',text:'a'.repeat(600)+'Momentum is conserved.',deleted:false},{title:'Deleted',text:'Momentum removed',is_deleted:true},{title:'Source PDF',text:'Momentum source text',source_kind:'material'}];
+let hits=v.recall(s,a,'momentum',notes);assert.equal(hits.length,3);assert.match(hits[0],/Smart Note.*Lecture 1/);assert.match(hits[0],/Momentum is conserved/);assert.match(hits[1],/Library material/);assert.match(hits[2],/unverified draft/);assert(!hits.join().includes('secret'));assert(!hits.join().includes('removed'));assert(!hits.join().includes(v.CAREER_PLACEHOLDER));assert(hits.every(x=>x.length<=405));
+assert.throws(()=>v.recall(s,b,'momentum',notes));assert.throws(()=>v.recall(s,a,'x'));assert.throws(()=>v.recall(s,a,'x'.repeat(101)));assert.equal(v.recall(v.remove(s,b),a,'momentum',[]).length,0);assert.equal(v.recall(s,a,'momentum',Array.from({length:20},(_,i)=>({title:'Note '+i,text:'momentum'}))).length,5);assert.equal(v.recall(s,a,'not found',[]).length,0);
+console.log('PASS: scoped local recall, bounded excerpts, labels, explicit deletion, denied account, sensitive turn exclusion, bounded result count and unsupported query.');

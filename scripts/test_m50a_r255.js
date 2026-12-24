@@ -1,0 +1,14 @@
+'use strict';
+const a=require('node:assert/strict'),r=require('../backend/accounts/static/accounts/logical_route_m50a.js');
+a.deepEqual(r.resolve('calculate 2+2 and explain entropy',null).map(x=>x.kind),['numeric','unresolved']);a.equal(r.resolve('calculate 2+2 and calculate result * 3 and explain entropy',null)[1].operator,'*');
+a.deepEqual(r.resolve('show my courses and show my class announcements and recommend internships',null).map(x=>x.kind),['record','handoff','handoff']);
+for(const q of ['calculate 2+2 and delete my tasks','show my courses and show another class group','calculate 2+2 and explain "entropy"','calculate 2+2 and not show my jobs','show my courses and explain entropy and define mass and show tasks','show my courses and join class group'])a.equal(r.resolve(q,null),null,q);
+const older={question:'calculate 2+2 and plan my study for tomorrow',answer:'How many minutes can you study tomorrow?',generated:false,premium:false,intent:null};
+const p=r.resolve('45 minutes',older)[0];a.equal(p.minutes,45);a.equal(p.day,'tomorrow');
+const last={question:'45 minutes',answer:'What study window is available?',generated:false,premium:false,intent:'autopilot'};
+a.deepEqual([r.resolve('from 18:00 to 20:00',last,older)[0].start,r.resolve('from 18:00 to 20:00',last,older)[0].end],[1080,1200]);a.equal(r.resolve('from 18:00 to 18:20',last,older),null);a.equal(r.resolve('from 18:00 to 20:00',{...last,generated:true},older),null);
+const row=(id,payload)=>({id,revision:1,payload}),ctx={witness:'w',course:[row('a',{code:'PHY 101'}),row('b',{code:'MTH 101'})],task:[row('t1',{course_id:'a',done:false}),row('t2',{course_id:'b',done:false})]};
+const now=Date.now(),stamp=new Date(now-1000).toISOString(),reviews=[{topic:'Physics',rating:'Good',course_id:'a',created_at:stamp},{topic:'Math',rating:'Hard',course_id:'b',created_at:stamp},{topic:'Unscoped',rating:'Easy',created_at:stamp}];
+const recall=r.resolve('show my recall for PHY 101',null)[0];a.deepEqual(r.recallRows(recall,ctx,{course_ids:['a','b'],history_days:14},reviews,now).map(x=>x.topic),['Physics']);a.deepEqual(r.recallRows(recall,ctx,{course_ids:['b'],history_days:14},reviews,now),[]);a.equal(r.recallRows(recall,{...ctx,course:[...ctx.course,row('c',{code:'PHY 101'})]},{course_ids:['a','b','c'],history_days:14},reviews,now),null);
+const s={plans:[{witness:'w',date:'2026-12-13',blocks:[{id:'t1',end_minute:120},{id:'t2',end_minute:120}]},{witness:'old',date:'2026-12-13',blocks:[{id:'t1',end_minute:120}]}],completed:[]};const c=r.resolve('show my catch up for PHY 101',null)[0];a.deepEqual(r.missedBlocks(c,ctx,s,'2026-12-14',60),{count:1,stale:true});a.deepEqual(r.missedBlocks(c,ctx,{...s,completed:['2026-12-13:t1']},'2026-12-14',60),{count:0,stale:true});
+console.log('PASS M50A mixed residual, typed live handoff, safe rejection, unresolved-slot continuation, course-scoped recall and catch-up');

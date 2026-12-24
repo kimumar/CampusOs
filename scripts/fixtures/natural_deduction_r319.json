@@ -1,0 +1,15 @@
+[
+  {"q":"If demand rises, then price rises; demand rises; Therefore price rises","status":"entailed"},
+  {"q":"If demand rises, then price rises; It is not the case that price rises; Therefore it is not the case that demand rises","status":"entailed"},
+  {"q":"If demand rises, then price rises; price rises; Therefore demand rises","status":"underdetermined"},
+  {"q":"If demand rises, then price rises; demand rises; Therefore it is not the case that price rises","status":"opposed"},
+  {"q":"Either demand rises or supply falls; It is not the case that demand rises; Therefore supply falls","status":"entailed"},
+  {"q":"Either demand rises or supply falls; demand rises; Therefore it is not the case that supply falls","status":"underdetermined"},
+  {"q":"If demand rises, then price rises; demand rises; It is not the case that price rises; Therefore supply falls","status":"conflict"},
+  {"q":"If pressure rises then volume falls. Pressure rises. Therefore volume falls.","status":"entailed"},
+  {"q":"If demand rises, then price rises; demand increases; Therefore price rises","status":"underdetermined"},
+  {"q":"If demand rises and supply falls, then price rises; demand rises; Therefore price rises","status":"unsupported"},
+  {"q":"If demand rises unless supply falls, then price rises; demand rises; Therefore price rises","status":"unsupported"},
+  {"q":"If every student studies, then grades improve; Therefore grades improve","status":"unsupported"},
+  {"q":"Explain thermodynamics","status":null}
+]

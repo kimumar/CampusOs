@@ -1,0 +1,16 @@
+const assert=require('node:assert/strict'),v=require('../backend/accounts/static/accounts/study_material_r143.js');
+const scope='a'.repeat(64),id='01234567-89ab-cdef-0123-456789abcdef',empty={version:1,scope,notes:[]};
+const initial=v.addDocument(empty,id,'Physics.pdf',new TextEncoder().encode('%PDF-1.4\nfixture'));
+const allowed=v.classifyDocument(initial,id,1,true,'PHY101');
+const relevant='Momentum is conserved when the net external force is zero.';
+const text='The class also covers waves and sound. '+relevant+' Temperature measures thermal motion.';
+const ready=v.prepareDocument(allowed,id,2,text);
+assert.equal(v.documentGenerationPassage(initial,scope,'momentum'),null);
+const hit=v.documentGenerationPassage(ready,scope,'momentum');assert.equal(hit.text,relevant);assert.equal(hit.revision,3);assert.equal(hit.course_id,'PHY101');assert.equal(text.slice(hit.start,hit.end),hit.text);assert(!hit.text.includes('Temperature'));
+assert.equal(v.documentGenerationPassage(v.prepareDocument(allowed,id,2,relevant),scope,'momentum'),null);
+assert.equal(v.documentGenerationPassage(v.prepareDocument(allowed,id,2,'Momentum '+ '界'.repeat(240)+'. Other sentence.'),scope,'momentum'),null);
+assert.equal(v.documentGenerationPassage(v.classifyDocument(ready,id,3,false,''),scope,'momentum'),null);
+assert.equal(v.documentGenerationPassage(v.deleteDocument(ready,id,3),scope,'momentum'),null);
+assert.throws(()=>v.documentGenerationPassage(ready,'b'.repeat(64),'momentum'));
+assert.equal(v.documentGenerationPassage(ready,scope,'unmatched'),null);
+console.log('PASS: one exact local passage; no full source; byte limit, relevance, revisions, revoke/delete, and account isolation.');

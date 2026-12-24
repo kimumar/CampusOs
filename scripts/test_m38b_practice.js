@@ -1,0 +1,10 @@
+'use strict';
+const assert=require('node:assert/strict'),v=require('../backend/accounts/static/accounts/chat_vault_r161.js');
+const item=(q,a)=>({kind:'calculation',question:q,answer:a,options:[]});
+const rows=Array.from({length:20},(_,i)=>item('calculate '+(i+1)+'*2',String((i+1)*2)));
+const g=v.guided(rows,true);assert.equal(g.view().total,20);for(let i=0;i<20;i++){assert.equal(g.view().reference,'');assert.match(g.submit(String((i+1)*2)+'.0').message,/independently checked/);g.next();}assert.equal(g.view().matched,20);assert(g.view().complete);
+assert.throws(()=>v.guided([...rows,item('calculate 21*2','42')],true));assert.throws(()=>v.guided(rows,false));assert.throws(()=>v.guided([rows[0],rows[0]],true));
+for(const [q,a] of [['calculate 2*3','5'],['calculate sqrt(-1)^0','1'],['calculate 1/0','1'],['calculate force','5 N'],['solve x^2=4','2'],['solve x^2=4','-3,3'],['calculate m*a where m=2 kg, a=3 m/s^2 in N','6 kg']])assert.throws(()=>v.guided([item(q,a)],true),q);
+const r=v.guided([item('solve x^2=4','-2,2')],true);assert(!r.submit('2').revealed);assert(r.submit('2,-2').revealed);assert.match(r.review().reference,/Independently checked/);
+const units=v.guided([item('calculate m*a where m=2 kg, a=3 m/s^2 in N','6 N')],true);assert(!units.submit('6 kg').revealed);assert(units.submit('6 N').revealed);assert(units.next().complete);
+console.log('PASS: 20-item local batch, complete roots, units, invalid and duplicate keys, local numeric marking and revision reference.');

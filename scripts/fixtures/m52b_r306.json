@@ -1,0 +1,12 @@
+[
+ {"q":"Given demand rises and supply fixed; if demand rises and supply fixed then price rises; does price rises follow?","status":"supported"},
+ {"q":"Given pressure high; if pressure high then stress high; if stress high then review needed; does review needed follow?","status":"supported"},
+ {"q":"Given election held; if election held and independent review then result accepted; does result accepted follow?","status":"unknown"},
+ {"q":"Given not criterion met; does criterion met follow?","status":"opposed"},
+ {"q":"Given witness agrees and not witness agrees; does conclusion valid follow?","status":"conflict"},
+ {"q":"Given funding; if funding then project; assume not funding; compare project follow?","status":"comparison"},
+ {"q":"Given a; does b follow?; assume b","status":"unsupported"},
+ {"q":"Given a; if a then b; compare b follow?","status":"unsupported"},
+ {"q":"Given a; if a then b; does b follow?\n","status":"unsupported"},
+ {"q":"Given a; if a then <script>; does b follow?","status":"unsupported"}
+]

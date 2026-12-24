@@ -1,0 +1,20 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
+const img=require('../backend/accounts/static/accounts/academic_image_m39a.js');
+const notes=require('../backend/accounts/static/accounts/study_material_r143.js');
+const bytes=new Uint8Array(fs.readFileSync(path.join(__dirname,'fixtures/m39a_synthetic.jpg')));
+(async()=>{
+ const meta=img.inspect(bytes);assert.deepEqual(meta,{w:256,h:256,type:'image/jpeg'});assert.deepEqual(await img.read(new Blob([bytes]),()=>{}),bytes);
+ let reads=0;await assert.rejects(img.read({size:img.LOCAL_CAP+1,stream(){reads++;throw Error('read');}},()=>{}),/3 MiB/);assert.equal(reads,0);
+ await assert.rejects(img.read({size:bytes.length+1,stream:()=>new Blob([bytes]).stream()},()=>{}),/Incomplete/);
+ assert.throws(()=>img.inspect(bytes.subarray(0,bytes.length-2)),/Incomplete/);
+ const png=new Uint8Array(36);png.set([137,80,78,71,13,10,26,10]);const d=new DataView(png.buffer);d.setUint32(8,13);d.setUint32(12,0x49484452);d.setUint32(16,6001);d.setUint32(20,100);assert.throws(()=>img.inspect(png));
+ assert.deepEqual(img.rect(256,256,'center'),[64,64,128,128]);assert.throws(()=>img.rect(256,256,'unknown'));
+ const blank=new Uint8Array(256*256*4).fill(255),contrast=blank.slice();for(let i=0;i<contrast.length/2;i+=4)contrast.fill(0,i,i+3);assert.equal(img.poor(blank,256,256),true);assert.equal(img.poor(contrast,256,256),false);
+ const payload=img.payload({bytes,poorQuality:false},'Explain the labels');assert.deepEqual(Object.keys(payload),['image','question','mode','consent']);assert.equal(payload.consent,true);assert.equal(Buffer.from(payload.image,'base64').compare(Buffer.from(bytes)),0);assert.throws(()=>img.payload({bytes,poorQuality:true},'Explain'));assert.throws(()=>img.payload({bytes,poorQuality:false},'x'.repeat(301)));
+ const result={verified:false,source_kind:'student_image_unverified',generation_tier:'plus',generated:true,answer:'Check labels',notice:'Not verified'};assert.match(img.result(result),/Unverified interpretation/);assert.throws(()=>img.result({...result,verified:true}));
+ let closed=0;const bitmap=async()=>({width:256,height:256,close(){closed++;}});const ctx={fillRect(){},drawImage(){},getImageData(){return {data:contrast};}};const canvas={getContext:()=>ctx,toBlob:cb=>cb(new Blob([bytes],{type:'image/jpeg'}))};const prep=await img.prepare(bytes,'whole',canvas,()=>{},bitmap);assert.equal(closed,2);assert.equal(prep.poorQuality,false);assert.deepEqual(prep.bytes,bytes);
+ let guards=0;await assert.rejects(img.prepare(bytes,'whole',canvas,()=>{if(++guards===2)throw Error('cancelled');},bitmap),/cancelled/);assert.equal(closed,3);
+ global.TextDetector=class{async detect(){return [{rawValue:'x=2'},{rawValue:'Review'}];}};assert.equal(await notes.recognizeImage(canvas,()=>{},30),'x=2\nReview');assert.equal(await notes.recognizeImage(canvas,()=>{},3),'');delete global.TextDetector;
+ console.log('M39A local image, crop, quality, consent, bounded OCR and cancellation checks passed');
+})().catch(e=>{console.error(e);process.exitCode=1;});

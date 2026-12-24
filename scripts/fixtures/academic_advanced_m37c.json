@@ -1,0 +1,172 @@
+[
+  {
+    "q": "differentiate x^3 at x=2",
+    "status": "ok",
+    "method": "derivative",
+    "value": 12,
+    "unit": null
+  },
+  {
+    "q": "differentiate sin(x) at x=0",
+    "status": "ok",
+    "method": "derivative",
+    "value": 1,
+    "unit": null
+  },
+  {
+    "q": "differentiate exp(x) at x=0",
+    "status": "ok",
+    "method": "derivative",
+    "value": 1,
+    "unit": null
+  },
+  {
+    "q": "integrate x^2 from 0 to 3",
+    "status": "ok",
+    "method": "integral",
+    "value": 9,
+    "unit": null
+  },
+  {
+    "q": "integrate sin(x) from 0 to 3.141592653589793",
+    "status": "ok",
+    "method": "integral",
+    "value": 2,
+    "unit": null
+  },
+  {
+    "q": "integrate x^2 from 3 to 0",
+    "status": "ok",
+    "method": "integral",
+    "value": -9,
+    "unit": null
+  },
+  {
+    "q": "calculate m*a where m=2 kg, a=3 m/s^2 in N",
+    "status": "ok",
+    "method": "quantity",
+    "value": 6,
+    "unit": "N"
+  },
+  {
+    "q": "calculate 0.5*m*v^2 where m=2 kg, v=3 m/s in J",
+    "status": "ok",
+    "method": "quantity",
+    "value": 9,
+    "unit": "J"
+  },
+  {
+    "q": "calculate p*A where p=3 kPa, A=2 m^2 in N",
+    "status": "ok",
+    "method": "quantity",
+    "value": 6000,
+    "unit": "N"
+  },
+  {
+    "q": "calculate n/V where n=2 mol, V=500 mL in mol/L",
+    "status": "ok",
+    "method": "quantity",
+    "value": 4,
+    "unit": "mol/L"
+  },
+  {
+    "q": "calculate U*I where U=2 V, I=500 mA in W",
+    "status": "ok",
+    "method": "quantity",
+    "value": 1,
+    "unit": "W"
+  },
+  {
+    "q": "calculate m/V where m=500 g, V=250 mL in kg/m^3",
+    "status": "ok",
+    "method": "quantity",
+    "value": 2000,
+    "unit": "kg/m^3"
+  },
+  {
+    "q": "calculate I*t where I=1.6e-19 A, t=1 s in C",
+    "status": "ok",
+    "method": "quantity",
+    "value": 1.6e-19,
+    "unit": "C"
+  },
+  {
+    "q": "calculate q/T where q=100 J, T=25 K in J/K",
+    "status": "ok",
+    "method": "quantity",
+    "value": 4,
+    "unit": "J/K"
+  },
+  {
+    "q": "differentiate abs(x) at x=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "differentiate sqrt(x) at x=0",
+    "status": "unsupported"
+  },
+  {
+    "q": "integrate 1/x from -1 to 1",
+    "status": "unsupported"
+  },
+  {
+    "q": "integrate cos(256*pi*x) from 0 to 1",
+    "status": "unsupported"
+  },
+  {
+    "q": "integrate x^2",
+    "status": "unsupported"
+  },
+  {
+    "q": "differentiate x^999 at x=2",
+    "status": "unsupported"
+  },
+  {
+    "q": "differentiate __import__(x) at x=1",
+    "status": "unsupported"
+  },
+  {
+    "q": "integrate sqrt(-x) from 0 to 1",
+    "status": "unsupported"
+  },
+  {
+    "q": "integrate x from 0 to 10001",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m*a where m=2 kg in N",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m where m=2 kg, a=3 m/s^2 in kg",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m where m=2 kg, m=3 kg in kg",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate t where t=25 Celsius in K",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m/t where m=2 kg, t=0 s in kg/s",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m where m=1e-999 kg in kg",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m^0 where m=0 kg in 1",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m^7 where m=2 kg in kg^7",
+    "status": "unsupported"
+  },
+  {
+    "q": "calculate m*a where m=2 kg, a=3 m/s^2 in J",
+    "status": "incompatible"
+  }
+]

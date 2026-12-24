@@ -1,0 +1,6 @@
+.env.production
+.env.production.*
+!.env.production.example
+*.dump
+*.sha256
+*.jsonl

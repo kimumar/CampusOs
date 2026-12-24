@@ -1,0 +1,54 @@
+name: M19 review dependency and scanner inputs
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: campuswalk-m19-review-inputs
+  cancel-in-progress: false
+jobs:
+  propose-reviewed-inputs:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve and install exact Linux wheel proposal in disposable venv
+        run: bash scripts/resolve_production_lock_m08.sh "$RUNNER_TEMP/cw-m19-review"
+      - name: Discover and verify scanner image digest proposal (not approval)
+        shell: bash
+        run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/cw-m19-review"
+          docker pull --platform linux/amd64 ghcr.io/zaproxy/zaproxy:stable
+          docker image inspect ghcr.io/zaproxy/zaproxy:stable --format '{{json .RepoDigests}}' > "$dir/zap-repodigests.json"
+          python - "$dir" <<'PY'
+          import json,sys,subprocess
+          from pathlib import Path
+          sys.path.insert(0,'scripts')
+          from m19_acceptance_r18 import pinned_zap,GITLEAKS,K6
+          d=Path(sys.argv[1]); rows=json.loads((d/'zap-repodigests.json').read_text())
+          pins=[x for x in rows if x.startswith('ghcr.io/zaproxy/zaproxy@sha256:')]
+          if len(pins)!=1:raise SystemExit('Ambiguous ZAP image digest')
+          pin=pinned_zap(pins[0]);subprocess.run(['docker','pull','--platform','linux/amd64',pin],check=True)
+          for image in (GITLEAKS,K6):subprocess.run(['docker','pull','--platform','linux/amd64',image],check=True)
+          (d/'scanner-proposal.json').write_text(json.dumps({'zap':pin,'gitleaks':GITLEAKS,'k6':K6,'reviewed':False,'production_authorized':False},indent=2))
+          PY
+          git rev-parse HEAD > "$dir/source-commit.txt"
+      - name: Upload review-only input proposals (no private runtime data)
+        uses: actions/upload-artifact@v4
+        with:
+          name: m19-review-inputs
+          retention-days: 3
+          if-no-files-found: error
+          path: |
+            ${{ runner.temp }}/cw-m19-review/requirements-linux-x86_64.lock
+            ${{ runner.temp }}/cw-m19-review/resolution.json
+            ${{ runner.temp }}/cw-m19-review/sha256.txt
+            ${{ runner.temp }}/cw-m19-review/scanner-proposal.json
+            ${{ runner.temp }}/cw-m19-review/source-commit.txt

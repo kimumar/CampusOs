@@ -1,0 +1,88 @@
+name: Campus Walk 056.12A dependency lock evidence (review only)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  python-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Resolve public wheels in clean environment
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/cw-lock-evidence"
+          git rev-parse HEAD > "$RUNNER_TEMP/cw-lock-evidence/source-commit.txt"
+          python3.12 --version > "$RUNNER_TEMP/cw-lock-evidence/python-version.txt"
+          sha256sum backend/requirements.txt > "$RUNNER_TEMP/cw-lock-evidence/requirements-input-sha256.txt"
+          bash scripts/resolve_production_lock_m08.sh "$RUNNER_TEMP/cw-python-lock" 2>&1 | tee "$RUNNER_TEMP/cw-lock-evidence/lock-resolution.log"
+      - name: Test exact resolved wheels on disposable SQLite
+        env:
+          DJANGO_DEBUG: '1'
+          DJANGO_SECRET_KEY: github-ci-ephemeral-not-for-production-only
+          DJANGO_ALLOWED_HOSTS: localhost,127.0.0.1
+          CW_TRUST_ENABLED: '0'
+        run: |
+          set -euo pipefail
+          export DATABASE_URL="sqlite:///$RUNNER_TEMP/cw-python-lock/acceptance.sqlite3"
+          py="$RUNNER_TEMP/cw-python-lock/venv/bin/python"
+          cd backend
+          {
+            "$py" manage.py check
+            "$py" manage.py makemigrations --check --dry-run
+            "$py" manage.py test --verbosity 1
+            "$py" -m pip check
+          } 2>&1 | tee "$RUNNER_TEMP/cw-lock-evidence/django-acceptance.txt"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campuswalk-05612a-python-lock-review
+          path: |
+            ${{ runner.temp }}/cw-python-lock/requirements-linux-x86_64.lock
+            ${{ runner.temp }}/cw-python-lock/resolution.json
+            ${{ runner.temp }}/cw-python-lock/sha256.txt
+            ${{ runner.temp }}/cw-python-lock/wheel-inventory.json
+            ${{ runner.temp }}/cw-lock-evidence/source-commit.txt
+            ${{ runner.temp }}/cw-lock-evidence/python-version.txt
+            ${{ runner.temp }}/cw-lock-evidence/requirements-input-sha256.txt
+            ${{ runner.temp }}/cw-lock-evidence/lock-resolution.log
+            ${{ runner.temp }}/cw-lock-evidence/django-acceptance.txt
+          if-no-files-found: error
+          retention-days: 7
+  flutter-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.9'
+          channel: stable
+          cache: false
+      - name: Resolve and verify candidate lock (review only)
+        run: |
+          flutter --version > "$RUNNER_TEMP/flutter-version.txt"
+          flutter pub get --enforce-lockfile
+          python ../scripts/flutter_lock_m08.py pubspec.lock
+          cp pubspec.lock "$RUNNER_TEMP/pubspec.lock"
+          git diff -- pubspec.lock > "$RUNNER_TEMP/flutter-lock.diff"
+          git diff --exit-code -- pubspec.lock
+          flutter analyze --no-pub
+          flutter test --no-pub
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campuswalk-05612a-flutter-lock-review
+          path: |
+            ${{ runner.temp }}/pubspec.lock
+            ${{ runner.temp }}/flutter-lock.diff
+            ${{ runner.temp }}/flutter-version.txt
+          if-no-files-found: warn
+          retention-days: 7

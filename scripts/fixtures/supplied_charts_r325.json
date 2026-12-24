@@ -1,0 +1,18 @@
+[
+ {"q":"chart: bar; 1, 2+3, -2","type":"bar","values":[1,5,-2]},
+ {"q":"chart: line; 2, 4, 3","type":"line","values":[2,4,3],"blueLines":2,"blueDots":3},
+ {"q":"chart: line; 7,7,7","type":"line","values":[7,7,7],"blueLines":2,"blueDots":3},
+ {"q":"chart: scatter; 1,2|3,4|-2,0","type":"scatter","values":[2,4,0],"points":[[1,2],[3,4],[-2,0]],"blueLines":0,"blueDots":3},
+ {"q":"chart: scatter; 1,2|1,2","type":"scatter","values":[2,2],"blueLines":0,"blueDots":2},
+ {"q":"chart: pie; 1,2,3","type":"pie","values":[1,2,3],"polygons":3,"label":"3: 3 (50%)"},
+ {"q":"chart: pie; 0,1","type":"pie","values":[0,1],"polygons":1,"label":"2: 1 (100%)"},
+ {"q":"chart: pie; 0,0","denied":true},
+ {"q":"chart: pie; -1,2","denied":true},
+ {"q":"chart: scatter; 1,2,3|4,5","denied":true},
+ {"q":"chart: line; 1","denied":true},
+ {"q":"chart: line; 1,1/0","denied":true},
+ {"q":"chart: bar; bar; 1,2","denied":true},
+ {"q":"chart: scatter; 1,2|<img>,4","denied":true},
+ {"q":"chart: line; 1,2,3,4,5,6,7,8,9,10,11,12,13","denied":true},
+ {"q":"chart: pie; 1,1,1,1,1,1,1,1,1,1,1,1","type":"pie","values":[1,1,1,1,1,1,1,1,1,1,1,1],"polygons":12}
+]

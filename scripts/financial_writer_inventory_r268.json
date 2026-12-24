@@ -1,0 +1,94 @@
+[
+  {
+    "model": "BusinessPolicyM09",
+    "file": "backend/accounts/business_m09.py",
+    "function": "publish",
+    "operation": "create",
+    "line": 49
+  },
+  {
+    "model": "CommercialLeadM15",
+    "file": "backend/accounts/business_m09.py",
+    "function": "submit_lead",
+    "operation": "create",
+    "line": 124
+  },
+  {
+    "model": "PersonalPolicyActivationM13",
+    "file": "backend/accounts/business_m09.py",
+    "function": "publish_owner_configuration",
+    "operation": "create",
+    "line": 244
+  },
+  {
+    "model": "PersonalPolicyActivationM13",
+    "file": "backend/accounts/personal_policy_m13.py",
+    "function": "activate",
+    "operation": "create",
+    "line": 37
+  },
+  {
+    "model": "ReferralPolicyBindingM13",
+    "file": "backend/accounts/referral_binding_m13.py",
+    "function": "register_referral",
+    "operation": "create",
+    "line": 37
+  },
+  {
+    "model": "RewardLedgerEntryM14",
+    "file": "backend/accounts/financial_core_m14.py",
+    "function": "create_accrual",
+    "operation": "create",
+    "line": 152
+  },
+  {
+    "model": "RewardProgrammeActivationM14",
+    "file": "backend/accounts/business_m09.py",
+    "function": "publish_owner_configuration",
+    "operation": "create",
+    "line": 248
+  },
+  {
+    "model": "RewardProgrammeActivationM14",
+    "file": "backend/accounts/financial_core_m14.py",
+    "function": "activate_programme",
+    "operation": "create",
+    "line": 79
+  },
+  {
+    "model": "StudentCommissionM01",
+    "file": "backend/accounts/personal_policy_m13.py",
+    "function": "accrue",
+    "operation": "create",
+    "line": 108
+  },
+  {
+    "model": "StudentWithdrawalM01",
+    "file": "backend/accounts/withdrawals_m01.py",
+    "function": "request_withdrawal",
+    "operation": "create",
+    "line": 160
+  },
+  {
+    "model": "WithdrawalMinimumActivationM14",
+    "file": "backend/accounts/business_m09.py",
+    "function": "publish_owner_configuration",
+    "operation": "create",
+    "line": 246
+  },
+  {
+    "model": "WithdrawalMinimumActivationM14",
+    "file": "backend/accounts/withdrawal_policy_m14.py",
+    "function": "activate",
+    "operation": "create",
+    "line": 24
+  },
+  {
+    "model": "StudentCommissionM01",
+    "file": "backend/accounts/personal_policy_m13.py",
+    "function": "accrue_legacy",
+    "operation": "get_or_create",
+    "line": 209,
+    "review": "Consolidated two legacy writers behind buyer lock and shared cap; original inventory preserved."
+  }
+]
