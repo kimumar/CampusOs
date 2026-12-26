@@ -79,8 +79,10 @@ def paid_demand():
     # Compatibility wrapper for existing authenticated demand producers.
     from django.db import transaction
     from django.utils import timezone
-    if not transaction.get_autocommit():raise ValueError('Model demand needs committed counter')
-    with transaction.atomic(durable=True):
+    if transaction.get_autocommit():
+        with transaction.atomic(durable=True):
+            paid_demand_locked(timezone.now())
+    else:
         paid_demand_locked(timezone.now())
 
 

@@ -9,7 +9,7 @@ from rest_framework.exceptions import AuthenticationFailed, PermissionDenied, AP
 from rest_framework_simplejwt.exceptions import TokenError
 from .academic_generation_r90 import generate, model_enabled, validate_request
 from .model_admission_r96 import admission
-from .inference_gateway_r136 import scope
+from .inference_gateway_r136 import scope, AdmissionDenied
 from .inference_budget_r158 import capacity,QuotaDenied
 from .ai_quota_m25b import CoreQuotaExceeded,GenerationQuotaExceeded,QuotaReplay,QuotaStateError
 from .semantic_safety_r131 import SafetyRejected
@@ -191,6 +191,8 @@ def academic_generation(request):
         if result is None:return private({'detail':'This material is not eligible for optional generation. Use local study tools.'},400)
         if not authorize():return private({'detail':'Academic access changed.'},403)
         return private(result)
+    except AdmissionDenied as exc:
+        return private({'detail':str(exc)},403)
     except InferenceQueueError as exc:
         response=private({'detail':exc.public_detail,'code':exc.code},503);response['Retry-After']=str(exc.retry);return response
     except CoreQuotaExceeded as exc:
@@ -203,7 +205,12 @@ def academic_generation(request):
         return private({'detail':'AI quota state requires review.'},503)
     except QuotaDenied as exc:
         response=private({'detail':str(exc)},429);response['Retry-After']=str(exc.retry);return response
-    except (PermissionDenied,PermissionError):
-        return private({'detail':'Academic access changed.'},403)
-    except (ValueError,TypeError,OSError,RuntimeError,http.client.HTTPException,DatabaseError,APIException):
-        return private({'detail':'Generation unavailable. Use the local academic coach or retry later.'},503)
+    except SafetyRejected as exc:
+        return private({'detail':str(exc)},400)
+    except (PermissionDenied, PermissionError) as exc:
+        return private({'detail':str(exc)},403)
+    except Exception as exc:
+        import traceback; traceback.print_exc()
+        if isinstance(exc, (ValueError,TypeError,OSError,RuntimeError,http.client.HTTPException,DatabaseError,APIException)):
+            return private({'detail':'Generation unavailable. Use the local academic coach or retry later.'},503)
+        raise
