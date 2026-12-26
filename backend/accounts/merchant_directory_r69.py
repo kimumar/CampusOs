@@ -33,6 +33,10 @@ def directory(user,limit=None):
     from .remote_enforcement_m11_r36 import fresh_content_state
     if not enabled('student_deals') or fresh_content_state(user,'connect') is None:return []
     selected=StudentProfile.objects.filter(user_id=user.pk).values_list('selected_university_id',flat=True).first()
+    if selected is None:
+        m = AcademicMembership.objects.filter(user=user, verified=True).select_related('unit__university').first()
+        if m and m.unit and m.unit.university_id:
+            selected = m.unit.university_id
     if limit is not None and (type(limit) is not int or not 1<=limit<=40):raise ValueError('Invalid directory limit')
     from cwic.canonical_registry_r177 import equivalence
     universities=equivalence(selected)
@@ -45,5 +49,6 @@ def directory(user,limit=None):
                            'location':data['location'],'contact':data['contact']})
             if limit is not None and len(result)>=limit:break
     if not enabled('student_deals') or fresh_content_state(user,'connect') is None:return []
-    if StudentProfile.objects.filter(user_id=user.pk).values_list('selected_university_id',flat=True).first()!=selected:return []
+    prof_selected=StudentProfile.objects.filter(user_id=user.pk).values_list('selected_university_id',flat=True).first()
+    if prof_selected is not None and prof_selected!=selected:return []
     return sorted(result,key=lambda item:item['name'].casefold())
